@@ -1,0 +1,112 @@
+@use '../themes/default/theme' as *;
+
+// Top up amount and payment method: used by the payment sheet and the booking confirmation step.
+// A selected preset and the active custom amount are outlined blue, the selected amount is blue too.
+.top-up-form {
+    &__chips {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    &__chip {
+        min-width: 0;
+        height: 44px;
+        padding: 0 4px;
+        box-sizing: border-box;
+        border: 1px solid rgba($color-payment-border, 0.1);
+        border-radius: 10px;
+        background: rgba($color-text-on-primary, 0.06);
+        color: rgba($color-text-on-primary, 0.7);
+        font-family: 'Rubik', $font-family-heading;
+        font-size: 14px;
+        font-weight: $font-weight-bold;
+        line-height: 21px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+        appearance: none;
+        -webkit-tap-highlight-color: transparent;
+
+        &--selected {
+            border-color: $color-welcome-accent-mid;
+            background: rgba($color-welcome-btn-primary, 0.25);
+            color: $color-welcome-accent;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+    }
+
+    &__custom {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    &__label {
+        font-family: 'Noto Sans', $font-family-base;
+        font-size: 12px;
+        line-height: 18px;
+        color: rgba($color-text-on-primary, 0.4);
+    }
+
+    &__field {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 44px;
+        padding: 0 12px;
+        box-sizing: border-box;
+        border: 1px solid rgba($color-payment-border, 0.2);
+        border-radius: 10px;
+    }
+
+    &__custom--active &__field {
+        border-color: $color-welcome-accent-mid;
+    }
+
+    &__custom--error &__field {
+        border-color: $color-home-danger;
+    }
+
+    &__currency {
+        flex-shrink: 0;
+        font-family: 'Noto Sans', $font-family-base;
+        font-size: 16px;
+        line-height: 24px;
+        color: rgba($color-text-on-primary, 0.4);
+    }
+
+    &__input {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        border: none;
+        outline: none;
+        background: none;
+        color: $color-text-on-primary;
+        font-family: 'Noto Sans', $font-family-base;
+        font-size: 16px;
+        line-height: 24px;
+        appearance: none;
+
+        &::placeholder {
+            color: rgba($color-text-on-primary, 0.5);
+        }
+    }
+
+    &__custom--active &__input {
+        color: $color-welcome-accent;
+    }
+
+    &__error {
+        margin: 0;
+        font-size: 13px;
+        line-height: 18px;
+        color: $color-home-danger;
+    }
+}

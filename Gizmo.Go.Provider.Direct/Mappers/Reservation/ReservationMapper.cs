@@ -1,4 +1,5 @@
 using Gizmo.Go.Core.Models.Reservation;
+using Gizmo.Go.Provider.Direct.Mappers.Payment;
 using Gizmo.Web.Api.Models;
 
 namespace Gizmo.Go.Provider.Direct.Mappers.Reservation
@@ -57,6 +58,22 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Reservation
                 ReservationHostStatus.Completed => GoReservationHostStatus.Completed,
                 ReservationHostStatus.Released  => GoReservationHostStatus.Released,
                 _                               => GoReservationHostStatus.Completed,
+            };
+
+        internal static ReservationPayResult Map(UserReservationPayResultModel source) =>
+            new()
+            {
+                Code    = MapPayResult(source.Result),
+                Payment = source.Payment is null ? null : PaymentMapper.Map(source.Payment),
+            };
+
+        // an unknown value is treated as not payable
+        private static ReservationPayResultCode MapPayResult(UserReservationPayResult source) =>
+            source switch
+            {
+                UserReservationPayResult.Success           => ReservationPayResultCode.Success,
+                UserReservationPayResult.PaymentInProgress => ReservationPayResultCode.PaymentInProgress,
+                _                                          => ReservationPayResultCode.NotPayable,
             };
 
         private static GoReservationPaymentStatus MapPaymentStatus(ReservationPaymentStatus source) =>

@@ -68,6 +68,7 @@
 @use 'components/info-block';
 @use 'components/ladder-info-dialog';
 @use 'components/news-card';
+@use 'components/payment-dialog';
 @use 'components/phone-input';
 @use 'components/quick-actions';
 @use 'components/reservation-card';
@@ -75,6 +76,7 @@
 @use 'components/rules-dialog';
 @use 'components/screen-back-header';
 @use 'components/toast-notification';
+@use 'components/top-up-form';
 
 // -- Utilities (last, for overrides) --
 @use 'utilities/utilities';

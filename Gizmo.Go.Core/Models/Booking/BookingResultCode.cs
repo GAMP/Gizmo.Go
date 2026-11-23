@@ -23,6 +23,11 @@ namespace Gizmo.Go.Core.Models.Booking
         /// <summary>
         /// The offer no longer exists (expired or not found).
         /// </summary>
-        OfferExpired
+        OfferExpired,
+
+        /// <summary>
+        /// The reservation is created but its online payment could not be started.
+        /// </summary>
+        PaymentNotStarted
     }
 }

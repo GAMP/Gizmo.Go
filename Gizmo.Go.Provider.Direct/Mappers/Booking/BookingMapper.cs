@@ -1,4 +1,5 @@
 using Gizmo.Go.Core.Models.Booking;
+using Gizmo.Go.Provider.Direct.Mappers.Payment;
 using Gizmo.Server;
 using Gizmo.Web.Api.Models;
 
@@ -54,6 +55,7 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Booking
             {
                 Code               = MapBookResult(source.Result),
                 ReservationId      = source.ReservationId,
+                Payment            = source.Payment is null ? null : PaymentMapper.Map(source.Payment),
                 UnavailableHostIds = source.UnavailableHostIds.ToList(),
             };
 
@@ -134,6 +136,7 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Booking
                 UserReservationBookResult.Success             => BookingResultCode.Success,
                 UserReservationBookResult.HostsUnavailable    => BookingResultCode.HostsUnavailable,
                 UserReservationBookResult.InsufficientDeposit => BookingResultCode.InsufficientDeposit,
+                UserReservationBookResult.PaymentNotStarted   => BookingResultCode.PaymentNotStarted,
                 _                                             => BookingResultCode.OfferExpired,
             };
     }

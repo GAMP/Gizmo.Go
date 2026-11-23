@@ -72,5 +72,10 @@
     cursor: pointer;
     appearance: none;
     -webkit-tap-highlight-color: transparent;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
   }
 }

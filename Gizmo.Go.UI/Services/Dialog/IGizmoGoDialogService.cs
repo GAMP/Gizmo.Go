@@ -68,5 +68,12 @@ namespace Gizmo.Go.UI.Services.Dialog
             string period,
             string cost,
             CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Shows the payment sheet (top up, payment of a reservation, payment of a booking) and waits until it is left.
+        /// </summary>
+        Task<PaymentDialogResult> ShowPaymentDialogAsync(
+            PaymentRequest request,
+            CancellationToken cancellationToken = default);
     }
 }

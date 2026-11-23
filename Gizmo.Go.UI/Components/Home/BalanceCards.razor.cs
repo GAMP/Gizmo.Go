@@ -22,6 +22,15 @@ namespace Gizmo.Go.UI.Components.Home
         [Parameter]
         public bool IsLoading { get; set; }
 
+        /// <summary>
+        /// Gets or sets whether the balance can be topped up online.
+        /// </summary>
+        [Parameter]
+        public bool IsTopUpEnabled { get; set; }
+
+        [Parameter]
+        public EventCallback OnTopUp { get; set; }
+
         private string MainBalanceText => Balance is null ? Unavailable : Balance.Balance.ToString("C", CultureInfo.CurrentCulture);
 
         private string BonusesText => Balance is null ? Unavailable : Balance.Points.ToString(CultureInfo.CurrentCulture);

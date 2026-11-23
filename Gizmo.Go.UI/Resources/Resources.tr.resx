@@ -1558,4 +1558,103 @@
   <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
     <value>boş: {0}</value>
   </data>
+  <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
+    <value>Tutarı girin</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MIN" xml:space="preserve">
+    <value>En düşük tutar {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MAX" xml:space="preserve">
+    <value>En yüksek tutar {0}</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_AMOUNT" xml:space="preserve">
+    <value>Bu tutara izin verilmiyor. Başka bir tutar seçin.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_METHOD" xml:space="preserve">
+    <value>Bu ödeme yöntemi kullanılamıyor. Başka bir yöntem seçin.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_PROVIDER" xml:space="preserve">
+    <value>Ödeme hizmeti ödemeyi başlatamadı. Daha sonra tekrar deneyin.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_GENERAL" xml:space="preserve">
+    <value>Ödeme başlatılamadı. Tekrar deneyin.</value>
+  </data>
+  <data name="GO_PAYMENT_UNAVAILABLE" xml:space="preserve">
+    <value>Çevrimiçi ödeme kullanılamıyor</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
+    <value>Bakiye yükle</value>
+  </data>
+  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
+    <value>Başka tutar</value>
+  </data>
+  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
+    <value>Ödeme yöntemi</value>
+  </data>
+  <data name="GO_PAYMENT_PAY" xml:space="preserve">
+    <value>{0} öde</value>
+  </data>
+  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
+    <value>Öde</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
+    <value>Ödeme bekleniyor</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
+    <value>Ödeme sayfasında ödeyin. Sonuç burada görünecek.</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
+    <value>Tutar</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
+    <value>Ödeme sayfasını aç</value>
+  </data>
+  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
+    <value>Bakiye yüklendi!</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
+    <value>Hesabınıza +{0} eklendi</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
+    <value>Ödeme başarısız</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
+    <value>Ödeme tamamlanmadı. Tekrar deneyebilirsiniz.</value>
+  </data>
+  <data name="GO_PAYMENT_RETRY" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
+    <value>{0} eksik — bir tutar seçin</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
+    <value>{0} yükle</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
+    <value>Asgari ödeme — yalnızca bakiyeden</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
+    <value>Rezervasyon oluşturuldu. Rezervasyonlarım bölümünden ödeyin.</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
+    <value>Ödeme başlatılamadı. Rezervasyon oluşturuldu, Rezervasyonlarım bölümünden ödeyin.</value>
+  </data>
+  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
+    <value>Rezervasyon ödendi</value>
+  </data>
+  <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
+    <value>Bu rezervasyon artık çevrimiçi ödenemiyor</value>
+  </data>
+  <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
+    <value>Rezervasyon şu anda ödeniyor. Daha sonra tekrar deneyin.</value>
+  </data>
 </root>

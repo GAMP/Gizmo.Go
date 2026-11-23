@@ -66,12 +66,13 @@ namespace Gizmo.Go.Provider.Direct.Services
             return BookingMapper.Map(result);
         }
 
-        public async Task<BookingResult> BookAsync(Guid offerId, decimal amount, CancellationToken cancellationToken = default)
+        public async Task<BookingResult> BookAsync(Guid offerId, decimal amount, int? paymentMethodId = null, CancellationToken cancellationToken = default)
         {
             var model = new UserReservationBookModel
             {
-                OfferId = offerId,
-                Amount  = amount,
+                OfferId         = offerId,
+                Amount          = amount,
+                PaymentMethodId = paymentMethodId,
             };
 
             var result = await Client.BookAsync(model, cancellationToken);

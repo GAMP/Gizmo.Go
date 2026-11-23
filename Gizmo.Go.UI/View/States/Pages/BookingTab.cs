@@ -69,4 +69,25 @@ namespace Gizmo.Go.UI.View.States.Pages
         /// </summary>
         Minimum
     }
+
+    /// <summary>
+    /// How the user pays the booking.
+    /// </summary>
+    public enum BookingPaymentMethodKind
+    {
+        /// <summary>
+        /// From the club balance (deposit).
+        /// </summary>
+        Balance,
+
+        /// <summary>
+        /// Top up the missing amount online, then pay from the balance.
+        /// </summary>
+        TopUp,
+
+        /// <summary>
+        /// Pay the whole amount online at the booking.
+        /// </summary>
+        Pay
+    }
 }

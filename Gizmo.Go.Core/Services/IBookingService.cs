@@ -39,10 +39,11 @@ namespace Gizmo.Go.Core.Services
         Task<BookingOfferResult> CreateOfferAsync(int branchId, DateTime startUtc, int duration, IReadOnlyList<int> hostIds, CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Books the offer, paying the amount from the user deposit.
+        /// Books the offer, paying the amount from the user deposit or, with a payment method, online.
         /// </summary>
         /// <param name="offerId">Offer id.</param>
-        /// <param name="amount">Amount to pay: from the minimum payment up to the total, or 0 when the club minimum is 0.</param>
-        Task<BookingResult> BookAsync(Guid offerId, decimal amount, CancellationToken cancellationToken = default);
+        /// <param name="amount">Amount to pay: from the minimum payment up to the total, or 0 when the club minimum is 0; the total with an online payment.</param>
+        /// <param name="paymentMethodId">Online payment method id; null pays from the deposit.</param>
+        Task<BookingResult> BookAsync(Guid offerId, decimal amount, int? paymentMethodId = null, CancellationToken cancellationToken = default);
     }
 }

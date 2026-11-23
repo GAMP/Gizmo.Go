@@ -1,3 +1,4 @@
+using Gizmo.Go.Core.Models.Payment;
 using Gizmo.Go.Core.Models.Reservation;
 using Gizmo.UI;
 using Gizmo.UI.View.States;
@@ -48,5 +49,15 @@ namespace Gizmo.Go.UI.View.States.Pages
         public int? ConfirmingCancelId { get; internal set; }
 
         public bool IsCanceling { get; internal set; }
+
+        /// <summary>
+        /// Gets whether the payment sheet of a reservation is open.
+        /// </summary>
+        public bool IsPaying { get; internal set; }
+
+        /// <summary>
+        /// Gets the online payment methods: with one method "Pay" opens the payment page at once.
+        /// </summary>
+        public ViewBlock<PaymentOptions> PaymentOptions { get; } = new();
     }
 }

@@ -1558,4 +1558,103 @@
   <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
     <value>ελεύθερα: {0}</value>
   </data>
+  <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
+    <value>Εισαγάγετε το ποσό</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MIN" xml:space="preserve">
+    <value>Το ελάχιστο ποσό είναι {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MAX" xml:space="preserve">
+    <value>Το μέγιστο ποσό είναι {0}</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_AMOUNT" xml:space="preserve">
+    <value>Αυτό το ποσό δεν επιτρέπεται. Επιλέξτε άλλο.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_METHOD" xml:space="preserve">
+    <value>Αυτός ο τρόπος πληρωμής δεν είναι διαθέσιμος. Επιλέξτε άλλον.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_PROVIDER" xml:space="preserve">
+    <value>Η υπηρεσία πληρωμών δεν μπόρεσε να ξεκινήσει την πληρωμή. Δοκιμάστε αργότερα.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_GENERAL" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η έναρξη της πληρωμής. Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="GO_PAYMENT_UNAVAILABLE" xml:space="preserve">
+    <value>Η ηλεκτρονική πληρωμή δεν είναι διαθέσιμη</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
+    <value>Φόρτιση υπολοίπου</value>
+  </data>
+  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
+    <value>Άλλο ποσό</value>
+  </data>
+  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
+    <value>Τρόπος πληρωμής</value>
+  </data>
+  <data name="GO_PAYMENT_PAY" xml:space="preserve">
+    <value>Πληρωμή {0}</value>
+  </data>
+  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
+    <value>Πληρωμή</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
+    <value>Αναμονή πληρωμής</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
+    <value>Πληρώστε στη σελίδα πληρωμής. Το αποτέλεσμα θα εμφανιστεί εδώ.</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
+    <value>Ποσό</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
+    <value>Άνοιγμα σελίδας πληρωμής</value>
+  </data>
+  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
+    <value>Το υπόλοιπο φορτίστηκε!</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
+    <value>+{0} προστέθηκαν στον λογαριασμό σας</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
+    <value>Η πληρωμή απέτυχε</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
+    <value>Η πληρωμή δεν ολοκληρώθηκε. Μπορείτε να δοκιμάσετε ξανά.</value>
+  </data>
+  <data name="GO_PAYMENT_RETRY" xml:space="preserve">
+    <value>Δοκιμάστε ξανά</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
+    <value>Λείπουν {0} — επιλέξτε ποσό</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
+    <value>Φόρτιση {0}</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
+    <value>Φόρτιση</value>
+  </data>
+  <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
+    <value>Ελάχιστη πληρωμή — μόνο από το υπόλοιπο</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
+    <value>Η κράτηση δημιουργήθηκε. Πληρώστε την στις «Οι κρατήσεις μου».</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η έναρξη της πληρωμής. Η κράτηση δημιουργήθηκε, πληρώστε την στις «Οι κρατήσεις μου».</value>
+  </data>
+  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
+    <value>Η κράτηση πληρώθηκε</value>
+  </data>
+  <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
+    <value>Αυτή η κράτηση δεν μπορεί πλέον να πληρωθεί ηλεκτρονικά</value>
+  </data>
+  <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
+    <value>Η κράτηση πληρώνεται αυτή τη στιγμή. Δοκιμάστε αργότερα.</value>
+  </data>
 </root>

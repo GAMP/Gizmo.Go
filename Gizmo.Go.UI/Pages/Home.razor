@@ -12,7 +12,10 @@
 
     <div class="page-home__content">
 
-        <BalanceCards Balance="@HomeViewState.Balance.Value" IsLoading="@HomeViewState.Balance.IsLoading" />
+        <BalanceCards Balance="@HomeViewState.Balance.Value"
+                      IsLoading="@HomeViewState.Balance.IsLoading"
+                      IsTopUpEnabled="@HomeViewState.IsTopUpEnabled"
+                      OnTopUp="HomeViewService.TopUpAsync" />
 
         @if (HomeViewState.Reservation.IsLoading || HomeViewState.Reservation.Value is not null)
         {

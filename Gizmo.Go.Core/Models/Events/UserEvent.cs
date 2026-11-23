@@ -1,3 +1,5 @@
+using Gizmo.Go.Core.Models.Payment;
+
 namespace Gizmo.Go.Core.Models.Events
 {
     /// <summary>
@@ -28,6 +30,24 @@ namespace Gizmo.Go.Core.Models.Events
     {
         Created,
         Canceled
+    }
+
+    /// <summary>
+    /// An online payment of the user was completed (the money is applied).
+    /// </summary>
+    public sealed class UserPaymentCompletedEvent : UserEvent
+    {
+        public Guid Intent { get; init; }
+    }
+
+    /// <summary>
+    /// An online payment of the user failed, was declined, expired or was canceled.
+    /// </summary>
+    public sealed class UserPaymentFailedEvent : UserEvent
+    {
+        public Guid Intent { get; init; }
+
+        public GoPaymentIntentState State { get; init; }
     }
 
     /// <summary>

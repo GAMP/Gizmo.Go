@@ -1,5 +1,8 @@
+using Gizmo.Go.Core.Models.Payment;
 using Gizmo.Go.Core.Models.Reservation;
 using Gizmo.Go.Core.Services;
+using Gizmo.Go.Provider.Direct.Helpers;
+using Gizmo.Go.Provider.Direct.Mappers.Payment;
 using Gizmo.Go.Provider.Direct.Mappers.Reservation;
 using Gizmo.Server.Exceptions;
 using Gizmo.Web.Api.Clients;
@@ -35,9 +38,40 @@ namespace Gizmo.Go.Provider.Direct.Services
                 await client.CancelAsync(id, cancellationToken);
                 return ReservationCancelResult.Success;
             }
+            catch (Exception ex) when (ex.IsExceptionCode(ExceptionCode.HostReservation, ReservationErrorCode.PaymentInProgress))
+            {
+                return ReservationCancelResult.PaymentInProgress;
+            }
             catch (Exception ex) when (ex.IsExceptionCode(ExceptionCode.EntityNotFound) || ex.IsExceptionCode(ExceptionCode.HostReservation))
             {
                 return ReservationCancelResult.NotAvailable;
+            }
+        }
+
+        public async Task<ReservationPayResult> PayAsync(int reservationId, int methodId, CancellationToken cancellationToken = default)
+        {
+            var client = _serviceProvider.GetRequiredService<ReservationsClient>();
+            var model = new UserReservationPayModel
+            {
+                ReservationId   = reservationId,
+                PaymentMethodId = methodId,
+            };
+
+            var result = await client.PayAsync(model, cancellationToken);
+            return ReservationMapper.Map(result);
+        }
+
+        public async Task<PaymentIntentStatus?> GetPaymentStateAsync(Guid intent, CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                var client = _serviceProvider.GetRequiredService<ReservationsClient>();
+                var model = await client.PaymentStateAsync(new UserPaymentIntentFilter { Intent = intent }, cancellationToken);
+                return PaymentMapper.Map(model);
+            }
+            catch (Exception ex) when (ex.IsExceptionCode(ExceptionCode.EntityNotFound))
+            {
+                return null;
             }
         }
 

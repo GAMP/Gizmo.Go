@@ -1,0 +1,132 @@
+using Gizmo.Go.Core.Models.Payment;
+
+namespace Gizmo.Go.UI.Services.Dialog
+{
+    /// <summary>
+    /// What the payment sheet is opened for.
+    /// </summary>
+    public enum PaymentRequestKind
+    {
+        /// <summary>
+        /// The top up form of the balance.
+        /// </summary>
+        TopUp,
+
+        /// <summary>
+        /// A top up of a chosen amount with a chosen method, started at once.
+        /// </summary>
+        TopUpStart,
+
+        /// <summary>
+        /// The online payment of a not paid reservation.
+        /// </summary>
+        ReservationPay,
+
+        /// <summary>
+        /// A payment the caller already started (the booking with an online payment).
+        /// </summary>
+        Existing
+    }
+
+    /// <summary>
+    /// Request to the payment sheet.
+    /// </summary>
+    public sealed class PaymentRequest
+    {
+        private PaymentRequest(PaymentRequestKind kind)
+        {
+            Kind = kind;
+        }
+
+        public PaymentRequestKind Kind { get; }
+
+        /// <summary>
+        /// Gets the amount: the preselected top up amount or the amount to top up.
+        /// </summary>
+        public decimal? Amount { get; private init; }
+
+        /// <summary>
+        /// Gets the online payment method id of a top up started at once.
+        /// </summary>
+        public int? MethodId { get; private init; }
+
+        /// <summary>
+        /// Gets the reservation to pay.
+        /// </summary>
+        public int? ReservationId { get; private init; }
+
+        /// <summary>
+        /// Gets the payment that is already started.
+        /// </summary>
+        public PaymentStart? Payment { get; private init; }
+
+        /// <summary>
+        /// Gets the window opened in the click of the user for the payment page (null when none was opened).
+        /// The sheet redirects it to the payment page or closes it.
+        /// </summary>
+        public IDisposable? Placeholder { get; private init; }
+
+        /// <summary>
+        /// Gets whether the money goes to the balance of the user.
+        /// </summary>
+        public bool IsTopUp => Kind is PaymentRequestKind.TopUp or PaymentRequestKind.TopUpStart;
+
+        /// <summary>
+        /// The top up form; <paramref name="amount"/> is the preselected amount.
+        /// </summary>
+        public static PaymentRequest TopUp(decimal? amount = null) =>
+            new(PaymentRequestKind.TopUp) { Amount = amount };
+
+        /// <summary>
+        /// A top up started at once.
+        /// </summary>
+        public static PaymentRequest TopUpStart(decimal amount, int methodId, IDisposable? placeholder = null) =>
+            new(PaymentRequestKind.TopUpStart) { Amount = amount, MethodId = methodId, Placeholder = placeholder };
+
+        /// <summary>
+        /// The payment of a not paid reservation: the method choice when there are several methods, otherwise started at once.
+        /// </summary>
+        public static PaymentRequest ReservationPay(int reservationId, IDisposable? placeholder = null) =>
+            new(PaymentRequestKind.ReservationPay) { ReservationId = reservationId, Placeholder = placeholder };
+
+        /// <summary>
+        /// Waiting for a payment the caller already started.
+        /// </summary>
+        public static PaymentRequest Existing(PaymentStart payment, IDisposable? placeholder = null) =>
+            new(PaymentRequestKind.Existing) { Payment = payment, Amount = payment.Amount, Placeholder = placeholder };
+    }
+
+    /// <summary>
+    /// How the payment sheet was left.
+    /// </summary>
+    public enum PaymentDialogOutcome
+    {
+        /// <summary>
+        /// The sheet was closed without a result (also the overlay and the global cancellation).
+        /// </summary>
+        Closed,
+
+        /// <summary>
+        /// The payment is completed.
+        /// </summary>
+        Completed,
+
+        /// <summary>
+        /// The payment failed, was declined, expired or was canceled.
+        /// </summary>
+        Failed,
+
+        /// <summary>
+        /// The reservation cannot be paid online any more.
+        /// </summary>
+        NotPayable
+    }
+
+    /// <summary>
+    /// Result of the payment sheet.
+    /// </summary>
+    public sealed class PaymentDialogResult
+    {
+        public PaymentDialogOutcome Outcome { get; set; }
+    }
+}

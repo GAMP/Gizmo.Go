@@ -332,9 +332,52 @@
     color: $color-welcome-accent;
   }
 
-  // top up and card payment are not available yet (balance top up item)
+  // an online option the club does not offer, or that does not fit the chosen amount
   &--inactive {
+    opacity: 0.45;
     cursor: default;
+  }
+
+  // the part of a selected option that opens under its card (the top up form, the payment method)
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: -2px 0 4px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    border: 1px solid rgba($color-welcome-accent-mid, 0.25);
+    border-radius: 12px;
+    background: rgba($color-text-on-primary, 0.03);
+  }
+
+  &__warning {
+    margin: 0;
+    font-family: 'Noto Sans', $font-family-base;
+    font-size: 12px;
+    line-height: 17px;
+    color: $color-warning;
+  }
+
+  &__action {
+    width: 100%;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: $color-welcome-btn-primary;
+    color: $color-text-on-primary;
+    font-family: 'Noto Sans', $font-family-base;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
   }
 }
 

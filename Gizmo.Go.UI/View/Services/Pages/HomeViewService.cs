@@ -27,8 +27,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly IAuthService _authService;
         private readonly IAuthOptionsService _authOptionsService;
         private readonly ILadderService _ladderService;
-        private readonly IUserBalanceService _userBalanceService;
+        private readonly IUserBalanceStateService _balanceStateService;
         private readonly IUserEventsService _userEventsService;
+        private readonly IPaymentService _paymentService;
         private readonly IReservationService _reservationService;
         private readonly INewsService _newsService;
         private readonly IBranchProvider _branchProvider;
@@ -36,6 +37,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly NavigationService _navigationService;
 
         private CancellationTokenSource? _loadCts;
+        private bool _isTopUpSheetOpen;
 
         public HomeViewService(
             HomeViewState viewState,
@@ -44,8 +46,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IAuthService authService,
             IAuthOptionsService authOptionsService,
             ILadderService ladderService,
-            IUserBalanceService userBalanceService,
+            IUserBalanceStateService balanceStateService,
             IUserEventsService userEventsService,
+            IPaymentService paymentService,
             IReservationService reservationService,
             INewsService newsService,
             IBranchProvider branchProvider,
@@ -55,8 +58,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _authService = authService;
             _authOptionsService = authOptionsService;
             _ladderService = ladderService;
-            _userBalanceService = userBalanceService;
+            _balanceStateService = balanceStateService;
             _userEventsService = userEventsService;
+            _paymentService = paymentService;
             _reservationService = reservationService;
             _newsService = newsService;
             _branchProvider = branchProvider;
@@ -95,6 +99,31 @@ namespace Gizmo.Go.UI.View.Services.Pages
             }
         }
 
+        /// <summary>
+        /// Opens the top up sheet; the sheet refreshes the shared balance after a completed top up.
+        /// </summary>
+        public async Task TopUpAsync()
+        {
+            // one sheet at a time: a second tap must not open another one
+            if (_isTopUpSheetOpen)
+                return;
+
+            _isTopUpSheetOpen = true;
+
+            try
+            {
+                await _dialogService.ShowPaymentDialogAsync(PaymentRequest.TopUp());
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot show the top up sheet.");
+            }
+            finally
+            {
+                _isTopUpSheetOpen = false;
+            }
+        }
+
         public void OpenProfile() => _navigationService.NavigateTo(NavigationHelper.ProfileRoute, NavigationHelper.InAppNavigation);
 
         public void OpenAllNews() => _navigationService.NavigateTo(NavigationHelper.NewsRoute, NavigationHelper.InAppNavigation);
@@ -117,6 +146,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             _authService.StateChanged += OnAuthStateChanged;
             _userEventsService.EventReceived += OnUserEventReceived;
+            _balanceStateService.Changed += OnBalanceChanged;
             return base.OnInitializing(ct);
         }
 
@@ -124,6 +154,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             _authService.StateChanged -= OnAuthStateChanged;
             _userEventsService.EventReceived -= OnUserEventReceived;
+            _balanceStateService.Changed -= OnBalanceChanged;
             base.OnDisposing(isDisposing);
         }
 
@@ -152,8 +183,10 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ResetBlocks();
         }
 
-        // the balance and news blocks follow the user events while the screen is open (top ups, usage charges, news changes);
-        // the old value stays on screen until the new one arrives
+        // the shared balance reloads itself on a balance signal (top ups, usage charges): the screen only redraws
+        private void OnBalanceChanged(object? sender, EventArgs e) => DebounceViewStateChanged();
+
+        // the news block follows the user events while the screen is open; the old value stays on screen until the new one arrives
         private void OnUserEventReceived(object? sender, UserEvent userEvent)
         {
             var loadCts = _loadCts;
@@ -162,10 +195,6 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             switch (userEvent)
             {
-                case UserBalanceChangedEvent:
-                    _ = ViewState.Balance.LoadAsync(ct => _userBalanceService.GetAsync(ct)!, Logger, "balance", DebounceViewStateChanged, loadCts.Token);
-                    break;
-
                 case NewsChangedEvent:
                     _ = ViewState.News.LoadAsync(ct => _newsService.GetListAsync(CarouselNewsCount, ct)!, Logger, "news", DebounceViewStateChanged, loadCts.Token);
                     break;
@@ -184,8 +213,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             ViewState.Logo.Reset();
             ViewState.Level.Reset();
-            ViewState.Balance.Reset();
             ViewState.Reservation.Reset();
+            ViewState.PaymentOptions.Reset();
             ViewState.News.Reset();
             ViewState.Clubs.Reset();
             ViewState.SelectedCity = null;
@@ -203,9 +232,10 @@ namespace Gizmo.Go.UI.View.Services.Pages
             await Task.WhenAll(
                 ViewState.Logo.LoadAsync(async ct => (await _authOptionsService.GetAsync(ct))?.LogoUrl, Logger, "logo", DebounceViewStateChanged, cancellationToken),
                 ViewState.Level.LoadAsync(ct => _ladderService.GetLevelAsync(ct), Logger, "ladder level", DebounceViewStateChanged, cancellationToken),
-                ViewState.Balance.LoadAsync(ct => _userBalanceService.GetAsync(ct)!, Logger, "balance", DebounceViewStateChanged, cancellationToken),
+                _balanceStateService.RefreshAsync(),
                 ViewState.Reservation.LoadAsync(async ct => (await _reservationService.GetCurrentAsync(ct)).FirstOrDefault(), Logger, "nearest reservation", DebounceViewStateChanged, cancellationToken),
                 ViewState.News.LoadAsync(ct => _newsService.GetListAsync(CarouselNewsCount, ct)!, Logger, "news", DebounceViewStateChanged, cancellationToken),
+                ViewState.PaymentOptions.LoadAsync(ct => _paymentService.GetOptionsAsync(ct)!, Logger, "top up options", DebounceViewStateChanged, cancellationToken),
                 LoadClubsAsync(cancellationToken));
 
             if (!cancellationToken.IsCancellationRequested)

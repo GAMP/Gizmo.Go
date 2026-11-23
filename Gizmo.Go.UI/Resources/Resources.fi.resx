@@ -1558,4 +1558,103 @@
   <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
     <value>vapaana: {0}</value>
   </data>
+  <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
+    <value>Syötä summa</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MIN" xml:space="preserve">
+    <value>Vähimmäissumma on {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MAX" xml:space="preserve">
+    <value>Enimmäissumma on {0}</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_AMOUNT" xml:space="preserve">
+    <value>Tämä summa ei ole sallittu. Valitse toinen.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_METHOD" xml:space="preserve">
+    <value>Tämä maksutapa ei ole käytettävissä. Valitse toinen.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_PROVIDER" xml:space="preserve">
+    <value>Maksupalvelu ei voinut aloittaa maksua. Yritä myöhemmin uudelleen.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_GENERAL" xml:space="preserve">
+    <value>Maksua ei voitu aloittaa. Yritä uudelleen.</value>
+  </data>
+  <data name="GO_PAYMENT_UNAVAILABLE" xml:space="preserve">
+    <value>Verkkomaksu ei ole käytettävissä</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
+    <value>Lataa saldoa</value>
+  </data>
+  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
+    <value>Muu summa</value>
+  </data>
+  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
+    <value>Maksutapa</value>
+  </data>
+  <data name="GO_PAYMENT_PAY" xml:space="preserve">
+    <value>Maksa {0}</value>
+  </data>
+  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
+    <value>Maksa</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
+    <value>Odotetaan maksua</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
+    <value>Maksa maksusivulla. Tulos näkyy tässä.</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
+    <value>Summa</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
+    <value>Avaa maksusivu</value>
+  </data>
+  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
+    <value>Saldo ladattu!</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
+    <value>+{0} lisätty tilillesi</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
+    <value>Maksu epäonnistui</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
+    <value>Maksua ei suoritettu loppuun. Voit yrittää uudelleen.</value>
+  </data>
+  <data name="GO_PAYMENT_RETRY" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
+    <value>Puuttuu {0} — valitse summa</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
+    <value>Lataa {0}</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
+    <value>Lataa</value>
+  </data>
+  <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
+    <value>Vähimmäismaksu — vain saldosta</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
+    <value>Varaus luotu. Maksa se kohdassa Omat varaukset.</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
+    <value>Maksua ei voitu aloittaa. Varaus on luotu, maksa se kohdassa Omat varaukset.</value>
+  </data>
+  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
+    <value>Varaus maksettu</value>
+  </data>
+  <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
+    <value>Tätä varausta ei voi enää maksaa verkossa</value>
+  </data>
+  <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
+    <value>Varausta maksetaan parhaillaan. Yritä myöhemmin uudelleen.</value>
+  </data>
 </root>

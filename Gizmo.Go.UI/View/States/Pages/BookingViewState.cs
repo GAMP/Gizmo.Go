@@ -1,6 +1,9 @@
 using Gizmo.Go.Core.Models.Balance;
 using Gizmo.Go.Core.Models.Booking;
 using Gizmo.Go.Core.Models.Branch;
+using Gizmo.Go.Core.Models.Payment;
+using Gizmo.Go.UI.Helpers;
+using Gizmo.Go.UI.Services.Common;
 using Gizmo.UI;
 using Gizmo.UI.View.States;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +16,13 @@ namespace Gizmo.Go.UI.View.States.Pages
     [Register()]
     public sealed class BookingViewState : ViewStateBase
     {
+        private readonly IUserBalanceStateService _balanceStateService;
+
+        public BookingViewState(IUserBalanceStateService balanceStateService)
+        {
+            _balanceStateService = balanceStateService;
+        }
+
         /// <summary>
         /// Gets the club (name for the header and the time zone).
         /// </summary>
@@ -24,9 +34,14 @@ namespace Gizmo.Go.UI.View.States.Pages
         public ViewBlock<BookingOptions> Options { get; } = new();
 
         /// <summary>
-        /// Gets the deposit balance of the user for the payment method.
+        /// Gets the shared balance of the user for the payment method.
         /// </summary>
-        public ViewBlock<UserBalance> Balance { get; } = new();
+        public ViewBlock<UserBalance> Balance => _balanceStateService.Balance;
+
+        /// <summary>
+        /// Gets the top up options and the online payment methods for the payment method choice.
+        /// </summary>
+        public ViewBlock<PaymentOptions> PaymentOptions { get; } = new();
 
         /// <summary>
         /// Gets whether the club does not exist or is not active.
@@ -152,6 +167,79 @@ namespace Gizmo.Go.UI.View.States.Pages
             : AmountKind == BookingAmountKind.Minimum && Offer.MinimumPayment < Offer.Total ? Offer.MinimumPayment : Offer.Total;
 
         /// <summary>
+        /// Gets how the user pays.
+        /// </summary>
+        public BookingPaymentMethodKind PaymentMethod { get; internal set; }
+
+        /// <summary>
+        /// Gets the online payment method of the "Pay" option.
+        /// </summary>
+        public int? PayMethodId { get; internal set; }
+
+        /// <summary>
+        /// Gets the amount of the top up; null while a custom amount is empty or not a number.
+        /// </summary>
+        public decimal? TopUpAmount { get; internal set; }
+
+        /// <summary>
+        /// Gets whether the custom amount field of the top up is the chosen amount.
+        /// </summary>
+        public bool IsTopUpCustom { get; internal set; }
+
+        /// <summary>
+        /// Gets the text of the custom amount field of the top up.
+        /// </summary>
+        public string TopUpCustomText { get; internal set; } = string.Empty;
+
+        public TopUpAmountError TopUpAmountError { get; internal set; }
+
+        /// <summary>
+        /// Gets the online payment method of the top up.
+        /// </summary>
+        public int? TopUpMethodId { get; internal set; }
+
+        /// <summary>
+        /// Gets whether the user changed the top up amount (the missing amount is no longer preselected).
+        /// </summary>
+        public bool IsTopUpAmountChosen { get; internal set; }
+
+        /// <summary>
+        /// Gets whether the options offer an online top up (a method and an amount to choose).
+        /// </summary>
+        public bool IsTopUpAvailable => PaymentOptions.Value is { } options
+                                        && options.Methods.Count > 0
+                                        && (options.Presets.Count > 0 || options.IsCustomValueAllowed);
+
+        /// <summary>
+        /// Gets whether the options offer an online payment (a method).
+        /// </summary>
+        public bool IsOnlinePayAvailable => PaymentOptions.Value is { Methods.Count: > 0 };
+
+        /// <summary>
+        /// Gets whether the amount to pay is the whole total (an online payment pays only the whole amount).
+        /// </summary>
+        public bool IsFullAmount => Offer is not null && PaymentAmount == Offer.Total;
+
+        /// <summary>
+        /// Gets the amount the balance lacks for the payment; 0 when it is enough or the balance is unknown.
+        /// </summary>
+        public decimal MissingAmount => PaymentAmount is { } amount && Balance.Value is { } balance && balance.Balance < amount
+            ? amount - balance.Balance
+            : 0;
+
+        /// <summary>
+        /// Gets whether the booking can be made with the chosen payment method.
+        /// </summary>
+        public bool CanBook => PaymentAmount is { } amount
+                               && (amount == 0 || PaymentMethod switch
+                               {
+                                   BookingPaymentMethodKind.Balance => Balance.Value is { } balance && balance.Balance >= amount,
+                                   BookingPaymentMethodKind.Pay => IsOnlinePayAvailable && PayMethodId is not null && IsFullAmount,
+                                   // the user tops up first, then the balance is the method
+                                   _ => false
+                               });
+
+        /// <summary>
         /// Gets whether the session (date, start time and duration) is complete.
         /// </summary>
         public bool HasSession => Date is not null && StartTime is not null && Duration is not null;
@@ -208,7 +296,7 @@ namespace Gizmo.Go.UI.View.States.Pages
         {
             Club.Reset();
             Options.Reset();
-            Balance.Reset();
+            PaymentOptions.Reset();
             IsNotFound = false;
             Step = 1;
             IsFlowStartedInApp = false;
@@ -238,6 +326,22 @@ namespace Gizmo.Go.UI.View.States.Pages
             IsSummaryExpanded = true;
             Offer = null;
             AmountKind = BookingAmountKind.Full;
+            ResetPaymentMethod();
+        }
+
+        /// <summary>
+        /// Back to the balance method with an untouched top up form.
+        /// </summary>
+        internal void ResetPaymentMethod()
+        {
+            PaymentMethod = BookingPaymentMethodKind.Balance;
+            PayMethodId = null;
+            TopUpAmount = null;
+            IsTopUpCustom = false;
+            TopUpCustomText = string.Empty;
+            TopUpAmountError = TopUpAmountError.None;
+            TopUpMethodId = null;
+            IsTopUpAmountChosen = false;
         }
     }
 }

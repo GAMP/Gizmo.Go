@@ -1558,4 +1558,103 @@
   <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
     <value>ledige: {0}</value>
   </data>
+  <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
+    <value>Indtast beløbet</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MIN" xml:space="preserve">
+    <value>Minimumsbeløbet er {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MAX" xml:space="preserve">
+    <value>Maksimumsbeløbet er {0}</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_AMOUNT" xml:space="preserve">
+    <value>Dette beløb er ikke tilladt. Vælg et andet.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_METHOD" xml:space="preserve">
+    <value>Denne betalingsmetode er ikke tilgængelig. Vælg en anden.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_PROVIDER" xml:space="preserve">
+    <value>Betalingstjenesten kunne ikke starte betalingen. Prøv igen senere.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_GENERAL" xml:space="preserve">
+    <value>Betalingen kunne ikke startes. Prøv igen.</value>
+  </data>
+  <data name="GO_PAYMENT_UNAVAILABLE" xml:space="preserve">
+    <value>Onlinebetaling er ikke tilgængelig</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
+    <value>Indbetal på saldo</value>
+  </data>
+  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
+    <value>Andet beløb</value>
+  </data>
+  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
+    <value>Betalingsmetode</value>
+  </data>
+  <data name="GO_PAYMENT_PAY" xml:space="preserve">
+    <value>Betal {0}</value>
+  </data>
+  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
+    <value>Betal</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
+    <value>Venter på betaling</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
+    <value>Betal på betalingssiden. Resultatet vises her.</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
+    <value>Beløb</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
+    <value>Åbn betalingssiden</value>
+  </data>
+  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
+    <value>Beløbet er indsat!</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
+    <value>+{0} er indsat på din konto</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
+    <value>Betalingen mislykkedes</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
+    <value>Betalingen blev ikke gennemført. Du kan prøve igen.</value>
+  </data>
+  <data name="GO_PAYMENT_RETRY" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
+    <value>Der mangler {0} — vælg et beløb</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
+    <value>Indbetal {0}</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
+    <value>Indbetal</value>
+  </data>
+  <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
+    <value>Minimumsbetaling — kun fra saldoen</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
+    <value>Reservationen er oprettet. Betal den under Mine reservationer.</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
+    <value>Betalingen kunne ikke startes. Reservationen er oprettet, betal den under Mine reservationer.</value>
+  </data>
+  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
+    <value>Reservationen er betalt</value>
+  </data>
+  <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
+    <value>Denne reservation kan ikke længere betales online</value>
+  </data>
+  <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
+    <value>Reservationen betales lige nu. Prøv igen senere.</value>
+  </data>
 </root>

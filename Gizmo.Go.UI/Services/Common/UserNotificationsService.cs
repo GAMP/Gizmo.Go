@@ -5,6 +5,7 @@ using Gizmo.Go.Core.Models.Notification;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.Core.Services.Notification;
 using Gizmo.Go.UI.Helpers;
+using Gizmo.Go.UI.Services.Payment;
 using Gizmo.UI.Services;
 using Microsoft.Extensions.Logging;
 
@@ -16,20 +17,18 @@ namespace Gizmo.Go.UI.Services.Common
         private readonly IAuthService _authService;
         private readonly IAppLifecycleService _appLifecycleService;
         private readonly IUserEventsService _userEventsService;
-        private readonly IUserBalanceService _userBalanceService;
+        private readonly IUserBalanceStateService _balanceStateService;
+        private readonly IPaymentSessionService _paymentSessionService;
         private readonly INewsService _newsService;
         private readonly IDeviceSettingsService _deviceSettingsService;
         private readonly IGizmoGoNotificationsService _notificationsService;
         private readonly ILocalizationService _localizationService;
         private readonly ILogger<UserNotificationsService> _logger;
 
-        // the last known deposits of the session (the balance at the start, then the balance events): balance events also
-        // come with every usage charge, so a toast is shown only when the deposits grew
+        // the last known deposits of the session (the shared balance at the start, then its changes): the balance also
+        // changes with every usage charge, so a toast is shown only when the deposits grew
         private readonly object _depositsLock = new();
         private decimal? _lastDeposits;
-
-        // one balance read at a time: parallel reads may answer out of order and give two toasts for one top up
-        private readonly SemaphoreSlim _topUpCheckLock = new(1, 1);
 
         // the news ids the user could see last time: a news change event carries no news, the list is compared instead.
         // One save gives several events (the news and its branches), so the check runs once after a short delay
@@ -38,15 +37,14 @@ namespace Gizmo.Go.UI.Services.Common
         private HashSet<int>? _knownNewsIds;
         private bool _isNewsCheckPending;
 
-        // changes on every stop, so a baseline loaded for a previous session is not applied
-        private int _session;
         private bool _isRunning;
 
         public UserNotificationsService(
             IAuthService authService,
             IAppLifecycleService appLifecycleService,
             IUserEventsService userEventsService,
-            IUserBalanceService userBalanceService,
+            IUserBalanceStateService balanceStateService,
+            IPaymentSessionService paymentSessionService,
             INewsService newsService,
             IDeviceSettingsService deviceSettingsService,
             IGizmoGoNotificationsService notificationsService,
@@ -56,7 +54,8 @@ namespace Gizmo.Go.UI.Services.Common
             _authService = authService;
             _appLifecycleService = appLifecycleService;
             _userEventsService = userEventsService;
-            _userBalanceService = userBalanceService;
+            _balanceStateService = balanceStateService;
+            _paymentSessionService = paymentSessionService;
             _newsService = newsService;
             _deviceSettingsService = deviceSettingsService;
             _notificationsService = notificationsService;
@@ -74,6 +73,7 @@ namespace Gizmo.Go.UI.Services.Common
             _authService.StateChanged += OnAuthStateChanged;
             _appLifecycleService.Resumed += OnResumed;
             _userEventsService.EventReceived += OnEventReceived;
+            _balanceStateService.Changed += OnBalanceChanged;
 
             if (_authService.State == AuthState.Authenticated)
                 _ = StartAsync();
@@ -105,7 +105,7 @@ namespace Gizmo.Go.UI.Services.Common
                 _logger.LogError(ex, "Cannot start the user events.");
             }
 
-            await TrySetDepositsBaselineAsync();
+            SetDepositsBaseline();
             await TrySetNewsBaselineAsync();
         }
 
@@ -114,10 +114,7 @@ namespace Gizmo.Go.UI.Services.Common
             try
             {
                 lock (_depositsLock)
-                {
-                    _session++;
                     _lastDeposits = null;
-                }
 
                 lock (_newsLock)
                     _knownNewsIds = null;
@@ -130,70 +127,42 @@ namespace Gizmo.Go.UI.Services.Common
             }
         }
 
-        // the first top up after the start is compared with the current balance; without it (server not reachable) the first
-        // balance event only sets the baseline
-        private async Task TrySetDepositsBaselineAsync()
+        // the first top up after the start is compared with the current balance; without it (not loaded yet, server not
+        // reachable) the first loaded balance only sets the baseline
+        private void SetDepositsBaseline()
         {
-            int session;
+            if (_balanceStateService.Balance.Value is not { } balance)
+                return;
 
             lock (_depositsLock)
-            {
-                if (_lastDeposits.HasValue)
-                    return;
-
-                session = _session;
-            }
-
-            try
-            {
-                var balance = await _userBalanceService.GetAsync();
-
-                lock (_depositsLock)
-                {
-                    // a balance event that came first is newer than this value
-                    if (session == _session && !_lastDeposits.HasValue)
-                        _lastDeposits = balance.Deposits;
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning(ex, "Cannot load the balance for the top up notifications.");
-            }
+                _lastDeposits ??= balance.Deposits;
         }
 
-        // reads the deposits and keeps them as the known value; true when they grew. A failed read keeps the known value
-        private async Task<bool> IsTopUpAsync()
+        // the shared balance changed: a toast when the deposits grew and the top up sheet did not show the result itself
+        private async void OnBalanceChanged(object? sender, EventArgs e)
         {
-            await _topUpCheckLock.WaitAsync();
-
             try
             {
-                int session;
+                if (_balanceStateService.Balance.Value is not { } balance)
+                    return;
 
-                lock (_depositsLock)
-                    session = _session;
-
-                var balance = await _userBalanceService.GetAsync();
+                bool isTopUp;
 
                 lock (_depositsLock)
                 {
-                    // the balance of a previous session is not applied
-                    if (session != _session)
-                        return false;
-
-                    var isTopUp = _lastDeposits.HasValue && balance.Deposits > _lastDeposits.Value;
+                    isTopUp = _lastDeposits.HasValue && balance.Deposits > _lastDeposits.Value;
                     _lastDeposits = balance.Deposits;
-                    return isTopUp;
                 }
+
+                if (!isTopUp || _paymentSessionService.ConsumeTopUpToastSuppression())
+                    return;
+
+                if ((await _deviceSettingsService.GetAsync()).PersonalNotifications)
+                    await ShowAsync(_localizationService.GetString(nameof(Autogenerated.Resources.GO_NOTIFY_BALANCE_TOPUP)), NavigationHelper.HomePage);
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "Cannot load the balance for the top up notification.");
-                return false;
-            }
-            finally
-            {
-                _topUpCheckLock.Release();
+                _logger.LogError(ex, "Cannot show the top up notification.");
             }
         }
 
@@ -201,9 +170,6 @@ namespace Gizmo.Go.UI.Services.Common
         {
             try
             {
-                // the balance event is a signal: the deposits are read, then compared with the known value
-                var isTopUp = userEvent is UserBalanceChangedEvent && await IsTopUpAsync();
-
                 var settings = await _deviceSettingsService.GetAsync();
                 switch (userEvent)
                 {
@@ -212,10 +178,6 @@ namespace Gizmo.Go.UI.Services.Common
                                 ? nameof(Autogenerated.Resources.GO_NOTIFY_RESERVATION_CREATED)
                                 : nameof(Autogenerated.Resources.GO_NOTIFY_RESERVATION_CANCELED), reservation.ReservationId),
                             NavigationHelper.GetReservationRoute(reservation.ReservationId));
-                        break;
-
-                    case UserBalanceChangedEvent when isTopUp && settings.PersonalNotifications:
-                        await ShowAsync(_localizationService.GetString(nameof(Autogenerated.Resources.GO_NOTIFY_BALANCE_TOPUP)), NavigationHelper.HomePage);
                         break;
 
                     case NewsChangedEvent:

@@ -1558,4 +1558,103 @@
   <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
     <value>свободно: {0}</value>
   </data>
+  <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
+    <value>Введите сумму</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MIN" xml:space="preserve">
+    <value>Минимальная сумма — {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_MAX" xml:space="preserve">
+    <value>Максимальная сумма — {0}</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_AMOUNT" xml:space="preserve">
+    <value>Эта сумма недоступна. Выберите другую.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_METHOD" xml:space="preserve">
+    <value>Этот способ оплаты недоступен. Выберите другой.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_PROVIDER" xml:space="preserve">
+    <value>Платёжный сервис не смог начать оплату. Попробуйте позже.</value>
+  </data>
+  <data name="GO_PAYMENT_ERROR_GENERAL" xml:space="preserve">
+    <value>Не удалось начать оплату. Попробуйте ещё раз.</value>
+  </data>
+  <data name="GO_PAYMENT_UNAVAILABLE" xml:space="preserve">
+    <value>Онлайн-оплата недоступна</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
+    <value>Пополнение баланса</value>
+  </data>
+  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
+    <value>Другая сумма</value>
+  </data>
+  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
+    <value>Способ оплаты</value>
+  </data>
+  <data name="GO_PAYMENT_PAY" xml:space="preserve">
+    <value>Оплатить {0}</value>
+  </data>
+  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
+    <value>Оплатить</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
+    <value>Ожидаем оплату</value>
+  </data>
+  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
+    <value>Оплатите на странице оплаты. Результат появится здесь.</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
+    <value>Сумма</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
+    <value>Открыть страницу оплаты</value>
+  </data>
+  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
+    <value>Баланс пополнен!</value>
+  </data>
+  <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
+    <value>+{0} зачислено на ваш счёт</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
+    <value>Оплата не прошла</value>
+  </data>
+  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
+    <value>Платёж не завершён. Можно попробовать снова.</value>
+  </data>
+  <data name="GO_PAYMENT_RETRY" xml:space="preserve">
+    <value>Попробовать снова</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
+    <value>Не хватает {0} — выберите сумму</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
+    <value>Пополнить {0}</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
+    <value>Пополнить</value>
+  </data>
+  <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
+    <value>Минимальный платёж — только с баланса</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
+    <value>Бронь создана. Оплатите её в «Мои бронирования».</value>
+  </data>
+  <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
+    <value>Не удалось начать оплату. Бронь создана, оплатите её в «Мои бронирования».</value>
+  </data>
+  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
+    <value>Бронь оплачена</value>
+  </data>
+  <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
+    <value>Эту бронь больше нельзя оплатить онлайн</value>
+  </data>
+  <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
+    <value>Бронь сейчас оплачивается. Попробуйте позже.</value>
+  </data>
 </root>

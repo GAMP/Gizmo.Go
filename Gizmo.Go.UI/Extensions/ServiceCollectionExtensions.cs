@@ -2,6 +2,7 @@ using Gizmo.Go.Core.Services.Notification;
 using Gizmo.Go.UI.Services.Common;
 using Gizmo.Go.UI.Services.Dialog;
 using Gizmo.Go.UI.Services.Notification;
+using Gizmo.Go.UI.Services.Payment;
 using Gizmo.Go.UI.Services.PasswordRecovery;
 using Gizmo.Go.UI.Services.Profile;
 using Gizmo.Go.UI.Services.Registration;
@@ -22,7 +23,9 @@ namespace Gizmo.Go.UI.Extensions
             services.AddSingleton<IUserLoginStatusService, UserLoginStatusService>();
             services.AddSingleton<IAuthOptionsService, AuthOptionsService>();
             services.AddSingleton<IAuthFlowService, AuthFlowService>();
+            services.AddSingleton<IUserBalanceStateService, UserBalanceStateService>();
             services.AddSingleton<IUserNotificationsService, UserNotificationsService>();
+            services.AddSingleton<IPaymentSessionService, PaymentSessionService>();
 
             services.AddSingleton<GizmoGoNotificationsService>();
             services.AddSingleton<IGizmoGoNotificationsService>(sp => sp.GetRequiredService<GizmoGoNotificationsService>());

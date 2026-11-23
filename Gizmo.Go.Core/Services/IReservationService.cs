@@ -1,3 +1,4 @@
+using Gizmo.Go.Core.Models.Payment;
 using Gizmo.Go.Core.Models.Reservation;
 
 namespace Gizmo.Go.Core.Services
@@ -22,5 +23,18 @@ namespace Gizmo.Go.Core.Services
         /// Cancels a not started reservation owned by the user.
         /// </summary>
         Task<ReservationCancelResult> CancelAsync(int id, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Starts the online payment of the whole outstanding amount of a not paid reservation owned by the user.
+        /// </summary>
+        /// <param name="reservationId">Reservation id.</param>
+        /// <param name="methodId">Online payment method id.</param>
+        Task<ReservationPayResult> PayAsync(int reservationId, int methodId, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Gets the state of an own reservation payment (an abandoned one is cancelled by the server); null when the intent is unknown.
+        /// </summary>
+        /// <param name="intent">Payment intent id.</param>
+        Task<PaymentIntentStatus?> GetPaymentStateAsync(Guid intent, CancellationToken cancellationToken = default);
     }
 }

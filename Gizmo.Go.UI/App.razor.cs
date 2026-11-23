@@ -47,6 +47,9 @@ namespace Gizmo.Go.UI
         private IUserNotificationsService UserNotificationsService { get; set; } = null!;
 
         [Inject]
+        private IUserBalanceStateService UserBalanceStateService { get; set; } = null!;
+
+        [Inject]
         private ILogger<App> Logger { get; set; } = null!;
 
         private bool _initialized;
@@ -65,6 +68,9 @@ namespace Gizmo.Go.UI
                 await SetStartCultureAsync();
                 await ServiceProvider.InitializeViewsServices();
                 await AppLifecycleService.InitializeAsync();
+
+                // the shared balance follows the login and the balance signals; started before the toasts that read it
+                UserBalanceStateService.Run();
 
                 // toasts for the real-time events of the user (connects when the session is restored)
                 UserNotificationsService.Run();

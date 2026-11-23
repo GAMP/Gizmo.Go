@@ -1,7 +1,9 @@
 using Gizmo.Client.UI;
+using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Components.Dialog;
 using Gizmo.UI;
 using Gizmo.UI.Services;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -9,11 +11,14 @@ namespace Gizmo.Go.UI.Services.Dialog
 {
     public sealed class GizmoGoDialogService : DialogServiceBase, IGizmoGoDialogService
     {
+        private readonly IServiceProvider _serviceProvider;
+
         public GizmoGoDialogService(
             IOptionsMonitor<DialogOptions> options,
             IServiceProvider serviceProvider,
             ILogger<GizmoGoDialogService> logger) : base(options, serviceProvider, logger)
         {
+            _serviceProvider = serviceProvider;
         }
 
         public Task<AddDialogResult<UserAgreementResult>> ShowUserAgreementDialogAsync(UserAgreementDialogParameters userAgreementDialogParameters, CancellationToken cancellationToken = default)
@@ -117,6 +122,32 @@ namespace Gizmo.Go.UI.Services.Dialog
                 Closable = false,
                 CloseOnClick = false
             }, default, cancellationToken);
+        }
+
+        public async Task<PaymentDialogResult> ShowPaymentDialogAsync(PaymentRequest request, CancellationToken cancellationToken = default)
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                [nameof(PaymentDialog.Request)] = request
+            };
+
+            // the sheet is left only with its own buttons: a tap outside must not drop a payment that may already be running
+            var dialog = await ShowDialogAsync<PaymentDialog, PaymentDialogResult>(parameters, new DialogDisplayOptions()
+            {
+                Closable = false,
+                CloseOnClick = false
+            }, default, cancellationToken);
+
+            if (dialog.Result != AddComponentResultCode.Opened)
+            {
+                // the sheet did not take the window of the click: it is closed here
+                if (request.Placeholder is not null)
+                    await _serviceProvider.GetRequiredService<IExternalLauncher>().ClosePlaceholderAsync(request.Placeholder);
+
+                return new PaymentDialogResult();
+            }
+
+            return await dialog.WaitForResultAsync() ?? new PaymentDialogResult();
         }
     }
 }

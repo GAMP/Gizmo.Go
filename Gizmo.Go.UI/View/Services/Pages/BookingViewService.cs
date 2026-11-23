@@ -1,7 +1,11 @@
 using Gizmo.Go.Core.Models.Booking;
 using Gizmo.Go.Core.Models.Branch;
+using Gizmo.Go.Core.Models.Notification;
+using Gizmo.Go.Core.Models.Payment;
 using Gizmo.Go.Core.Services;
+using Gizmo.Go.Core.Services.Notification;
 using Gizmo.Go.UI.Helpers;
+using Gizmo.Go.UI.Services.Common;
 using Gizmo.Go.UI.Services.Dialog;
 using Gizmo.Go.UI.View.States.Pages;
 using Gizmo.UI;
@@ -28,7 +32,10 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         private readonly IBookingService _bookingService;
         private readonly IBranchProvider _branchProvider;
-        private readonly IUserBalanceService _balanceService;
+        private readonly IUserBalanceStateService _balanceStateService;
+        private readonly IPaymentService _paymentService;
+        private readonly IExternalLauncher _externalLauncher;
+        private readonly IGizmoGoNotificationsService _notificationsService;
         private readonly IGizmoGoDialogService _dialogService;
         private readonly ILocalizationService _localizationService;
         private readonly NavigationService _navigationService;
@@ -44,7 +51,10 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IServiceProvider serviceProvider,
             IBookingService bookingService,
             IBranchProvider branchProvider,
-            IUserBalanceService balanceService,
+            IUserBalanceStateService balanceStateService,
+            IPaymentService paymentService,
+            IExternalLauncher externalLauncher,
+            IGizmoGoNotificationsService notificationsService,
             IGizmoGoDialogService dialogService,
             ILocalizationService localizationService,
             NavigationService navigationService,
@@ -53,10 +63,25 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _jsRuntimeService = jsRuntimeService;
             _bookingService = bookingService;
             _branchProvider = branchProvider;
-            _balanceService = balanceService;
+            _balanceStateService = balanceStateService;
+            _paymentService = paymentService;
+            _externalLauncher = externalLauncher;
+            _notificationsService = notificationsService;
             _dialogService = dialogService;
             _localizationService = localizationService;
             _navigationService = navigationService;
+        }
+
+        protected override Task OnInitializing(CancellationToken ct)
+        {
+            _balanceStateService.Changed += OnBalanceChanged;
+            return base.OnInitializing(ct);
+        }
+
+        protected override void OnDisposing(bool isDisposing)
+        {
+            _balanceStateService.Changed -= OnBalanceChanged;
+            base.OnDisposing(isDisposing);
         }
 
         private Branch? Club => ViewState.Club.Value?.Branch;
@@ -365,7 +390,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 {
                     ViewState.Offer = result.Offer;
                     ViewState.AmountKind = BookingAmountKind.Full;
-                    await LoadBalanceAsync(token);
+                    ViewState.ResetPaymentMethod();
+                    await Task.WhenAll(_balanceStateService.RefreshAsync(), LoadPaymentOptionsAsync(token));
                 }
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -395,10 +421,121 @@ namespace Gizmo.Go.UI.View.Services.Pages
         public void SelectAmountKind(BookingAmountKind kind)
         {
             ViewState.AmountKind = kind;
+
+            // an online payment pays only the whole amount: the minimum is paid from the balance
+            if (ViewState.PaymentMethod == BookingPaymentMethodKind.Pay && !ViewState.IsFullAmount)
+                ViewState.PaymentMethod = BookingPaymentMethodKind.Balance;
+
+            // the missing amount depends on the chosen amount
+            if (ViewState.PaymentMethod == BookingPaymentMethodKind.TopUp && !ViewState.IsTopUpAmountChosen && ViewState.PaymentOptions.Value is { } options)
+                SuggestTopUpAmount(options);
+
             RaiseViewStateChanged();
         }
 
-        public Task RetryBalanceAsync() => LoadBalanceAsync(Token);
+        public void SelectPaymentMethod(BookingPaymentMethodKind kind)
+        {
+            if (ViewState.IsBusy || ViewState.PaymentMethod == kind)
+                return;
+
+            if ((kind == BookingPaymentMethodKind.TopUp && !ViewState.IsTopUpAvailable)
+                || (kind == BookingPaymentMethodKind.Pay && (!ViewState.IsOnlinePayAvailable || !ViewState.IsFullAmount)))
+            {
+                return;
+            }
+
+            ViewState.PaymentMethod = kind;
+
+            if (kind == BookingPaymentMethodKind.TopUp)
+                PrepareTopUp(ViewState.PaymentOptions.Value!);
+            else if (kind == BookingPaymentMethodKind.Pay)
+                ViewState.PayMethodId ??= ViewState.PaymentOptions.Value!.Methods[0].Id;
+
+            RaiseViewStateChanged();
+        }
+
+        public void SelectTopUpPreset(decimal amount)
+        {
+            ViewState.TopUpAmount = amount;
+            ViewState.IsTopUpCustom = false;
+            ViewState.IsTopUpAmountChosen = true;
+            ViewState.TopUpAmountError = TopUpAmountError.None;
+            RaiseViewStateChanged();
+        }
+
+        public void SelectTopUpCustom()
+        {
+            ViewState.IsTopUpCustom = true;
+            ViewState.IsTopUpAmountChosen = true;
+            ViewState.TopUpAmount = TopUpAmountHelper.TryParse(ViewState.TopUpCustomText, out var amount) ? amount : null;
+            ViewState.TopUpAmountError = TopUpAmountError.None;
+            RaiseViewStateChanged();
+        }
+
+        public void SetTopUpCustomText(string text)
+        {
+            ViewState.TopUpCustomText = text;
+            ViewState.IsTopUpCustom = true;
+            ViewState.IsTopUpAmountChosen = true;
+            ViewState.TopUpAmount = TopUpAmountHelper.TryParse(text, out var amount) ? amount : null;
+            ViewState.TopUpAmountError = TopUpAmountError.None;
+            RaiseViewStateChanged();
+        }
+
+        /// <summary>
+        /// Tops up the balance online in the payment sheet; a completed top up that covers the amount makes the balance
+        /// the payment method, and the user books from it.
+        /// </summary>
+        public async Task TopUpAsync()
+        {
+            if (ViewState.IsBusy || ViewState.PaymentOptions.Value is not { } options)
+                return;
+
+            var error = TopUpAmountHelper.Validate(options, ViewState.TopUpAmount, ViewState.IsTopUpCustom);
+
+            if (error != TopUpAmountError.None || ViewState.TopUpMethodId is not { } methodId)
+            {
+                ViewState.TopUpAmountError = error;
+                RaiseViewStateChanged();
+                return;
+            }
+
+            ViewState.IsBusy = true;
+            RaiseViewStateChanged();
+
+            IDisposable? placeholder = null;
+
+            try
+            {
+                // the window for the payment page is opened in the click, so the browser does not block it
+                placeholder = await OpenPlaceholderAsync();
+                var result = await _dialogService.ShowPaymentDialogAsync(PaymentRequest.TopUpStart(ViewState.TopUpAmount!.Value, methodId, placeholder));
+                placeholder = null;
+
+                if (result.Outcome == PaymentDialogOutcome.Completed)
+                {
+                    // the sheet has already refreshed the shared balance
+                    if (ViewState.MissingAmount == 0 && ViewState.Balance.Value is not null)
+                        ViewState.PaymentMethod = BookingPaymentMethodKind.Balance;
+                    else if (!ViewState.IsTopUpAmountChosen)
+                        SuggestTopUpAmount(options);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot top up the balance.");
+                await _notificationsService.ShowAsync(_localizationService.GetString(nameof(Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED)), GoNotificationType.Error);
+            }
+            finally
+            {
+                ViewState.IsBusy = false;
+                RaiseViewStateChanged();
+            }
+
+            await CloseUnusedAsync(placeholder);
+        }
+
+        public Task RetryBalanceAsync() => _balanceStateService.RefreshAsync();
 
         public async Task ShowBookingRulesAsync()
         {
@@ -417,25 +554,31 @@ namespace Gizmo.Go.UI.View.Services.Pages
         /// </summary>
         public async Task BookAsync()
         {
-            if (ViewState.IsBusy || ViewState.Offer is not { } offer || ViewState.PaymentAmount is not { } amount)
+            if (ViewState.IsBusy || ViewState.Offer is not { } offer || ViewState.PaymentAmount is not { } amount || !ViewState.CanBook)
                 return;
+
+            var methodId = amount > 0 && ViewState.PaymentMethod == BookingPaymentMethodKind.Pay ? ViewState.PayMethodId : null;
 
             var token = Token;
             ViewState.IsBusy = true;
             ViewState.HasActionError = false;
             RaiseViewStateChanged();
 
+            // an online payment opens the provider page: the window is opened in the click, so the browser does not block it;
+            // the step is busy before that, so a second tap cannot open another window
+            var placeholder = methodId is null ? null : await OpenPlaceholderAsync();
+
             BookingResult? result = null;
             BookingOfferResult? renewed = null;
 
             try
             {
-                result = await _bookingService.BookAsync(offer.OfferId, amount, token);
+                result = await _bookingService.BookAsync(offer.OfferId, amount, methodId, token);
 
                 switch (result.Code)
                 {
                     case BookingResultCode.InsufficientDeposit:
-                        await LoadBalanceAsync(token);
+                        await _balanceStateService.RefreshAsync();
                         break;
 
                     case BookingResultCode.OfferExpired:
@@ -445,6 +588,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
+                await CloseUnusedAsync(placeholder);
                 return;
             }
             catch (Exception ex)
@@ -459,12 +603,29 @@ namespace Gizmo.Go.UI.View.Services.Pages
             }
 
             if (result is null || ViewState.HasActionError)
+            {
+                await CloseUnusedAsync(placeholder);
                 return;
+            }
+
+            // the reservation is created with a pending online payment: the sheet waits for it
+            if (result.Code == BookingResultCode.Success && result.Payment is { } payment)
+            {
+                await PayOnlineAsync(offer, result.ReservationId, payment, placeholder);
+                return;
+            }
+
+            await CloseUnusedAsync(placeholder);
 
             switch (result.Code)
             {
                 case BookingResultCode.Success:
                     await ShowSuccessAsync(offer, result.ReservationId);
+                    break;
+
+                // the reservation exists, its payment did not start: the player pays it in "My reservations"
+                case BookingResultCode.PaymentNotStarted:
+                    await FinishUnpaidAsync(result.ReservationId, nameof(Autogenerated.Resources.GO_BOOKING_PAYMENT_NOT_STARTED));
                     break;
 
                 // the booking is refused: the sheet leads back to the PC selection or to the session, as at step 2
@@ -615,8 +776,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
             return tabs;
         }
 
-        private Task LoadBalanceAsync(CancellationToken token) =>
-            ViewState.Balance.LoadAsync(ct => _balanceService.GetAsync(ct)!, Logger, "booking balance", RaiseViewStateChanged, token);
+        // the shared balance reloads itself on a balance signal: the step only redraws
+        private void OnBalanceChanged(object? sender, EventArgs e) => DebounceViewStateChanged();
 
         // the offer cart lives on the server for a limited time: a new offer for the same hosts keeps the user on the step;
         // a result other than success is returned for the "host already taken" sheet, null when no offer was requested
@@ -767,6 +928,112 @@ namespace Gizmo.Go.UI.View.Services.Pages
                     };
                 })
                 .ToList();
+        }
+
+        private async Task LoadPaymentOptionsAsync(CancellationToken token)
+        {
+            await ViewState.PaymentOptions.LoadAsync(ct => _paymentService.GetOptionsAsync(ct)!, Logger, "booking payment options", RaiseViewStateChanged, token);
+
+            if (ViewState.PaymentOptions.Value is { Methods.Count: > 0 } options)
+            {
+                ViewState.PayMethodId = options.Methods[0].Id;
+                ViewState.TopUpMethodId = options.Methods[0].Id;
+            }
+        }
+
+        // the top up form shows the amount that covers the missing amount and a method
+        private void PrepareTopUp(PaymentOptions options)
+        {
+            if (ViewState.TopUpMethodId is not { } methodId || options.Methods.All(method => method.Id != methodId))
+                ViewState.TopUpMethodId = options.Methods[0].Id;
+
+            if (!ViewState.IsTopUpAmountChosen)
+                SuggestTopUpAmount(options);
+
+            ViewState.TopUpAmountError = TopUpAmountError.None;
+        }
+
+        private void SuggestTopUpAmount(PaymentOptions options)
+        {
+            var missing = ViewState.MissingAmount;
+            decimal? suggested = missing > 0 ? TopUpAmountHelper.GetSuggested(options, missing) : options.Presets.Cast<decimal?>().FirstOrDefault();
+
+            if (suggested is not { } amount)
+            {
+                ViewState.TopUpAmount = null;
+                ViewState.IsTopUpCustom = true;
+                ViewState.TopUpCustomText = string.Empty;
+                return;
+            }
+
+            var isPreset = options.Presets.Contains(amount);
+            ViewState.TopUpAmount = amount;
+            ViewState.IsTopUpCustom = !isPreset;
+            ViewState.TopUpCustomText = isPreset ? string.Empty : amount.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture);
+        }
+
+        // the sheet follows the online payment of the new reservation; a payment that was not completed leaves the reservation not paid
+        private async Task PayOnlineAsync(BookingOffer offer, int? reservationId, PaymentStart payment, IDisposable? placeholder)
+        {
+            var outcome = PaymentDialogOutcome.Closed;
+
+            try
+            {
+                outcome = (await _dialogService.ShowPaymentDialogAsync(PaymentRequest.Existing(payment, placeholder))).Outcome;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot show the payment sheet of the booking.");
+                await CloseUnusedAsync(placeholder);
+            }
+
+            if (outcome == PaymentDialogOutcome.Completed)
+                await ShowSuccessAsync(offer, reservationId);
+            else
+                await FinishUnpaidAsync(reservationId, nameof(Autogenerated.Resources.GO_BOOKING_PAYMENT_PENDING));
+        }
+
+        // leaves the booking for the new not paid reservation, where the player can pay it
+        private async Task FinishUnpaidAsync(int? reservationId, string messageKey)
+        {
+            await FinishFlowAsync(reservationId);
+
+            try
+            {
+                await _notificationsService.ShowAsync(_localizationService.GetString(messageKey), GoNotificationType.Info);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogWarning(ex, "Cannot show the unpaid booking notification.");
+            }
+        }
+
+        private async Task<IDisposable?> OpenPlaceholderAsync()
+        {
+            try
+            {
+                return await _externalLauncher.OpenPlaceholderAsync();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogWarning(ex, "Cannot open the window for the payment page.");
+                return null;
+            }
+        }
+
+        private async Task CloseUnusedAsync(IDisposable? placeholder)
+        {
+            if (placeholder is null)
+                return;
+
+            try
+            {
+                await _externalLauncher.ClosePlaceholderAsync(placeholder);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogWarning(ex, "Cannot close the window for the payment page.");
+            }
         }
 
         private async Task ShowSuccessAsync(BookingOffer offer, int? reservationId)

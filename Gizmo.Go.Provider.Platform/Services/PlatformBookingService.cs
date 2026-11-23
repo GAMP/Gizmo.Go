@@ -20,7 +20,7 @@ namespace Gizmo.Go.Provider.Platform.Services
         public Task<BookingOfferResult> CreateOfferAsync(int branchId, DateTime startUtc, int duration, IReadOnlyList<int> hostIds, CancellationToken cancellationToken = default) =>
             throw new NotImplementedException();
 
-        public Task<BookingResult> BookAsync(Guid offerId, decimal amount, CancellationToken cancellationToken = default) =>
+        public Task<BookingResult> BookAsync(Guid offerId, decimal amount, int? paymentMethodId = null, CancellationToken cancellationToken = default) =>
             throw new NotImplementedException();
     }
 }

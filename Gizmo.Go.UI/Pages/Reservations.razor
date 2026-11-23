@@ -27,7 +27,8 @@
                                      OnToggleDetails="OnToggleDetails"
                                      OnCancel="OnCancel"
                                      OnConfirmCancel="ReservationsViewService.ConfirmCancelAsync"
-                                     OnKeep="OnKeep" />
+                                     OnKeep="OnKeep"
+                                     OnPay="ReservationsViewService.PayAsync" />
                 </div>
             }
             else if (ReservationsViewState.Current.HasError)
@@ -104,7 +105,8 @@
                                              OnToggleDetails="OnToggleDetails"
                                              OnCancel="OnCancel"
                                              OnConfirmCancel="ReservationsViewService.ConfirmCancelAsync"
-                                             OnKeep="OnKeep" />
+                                             OnKeep="OnKeep"
+                                             OnPay="ReservationsViewService.PayAsync" />
                         }
                     </div>
                 }
