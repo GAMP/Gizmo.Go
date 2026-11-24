@@ -130,6 +130,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         public void OpenReservations() => _navigationService.NavigateTo(NavigationHelper.ReservationsRoute, NavigationHelper.InAppNavigation);
 
+        public void OpenQrLogin() => _navigationService.NavigateTo(NavigationHelper.QrLoginRoute, NavigationHelper.InAppNavigation);
+
         public void OpenNearestReservation()
         {
             if (ViewState.Reservation.Value is not { } reservation)

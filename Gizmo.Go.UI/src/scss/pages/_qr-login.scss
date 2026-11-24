@@ -1,0 +1,285 @@
+@use '../themes/default/theme' as *;
+
+// Login on a club PC by its QR code: camera frame, success / failure result.
+.qr-login {
+  &__header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 24px 56px $spacing-md;
+  }
+
+  &__title {
+    margin: 0;
+    min-width: 0;
+    font-family: 'Rubik', $font-family-heading;
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+    line-height: 25.5px;
+    letter-spacing: -0.17px;
+    @include text-truncate;
+  }
+
+  &__close {
+    @include flex-center;
+    position: absolute;
+    right: $spacing-md;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba($color-text-on-primary, 0.12);
+    border-radius: $radius-full;
+    background: $color-home-chip;
+    color: $color-text-on-primary;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  &__scan {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-lg $spacing-md $spacing-xl;
+    text-align: center;
+  }
+
+  // square camera frame with corner accents and a moving scan line
+  &__frame {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 20px;
+    background: $color-home-card;
+    border: 1px solid $color-home-card-border;
+  }
+
+  &__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__corner {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border: 4px solid $color-welcome-accent;
+
+    &--tl {
+      top: 14px;
+      left: 14px;
+      border-right: 0;
+      border-bottom: 0;
+      border-top-left-radius: 14px;
+    }
+
+    &--tr {
+      top: 14px;
+      right: 14px;
+      border-left: 0;
+      border-bottom: 0;
+      border-top-right-radius: 14px;
+    }
+
+    &--bl {
+      bottom: 14px;
+      left: 14px;
+      border-right: 0;
+      border-top: 0;
+      border-bottom-left-radius: 14px;
+    }
+
+    &--br {
+      right: 14px;
+      bottom: 14px;
+      border-left: 0;
+      border-top: 0;
+      border-bottom-right-radius: 14px;
+    }
+  }
+
+  &__line {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 14px;
+    height: 2px;
+    border-radius: $radius-full;
+    background: $color-welcome-accent;
+    box-shadow: 0 0 12px $color-welcome-accent;
+    animation: qr-login-scan 2.2s ease-in-out infinite alternate;
+  }
+
+  &__frame--sending &__line {
+    animation: none;
+    opacity: 0;
+  }
+
+  &__scan-title {
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+    line-height: 25px;
+  }
+
+  &__scan-hint {
+    max-width: 300px;
+    font-size: 13px;
+    line-height: 19px;
+    color: $color-home-text-secondary;
+  }
+
+  &__sending {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: 15px;
+    color: $color-home-text-secondary;
+  }
+
+  &__spinner {
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+    border: 3px solid rgba($color-text-on-primary, 0.12);
+    border-top-color: $color-welcome-accent;
+    border-radius: $radius-full;
+    animation: qr-login-spin 0.9s linear infinite;
+  }
+
+  &__result {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-lg $spacing-md;
+    text-align: center;
+  }
+
+  &__icon {
+    @include flex-center;
+    width: 88px;
+    height: 88px;
+    margin-bottom: $spacing-sm;
+    border-radius: $radius-full;
+
+    &--success {
+      background: rgba($color-success, 0.16);
+      color: $color-success-light;
+    }
+
+    &--failure {
+      background: rgba($color-home-danger, 0.16);
+      color: $color-home-danger;
+    }
+
+    &--pin {
+      background: rgba($color-welcome-accent, 0.16);
+      color: $color-welcome-accent;
+    }
+  }
+
+  &__result-title {
+    font-size: 20px;
+    font-weight: $font-weight-bold;
+    line-height: 28px;
+  }
+
+  &__result-text {
+    max-width: 320px;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-home-text-secondary;
+  }
+
+  &__warning {
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    margin-top: $spacing-sm;
+    padding: 12px $spacing-md;
+    border: 1px solid rgba($color-warning, 0.35);
+    border-radius: 12px;
+    background: rgba($color-warning, 0.1);
+    font-size: 13px;
+    line-height: 19px;
+    color: $color-warning;
+  }
+
+  &__pin {
+    width: 100%;
+    max-width: 340px;
+    margin-top: $spacing-sm;
+    text-align: left;
+  }
+
+  &__pin-error {
+    margin-top: $spacing-xs;
+    font-size: 13px;
+    line-height: 19px;
+    color: $color-home-danger;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: $spacing-md $spacing-md $spacing-lg;
+  }
+
+  &__button {
+    width: 100%;
+    height: 52px;
+    padding: 0;
+    border: 1px solid rgba($color-text-on-primary, 0.09);
+    border-radius: 12px;
+    background: rgba($color-text-on-primary, 0.05);
+    color: rgba($color-text-on-primary, 0.7);
+    font-family: 'Noto Sans', $font-family-base;
+    font-size: 15px;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    &--primary {
+      border: none;
+      background: $color-welcome-btn-primary;
+      color: $color-text-on-primary;
+    }
+  }
+}
+
+@keyframes qr-login-scan {
+  from {
+    top: 14px;
+  }
+
+  to {
+    top: calc(100% - 16px);
+  }
+}
+
+@keyframes qr-login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

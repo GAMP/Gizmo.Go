@@ -67,6 +67,9 @@ namespace Gizmo.Go.Maui
             // external launcher
             builder.Services.AddSingleton<IExternalLauncher, MauiExternalLauncher>();
 
+            // camera permission (QR login)
+            builder.Services.AddSingleton<ICameraPermissionService, MauiCameraPermissionService>();
+
             // app lifecycle
             builder.Services.AddSingleton<MauiAppLifecycleService>();
             builder.Services.AddSingleton<IAppLifecycleService>(sp =>

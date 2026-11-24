@@ -1657,4 +1657,100 @@
   <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
     <value>Η κράτηση πληρώνεται αυτή τη στιγμή. Δοκιμάστε αργότερα.</value>
   </data>
+  <data name="GO_QR_LOGIN_TITLE" xml:space="preserve">
+    <value>Σύνδεση στον υπολογιστή</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_TITLE" xml:space="preserve">
+    <value>Στρέψτε την κάμερα στον κωδικό QR</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_HINT" xml:space="preserve">
+    <value>Ο κωδικός QR βρίσκεται στην οθόνη ή στο γραφείο. Κρατήστε το τηλέφωνο σε απόσταση 15–20 εκ.</value>
+  </data>
+  <data name="GO_QR_LOGIN_SENDING" xml:space="preserve">
+    <value>Έλεγχος…</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE" xml:space="preserve">
+    <value>Συνδεθήκατε επιτυχώς στο {0}</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE_NO_CLUB" xml:space="preserve">
+    <value>Συνδεθήκατε επιτυχώς</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_SUBTITLE" xml:space="preserve">
+    <value>Η σύνδεση στον υπολογιστή ολοκληρώθηκε. Η σελίδα θα ανανεωθεί αυτόματα.</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_TITLE" xml:space="preserve">
+    <value>Αδυναμία σύνδεσης με κωδικό QR</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_SUBTITLE" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η επιβεβαίωση της σύνδεσης στον υπολογιστή.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_GENERAL" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης. Δοκιμάστε να σαρώσετε ξανά τον κωδικό QR.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_SLOT_IN_USE" xml:space="preserve">
+    <value>Ο υπολογιστής είναι κατειλημμένος</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ALREADY_LOGGED_IN" xml:space="preserve">
+    <value>Έχετε ήδη συνδεθεί σε άλλον υπολογιστή</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INSUFFICIENT_BALANCE" xml:space="preserve">
+    <value>Ανεπαρκές υπόλοιπο</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
+    <value>Η σύνδεση σε αυτόν τον υπολογιστή δεν είναι διαθέσιμη: είναι κρατημένος ή κλειστός για την ομάδα σας</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
+    <value>Ο λογαριασμός είναι αποκλεισμένος</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_RESTRICTED_BY_AGE" xml:space="preserve">
+    <value>Η σύνδεση περιορίζεται λόγω ηλικίας</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_NOT_IN_WAITING_LINE" xml:space="preserve">
+    <value>Μπείτε πρώτα στη λίστα αναμονής από τον διαχειριστή</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INVALID_HOST" xml:space="preserve">
+    <value>Αυτός δεν είναι κωδικός QR υπολογιστή του κλαμπ</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_CANT_EXECUTE" xml:space="preserve">
+    <value>Ο υπολογιστής δεν είναι διαθέσιμος αυτή τη στιγμή</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TITLE" xml:space="preserve">
+    <value>Εισαγάγετε το PIN της κράτησης</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TEXT" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής είναι κρατημένος. Εισαγάγετε το PIN της κράτησης: όποιος έκανε την κράτηση το βλέπει στις «Οι κρατήσεις μου».</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_LABEL" xml:space="preserve">
+    <value>PIN κράτησης</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_INVALID" xml:space="preserve">
+    <value>Λάθος PIN κράτησης</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_SUBMIT" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="GO_QR_LOGIN_RETRY" xml:space="preserve">
+    <value>Δοκιμάστε ξανά</value>
+  </data>
+  <data name="GO_QR_LOGIN_BACK" xml:space="preserve">
+    <value>Επιστροφή</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TITLE" xml:space="preserve">
+    <value>Η κάμερα δεν είναι διαθέσιμη</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TEXT" xml:space="preserve">
+    <value>Η κάμερα απαιτεί ασφαλή σύνδεση (HTTPS) και συσκευή με κάμερα. Ζητήστε από το κλαμπ να ενεργοποιήσει το HTTPS ή ανοίξτε την εφαρμογή σε συσκευή με κάμερα.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TITLE" xml:space="preserve">
+    <value>Η πρόσβαση στην κάμερα απορρίφθηκε</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TEXT" xml:space="preserve">
+    <value>Επιτρέψτε την κάμερα για την εφαρμογή στις ρυθμίσεις του προγράμματος περιήγησης ή του τηλεφώνου και ανοίξτε ξανά αυτή την οθόνη.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TITLE" xml:space="preserve">
+    <value>Η κάμερα δεν ξεκίνησε</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
+    <value>Η κάμερα σταμάτησε ή δεν μπόρεσε να ξεκινήσει. Κλείστε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και δοκιμάστε ξανά.</value>
+  </data>
 </root>

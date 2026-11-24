@@ -46,6 +46,7 @@ builder.Services.AddGizmoGoUI();
 
 // external launcher
 builder.Services.AddSingleton<IExternalLauncher, WebExternalLauncher>();
+builder.Services.AddSingleton<ICameraPermissionService, WebCameraPermissionService>();
 
 // auth infrastructure
 builder.Services.AddAuthorizationCore();

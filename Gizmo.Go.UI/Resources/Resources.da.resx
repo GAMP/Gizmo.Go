@@ -1657,4 +1657,100 @@
   <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
     <value>Reservationen betales lige nu. Prøv igen senere.</value>
   </data>
+  <data name="GO_QR_LOGIN_TITLE" xml:space="preserve">
+    <value>Log ind på pc</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_TITLE" xml:space="preserve">
+    <value>Ret kameraet mod QR-koden</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_HINT" xml:space="preserve">
+    <value>QR-koden sidder på skærmen eller bordet. Hold telefonen 15–20 cm væk.</value>
+  </data>
+  <data name="GO_QR_LOGIN_SENDING" xml:space="preserve">
+    <value>Kontrollerer…</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE" xml:space="preserve">
+    <value>Du er logget ind hos {0}</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE_NO_CLUB" xml:space="preserve">
+    <value>Du er logget ind</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_SUBTITLE" xml:space="preserve">
+    <value>Login på pc'en er gennemført. Siden opdateres automatisk.</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_TITLE" xml:space="preserve">
+    <value>Kunne ikke logge ind med QR-kode</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_SUBTITLE" xml:space="preserve">
+    <value>Login på pc'en kunne ikke bekræftes.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_GENERAL" xml:space="preserve">
+    <value>Login kunne ikke gennemføres. Prøv at scanne QR-koden igen.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_SLOT_IN_USE" xml:space="preserve">
+    <value>Pc'en er optaget</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ALREADY_LOGGED_IN" xml:space="preserve">
+    <value>Du er allerede logget ind på en anden pc</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INSUFFICIENT_BALANCE" xml:space="preserve">
+    <value>Utilstrækkelig saldo</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
+    <value>Login på denne pc er ikke muligt: den er reserveret eller lukket for din gruppe</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
+    <value>Kontoen er spærret</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_RESTRICTED_BY_AGE" xml:space="preserve">
+    <value>Login er begrænset af alder</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_NOT_IN_WAITING_LINE" xml:space="preserve">
+    <value>Stil dig først i køen hos administratoren</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INVALID_HOST" xml:space="preserve">
+    <value>Det er ikke en QR-kode til en klub-pc</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_CANT_EXECUTE" xml:space="preserve">
+    <value>Pc'en er ikke tilgængelig lige nu</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TITLE" xml:space="preserve">
+    <value>Indtast reservationens PIN</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TEXT" xml:space="preserve">
+    <value>Denne pc er reserveret. Indtast reservationens PIN: den, der har booket, kan se den under »Mine reservationer«.</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_LABEL" xml:space="preserve">
+    <value>Reservationens PIN</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_INVALID" xml:space="preserve">
+    <value>Forkert PIN til reservationen</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_SUBMIT" xml:space="preserve">
+    <value>Log ind</value>
+  </data>
+  <data name="GO_QR_LOGIN_RETRY" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="GO_QR_LOGIN_BACK" xml:space="preserve">
+    <value>Gå tilbage</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TITLE" xml:space="preserve">
+    <value>Kameraet er ikke tilgængeligt</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TEXT" xml:space="preserve">
+    <value>Kameraet kræver en sikker forbindelse (HTTPS) og en enhed med kamera. Bed klubben aktivere HTTPS, eller åbn appen på en enhed med kamera.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TITLE" xml:space="preserve">
+    <value>Adgang til kameraet er afvist</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TEXT" xml:space="preserve">
+    <value>Tillad kameraet til appen i browserens eller telefonens indstillinger, og åbn derefter denne skærm igen.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TITLE" xml:space="preserve">
+    <value>Kameraet startede ikke</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
+    <value>Kameraet stoppede eller kunne ikke starte. Luk andre apps, der bruger kameraet, og prøv igen.</value>
+  </data>
 </root>

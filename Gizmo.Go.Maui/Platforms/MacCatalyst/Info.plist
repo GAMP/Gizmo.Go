@@ -10,5 +10,7 @@
 	<array>
 		<string>arm64</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera scans the QR code on a club PC to log you in.</string>
 </dict>
 </plist>

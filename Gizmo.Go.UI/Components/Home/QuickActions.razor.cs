@@ -16,5 +16,11 @@ namespace Gizmo.Go.UI.Components.Home
         /// </summary>
         [Parameter]
         public EventCallback OnOpenReservations { get; set; }
+
+        /// <summary>
+        /// Gets or sets the callback raised when "Login by QR" is tapped.
+        /// </summary>
+        [Parameter]
+        public EventCallback OnQrLogin { get; set; }
     }
 }

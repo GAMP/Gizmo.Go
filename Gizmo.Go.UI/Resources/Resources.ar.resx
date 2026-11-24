@@ -1657,4 +1657,100 @@
   <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
     <value>جارٍ دفع الحجز. حاول لاحقًا.</value>
   </data>
+  <data name="GO_QR_LOGIN_TITLE" xml:space="preserve">
+    <value>تسجيل الدخول على الكمبيوتر</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_TITLE" xml:space="preserve">
+    <value>وجّه الكاميرا نحو رمز QR</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_HINT" xml:space="preserve">
+    <value>رمز QR موجود على الشاشة أو على الطاولة. قرّب الهاتف على بعد 15–20 سم.</value>
+  </data>
+  <data name="GO_QR_LOGIN_SENDING" xml:space="preserve">
+    <value>جارٍ التحقق…</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE" xml:space="preserve">
+    <value>تم تسجيل دخولك بنجاح في {0}</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE_NO_CLUB" xml:space="preserve">
+    <value>تم تسجيل دخولك بنجاح</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_SUBTITLE" xml:space="preserve">
+    <value>تم تسجيل الدخول على الكمبيوتر. ستتحدّث الصفحة تلقائيًا.</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_TITLE" xml:space="preserve">
+    <value>تعذّر تسجيل الدخول بواسطة رمز QR</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_SUBTITLE" xml:space="preserve">
+    <value>تعذّر تأكيد تسجيل الدخول على الكمبيوتر.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_GENERAL" xml:space="preserve">
+    <value>تعذّر إكمال تسجيل الدخول. حاول مسح رمز QR مرة أخرى.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_SLOT_IN_USE" xml:space="preserve">
+    <value>الكمبيوتر مشغول</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ALREADY_LOGGED_IN" xml:space="preserve">
+    <value>لقد سجّلت الدخول بالفعل على كمبيوتر آخر</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INSUFFICIENT_BALANCE" xml:space="preserve">
+    <value>الرصيد غير كافٍ</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
+    <value>تسجيل الدخول على هذا الكمبيوتر غير متاح: محجوز أو مغلق لمجموعتك</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
+    <value>الحساب محظور</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_RESTRICTED_BY_AGE" xml:space="preserve">
+    <value>تسجيل الدخول مقيّد حسب العمر</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_NOT_IN_WAITING_LINE" xml:space="preserve">
+    <value>انضم أولًا إلى قائمة الانتظار لدى المسؤول</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INVALID_HOST" xml:space="preserve">
+    <value>هذا ليس رمز QR لكمبيوتر النادي</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_CANT_EXECUTE" xml:space="preserve">
+    <value>الكمبيوتر غير متاح الآن</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TITLE" xml:space="preserve">
+    <value>أدخل رمز PIN للحجز</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TEXT" xml:space="preserve">
+    <value>هذا الكمبيوتر محجوز. أدخل رمز PIN للحجز: يراه من قام بالحجز في «حجوزاتي».</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_LABEL" xml:space="preserve">
+    <value>رمز PIN للحجز</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_INVALID" xml:space="preserve">
+    <value>رمز PIN للحجز غير صحيح</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_SUBMIT" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="GO_QR_LOGIN_RETRY" xml:space="preserve">
+    <value>حاول مرة أخرى</value>
+  </data>
+  <data name="GO_QR_LOGIN_BACK" xml:space="preserve">
+    <value>العودة</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TITLE" xml:space="preserve">
+    <value>الكاميرا غير متاحة</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TEXT" xml:space="preserve">
+    <value>تحتاج الكاميرا إلى اتصال آمن (HTTPS) وجهاز مزوّد بكاميرا. اطلب من النادي تفعيل HTTPS أو افتح التطبيق على جهاز به كاميرا.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TITLE" xml:space="preserve">
+    <value>تم رفض الوصول إلى الكاميرا</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TEXT" xml:space="preserve">
+    <value>اسمح بالوصول إلى الكاميرا للتطبيق في إعدادات المتصفح أو الهاتف، ثم افتح هذه الشاشة مرة أخرى.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TITLE" xml:space="preserve">
+    <value>لم تبدأ الكاميرا</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
+    <value>توقفت الكاميرا أو تعذر تشغيلها. أغلق التطبيقات الأخرى التي تستخدم الكاميرا وحاول مرة أخرى.</value>
+  </data>
 </root>

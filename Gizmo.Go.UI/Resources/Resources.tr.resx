@@ -1657,4 +1657,100 @@
   <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
     <value>Rezervasyon şu anda ödeniyor. Daha sonra tekrar deneyin.</value>
   </data>
+  <data name="GO_QR_LOGIN_TITLE" xml:space="preserve">
+    <value>Bilgisayara giriş</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_TITLE" xml:space="preserve">
+    <value>Kamerayı QR koduna doğrultun</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_HINT" xml:space="preserve">
+    <value>QR kodu monitörde veya masadadır. Telefonu 15–20 cm mesafeye yaklaştırın.</value>
+  </data>
+  <data name="GO_QR_LOGIN_SENDING" xml:space="preserve">
+    <value>Kontrol ediliyor…</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE" xml:space="preserve">
+    <value>{0} kulübünde başarıyla giriş yaptınız</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE_NO_CLUB" xml:space="preserve">
+    <value>Başarıyla giriş yaptınız</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_SUBTITLE" xml:space="preserve">
+    <value>Bilgisayarda giriş tamamlandı. Sayfa otomatik olarak yenilenecek.</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_TITLE" xml:space="preserve">
+    <value>QR kodu ile giriş yapılamadı</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_SUBTITLE" xml:space="preserve">
+    <value>Bilgisayardaki giriş doğrulanamadı.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_GENERAL" xml:space="preserve">
+    <value>Giriş tamamlanamadı. QR kodunu yeniden taramayı deneyin.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_SLOT_IN_USE" xml:space="preserve">
+    <value>Bilgisayar dolu</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ALREADY_LOGGED_IN" xml:space="preserve">
+    <value>Zaten başka bir bilgisayarda oturum açtınız</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INSUFFICIENT_BALANCE" xml:space="preserve">
+    <value>Yetersiz bakiye</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
+    <value>Bu bilgisayara giriş yapılamıyor: rezerve edilmiş veya grubunuza kapalı</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
+    <value>Hesap engellendi</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_RESTRICTED_BY_AGE" xml:space="preserve">
+    <value>Giriş yaşa göre kısıtlanmış</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_NOT_IN_WAITING_LINE" xml:space="preserve">
+    <value>Önce yöneticiden sıraya girin</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INVALID_HOST" xml:space="preserve">
+    <value>Bu bir kulüp bilgisayarının QR kodu değil</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_CANT_EXECUTE" xml:space="preserve">
+    <value>Bilgisayar şu anda kullanılamıyor</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TITLE" xml:space="preserve">
+    <value>Rezervasyon PIN'ini girin</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TEXT" xml:space="preserve">
+    <value>Bu bilgisayar rezerve edildi. Rezervasyon PIN'ini girin: rezervasyonu yapan kişi PIN'i «Rezervasyonlarım» bölümünde görür.</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_LABEL" xml:space="preserve">
+    <value>Rezervasyon PIN'i</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_INVALID" xml:space="preserve">
+    <value>Yanlış rezervasyon PIN'i</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_SUBMIT" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="GO_QR_LOGIN_RETRY" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="GO_QR_LOGIN_BACK" xml:space="preserve">
+    <value>Geri dön</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TITLE" xml:space="preserve">
+    <value>Kamera kullanılamıyor</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TEXT" xml:space="preserve">
+    <value>Kamera için güvenli bağlantı (HTTPS) ve kameralı bir cihaz gerekir. Kulüpten HTTPS'i etkinleştirmesini isteyin veya uygulamayı kameralı bir cihazda açın.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TITLE" xml:space="preserve">
+    <value>Kamera erişimi reddedildi</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TEXT" xml:space="preserve">
+    <value>Tarayıcı veya telefon ayarlarında uygulamaya kamera izni verin ve bu ekranı yeniden açın.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TITLE" xml:space="preserve">
+    <value>Kamera başlatılamadı</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
+    <value>Kamera durdu veya başlatılamadı. Kamerayı kullanan diğer uygulamaları kapatın ve tekrar deneyin.</value>
+  </data>
 </root>

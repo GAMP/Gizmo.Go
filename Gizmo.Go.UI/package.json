@@ -10,7 +10,9 @@
   "keywords": [],
   "author": "GizmoPowered",
   "license": "ISC",
-  "dependencies": {},
+  "dependencies": {
+    "jsqr": "^1.4.0"
+  },
   "devDependencies": {
     "css-loader": "^6.8.1",
     "mini-css-extract-plugin": "^2.7.6",

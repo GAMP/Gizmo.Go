@@ -1657,4 +1657,100 @@
   <data name="GO_RESERVATIONS_CANCEL_PAYMENT_IN_PROGRESS" xml:space="preserve">
     <value>Бронь сейчас оплачивается. Попробуйте позже.</value>
   </data>
+  <data name="GO_QR_LOGIN_TITLE" xml:space="preserve">
+    <value>Вход на ПК</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_TITLE" xml:space="preserve">
+    <value>Наведите камеру на QR-код</value>
+  </data>
+  <data name="GO_QR_LOGIN_SCAN_HINT" xml:space="preserve">
+    <value>QR-код находится на мониторе или столе. Поднесите телефон на расстояние 15–20 см.</value>
+  </data>
+  <data name="GO_QR_LOGIN_SENDING" xml:space="preserve">
+    <value>Проверяем…</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE" xml:space="preserve">
+    <value>Вы успешно авторизованы в {0}</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_TITLE_NO_CLUB" xml:space="preserve">
+    <value>Вы успешно авторизованы</value>
+  </data>
+  <data name="GO_QR_LOGIN_SUCCESS_SUBTITLE" xml:space="preserve">
+    <value>Вход на компьютере выполнен. Страница обновится автоматически.</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_TITLE" xml:space="preserve">
+    <value>Не удалось войти по QR-коду</value>
+  </data>
+  <data name="GO_QR_LOGIN_FAILURE_SUBTITLE" xml:space="preserve">
+    <value>Не удалось подтвердить вход на ПК.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_GENERAL" xml:space="preserve">
+    <value>Не удалось завершить авторизацию. Попробуйте отсканировать QR-код ещё раз.</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_SLOT_IN_USE" xml:space="preserve">
+    <value>ПК занят</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ALREADY_LOGGED_IN" xml:space="preserve">
+    <value>Вы уже вошли на другом ПК</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INSUFFICIENT_BALANCE" xml:space="preserve">
+    <value>Недостаточно средств на балансе</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
+    <value>Вход на этот ПК недоступен: он забронирован или закрыт для вашей группы</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
+    <value>Аккаунт заблокирован</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_RESTRICTED_BY_AGE" xml:space="preserve">
+    <value>Вход ограничен по возрасту</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_NOT_IN_WAITING_LINE" xml:space="preserve">
+    <value>Сначала встаньте в очередь у администратора</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_INVALID_HOST" xml:space="preserve">
+    <value>Это не QR-код компьютера клуба</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_CANT_EXECUTE" xml:space="preserve">
+    <value>Компьютер сейчас недоступен</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TITLE" xml:space="preserve">
+    <value>Введите PIN брони</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_TEXT" xml:space="preserve">
+    <value>Этот ПК забронирован. Введите PIN брони: его видит в «Мои брони» тот, кто бронировал.</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_LABEL" xml:space="preserve">
+    <value>PIN брони</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_INVALID" xml:space="preserve">
+    <value>Неверный PIN брони</value>
+  </data>
+  <data name="GO_QR_LOGIN_PIN_SUBMIT" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="GO_QR_LOGIN_RETRY" xml:space="preserve">
+    <value>Попробовать ещё раз</value>
+  </data>
+  <data name="GO_QR_LOGIN_BACK" xml:space="preserve">
+    <value>Вернуться назад</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TITLE" xml:space="preserve">
+    <value>Камера недоступна</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_UNAVAILABLE_TEXT" xml:space="preserve">
+    <value>Для камеры нужно защищённое соединение (HTTPS) и устройство с камерой. Попросите клуб включить HTTPS или откройте приложение на устройстве с камерой.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TITLE" xml:space="preserve">
+    <value>Нет доступа к камере</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_DENIED_TEXT" xml:space="preserve">
+    <value>Разрешите доступ к камере для приложения в настройках браузера или телефона и откройте этот экран снова.</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TITLE" xml:space="preserve">
+    <value>Камера не запустилась</value>
+  </data>
+  <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
+    <value>Камера остановилась или не смогла запуститься. Закройте другие приложения, которые используют камеру, и попробуйте ещё раз.</value>
+  </data>
 </root>

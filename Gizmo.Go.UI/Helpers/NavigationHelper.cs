@@ -13,6 +13,7 @@ public static class NavigationHelper
     public const string NewsRoute = "/news";
     public const string NewsDetailsRoute = "/news/{id:int}";
     public const string ReservationsRoute = "/reservations";
+    public const string QrLoginRoute = "/qr-login";
     public const string ClubRoute = "/clubs/{id:int}";
     public const string BookingRoute = "/clubs/{id:int}/booking";
     public const string ProfileLanguageRoute = "/profile/language";

@@ -45,6 +45,7 @@ namespace Gizmo.Go.Provider.Direct.Extensions
             services.AddSingleton<IReservationService, DirectReservationService>();
             services.AddSingleton<IBookingService, DirectBookingService>();
             services.AddSingleton<IPaymentService, DirectPaymentService>();
+            services.AddSingleton<IHostLoginService, DirectHostLoginService>();
             services.AddSingleton<INewsService, DirectNewsService>();
             services.AddSingleton<IUserRegistrationService, DirectUserRegistrationService>();
             services.AddSingleton<IPasswordRecoveryService, DirectPasswordRecoveryService>();

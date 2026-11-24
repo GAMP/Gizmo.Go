@@ -4,7 +4,9 @@
              xmlns:ui="clr-namespace:Gizmo.Go.UI;assembly=Gizmo.Go.UI"
              x:Class="Gizmo.Go.Maui.MainPage">
 
-    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
+    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html"
+                   BlazorWebViewInitializing="OnBlazorWebViewInitializing"
+                   BlazorWebViewInitialized="OnBlazorWebViewInitialized">
         <BlazorWebView.RootComponents>
             <RootComponent Selector="#app" ComponentType="{x:Type ui:App}" />
         </BlazorWebView.RootComponents>
