@@ -26,6 +26,8 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera scans the QR code on a club PC to log you in.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>The location shows the clubs near you and the distance to them.</string>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
 </dict>

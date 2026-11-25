@@ -42,6 +42,16 @@ namespace Gizmo.Go.Core.Models.Branch
         public string? Region { get; init; }
 
         /// <summary>
+        /// Gets or sets the latitude of the club point; 0 together with <see cref="Longitude"/> means no point.
+        /// </summary>
+        public decimal Latitude { get; init; }
+
+        /// <summary>
+        /// Gets or sets the longitude of the club point; 0 together with <see cref="Latitude"/> means no point.
+        /// </summary>
+        public decimal Longitude { get; init; }
+
+        /// <summary>
         /// Gets or sets phone number.
         /// </summary>
         public string? Phone { get; init; }

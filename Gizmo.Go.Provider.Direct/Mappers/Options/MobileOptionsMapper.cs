@@ -17,6 +17,13 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Options
                 CountryCode               = source.CountryCode,
                 Currency                  = source.Currency,
                 PasswordValidation        = source.PasswordValidation,
+                MapProvider               = source.MapProvider switch
+                {
+                    MapProvider.Google => GoMapProvider.Google,
+                    MapProvider.Yandex => GoMapProvider.Yandex,
+                    _                  => GoMapProvider.None,
+                },
+                MapApiKey                 = source.MapApiKey,
             };
     }
 }

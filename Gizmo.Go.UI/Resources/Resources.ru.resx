@@ -1753,4 +1753,43 @@
   <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
     <value>Камера остановилась или не смогла запуститься. Закройте другие приложения, которые используют камеру, и попробуйте ещё раз.</value>
   </data>
+  <data name="GO_CLUBS_MAP_TITLE" xml:space="preserve">
+    <value>Клубы на карте</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
+    <value>Название клуба или адрес</value>
+  </data>
+  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
+    <value>Клубы не найдены</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
+    <value>Попробуйте изменить запрос или выбрать другой город.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
+    <value>Не удалось загрузить карту</value>
+  </data>
+  <data name="GO_CLUBS_MAP_RETRY" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="GO_CLUBS_MAP_MY_LOCATION" xml:space="preserve">
+    <value>Моё местоположение</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_IN" xml:space="preserve">
+    <value>Приблизить</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_OUT" xml:space="preserve">
+    <value>Отдалить</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOCATION_DENIED" xml:space="preserve">
+    <value>Доступ к местоположению запрещён. Разрешите его в настройках браузера или телефона.</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_M" xml:space="preserve">
+    <value>{0} м</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
+    <value>{0} км</value>
+  </data>
 </root>

@@ -1753,4 +1753,43 @@
   <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
     <value>Kamera durdu veya başlatılamadı. Kamerayı kullanan diğer uygulamaları kapatın ve tekrar deneyin.</value>
   </data>
+  <data name="GO_CLUBS_MAP_TITLE" xml:space="preserve">
+    <value>Haritadaki kulüpler</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
+    <value>Kulüp adı veya adres</value>
+  </data>
+  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
+    <value>Bulunan: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
+    <value>Kulüp bulunamadı</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
+    <value>Aramayı değiştirmeyi veya başka bir şehir seçmeyi deneyin.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
+    <value>Harita yüklenemedi</value>
+  </data>
+  <data name="GO_CLUBS_MAP_RETRY" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="GO_CLUBS_MAP_MY_LOCATION" xml:space="preserve">
+    <value>Konumum</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_IN" xml:space="preserve">
+    <value>Yakınlaştır</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_OUT" xml:space="preserve">
+    <value>Uzaklaştır</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOCATION_DENIED" xml:space="preserve">
+    <value>Konum erişimi reddedildi. Tarayıcı veya telefon ayarlarından izin verin.</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_M" xml:space="preserve">
+    <value>{0} m</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
+    <value>{0} km</value>
+  </data>
 </root>

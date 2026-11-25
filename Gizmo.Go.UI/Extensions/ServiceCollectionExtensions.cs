@@ -24,6 +24,7 @@ namespace Gizmo.Go.UI.Extensions
             services.AddSingleton<IAuthOptionsService, AuthOptionsService>();
             services.AddSingleton<IAuthFlowService, AuthFlowService>();
             services.AddSingleton<IUserBalanceStateService, UserBalanceStateService>();
+            services.AddSingleton<IDeviceLocationService, DeviceLocationService>();
             services.AddSingleton<IUserNotificationsService, UserNotificationsService>();
             services.AddSingleton<IPaymentSessionService, PaymentSessionService>();
 

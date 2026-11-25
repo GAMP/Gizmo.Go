@@ -1753,4 +1753,43 @@
   <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
     <value>Kameraet stoppede eller kunne ikke starte. Luk andre apps, der bruger kameraet, og prøv igen.</value>
   </data>
+  <data name="GO_CLUBS_MAP_TITLE" xml:space="preserve">
+    <value>Klubber på kortet</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
+    <value>Klubnavn eller adresse</value>
+  </data>
+  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
+    <value>Fundet: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
+    <value>Ingen klubber fundet</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
+    <value>Prøv at ændre søgningen eller vælg en anden by.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
+    <value>Kortet kunne ikke indlæses</value>
+  </data>
+  <data name="GO_CLUBS_MAP_RETRY" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="GO_CLUBS_MAP_MY_LOCATION" xml:space="preserve">
+    <value>Min placering</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_IN" xml:space="preserve">
+    <value>Zoom ind</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_OUT" xml:space="preserve">
+    <value>Zoom ud</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOCATION_DENIED" xml:space="preserve">
+    <value>Adgang til placering er afvist. Tillad den i browser- eller telefonindstillingerne.</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_M" xml:space="preserve">
+    <value>{0} m</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
+    <value>{0} km</value>
+  </data>
 </root>

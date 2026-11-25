@@ -1753,4 +1753,43 @@
   <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
     <value>La cámara se detuvo o no pudo iniciarse. Cierra otras aplicaciones que usen la cámara e inténtalo de nuevo.</value>
   </data>
+  <data name="GO_CLUBS_MAP_TITLE" xml:space="preserve">
+    <value>Clubes en el mapa</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
+    <value>Nombre del club o dirección</value>
+  </data>
+  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
+    <value>Encontrados: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
+    <value>No se encontraron clubes</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
+    <value>Prueba a cambiar la búsqueda o elige otra ciudad.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
+    <value>No se pudo cargar el mapa</value>
+  </data>
+  <data name="GO_CLUBS_MAP_RETRY" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="GO_CLUBS_MAP_MY_LOCATION" xml:space="preserve">
+    <value>Mi ubicación</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_IN" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_OUT" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOCATION_DENIED" xml:space="preserve">
+    <value>El acceso a la ubicación está denegado. Permítelo en los ajustes del navegador o del teléfono.</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_M" xml:space="preserve">
+    <value>{0} m</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
+    <value>{0} km</value>
+  </data>
 </root>

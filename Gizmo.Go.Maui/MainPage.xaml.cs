@@ -17,14 +17,14 @@ namespace Gizmo.Go.Maui
 #endif
         }
 
-        // the page asks the WebView for the camera (QR login scanner)
+        // the page asks the WebView for the camera (QR login scanner) and the location (map)
         private void OnBlazorWebViewInitialized(object? sender, BlazorWebViewInitializedEventArgs e)
         {
 #if ANDROID
             // the current chrome client can be read from API 26; below it the WebView keeps its own client and has no camera
             // (Android 7: the page reports the camera as denied, a known limit)
             if (OperatingSystem.IsAndroidVersionAtLeast(26) && e.WebView.WebChromeClient is { } chromeClient)
-                e.WebView.SetWebChromeClient(new CameraWebChromeClient(chromeClient, e.WebView));
+                e.WebView.SetWebChromeClient(new AppWebChromeClient(chromeClient, e.WebView));
 #endif
         }
     }

@@ -25,6 +25,11 @@ namespace Gizmo.Go.Provider.Direct.Services
             if (_cached is not null)
                 return _cached;
 
+            return await RefreshAsync(cancellationToken);
+        }
+
+        public async Task<GoMobileOptions> RefreshAsync(CancellationToken cancellationToken = default)
+        {
             var client = _serviceProvider.GetRequiredService<OptionsClient>();
             var model = await client.GetMobileAsync(cancellationToken);
 

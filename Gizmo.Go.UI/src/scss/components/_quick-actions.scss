@@ -1,10 +1,16 @@
 @use '../themes/default/theme' as *;
 
-// Quick actions: three tiles with a tinted icon box.
+// Quick actions: two or three tiles of equal width with a tinted icon box.
 .quick-actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: $spacing-sm;
+
+  // the set of tiles is not known yet: the row keeps its height and is shown once
+  &--pending {
+    visibility: hidden;
+  }
 }
 
 .quick-action {

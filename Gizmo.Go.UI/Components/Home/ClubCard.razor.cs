@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Home
 {
     /// <summary>
-    /// Club card of the Home clubs list. The open state and the hours are hidden when the club has no business hours.
+    /// Club card of the Home clubs list, the map screen and its search results. The open state and the hours are hidden when the club has no business hours.
     /// </summary>
     public partial class ClubCard : ComponentBase
     {
@@ -21,6 +21,12 @@ namespace Gizmo.Go.UI.Components.Home
         /// </summary>
         [Parameter]
         public EventCallback<int> OnOpen { get; set; }
+
+        /// <summary>
+        /// Gets or sets the distance from the device to the club shown on the thumbnail; nothing is shown when it is empty.
+        /// </summary>
+        [Parameter]
+        public string? DistanceText { get; set; }
 
         private Task OpenAsync() => OnOpen.InvokeAsync(Club.Id);
 

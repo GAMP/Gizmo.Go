@@ -1,7 +1,11 @@
+using Gizmo.Go.Core.Models.Branch;
+using Gizmo.Go.UI.Components.Map;
+using Gizmo.Go.UI.Helpers;
 using Gizmo.Go.UI.View.Services.Pages;
 using Gizmo.Go.UI.View.States.Pages;
 using Gizmo.UI.Services;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Gizmo.Go.UI.Pages
 {
@@ -48,6 +52,17 @@ namespace Gizmo.Go.UI.Pages
         {
             this.UnsubscribeChange(ClubViewState);
             ClubViewService.CancelLoad();
+        }
+
+        // the club as the only marker of the preview map
+        private static IReadOnlyList<ClubMapMarker> GetPreviewMarkers(Branch club) =>
+            [new ClubMapMarker(club.Id, club.Latitude, club.Longitude, club.Name, BranchScheduleHelper.IsOpen(club, DateTime.UtcNow))];
+
+        // the preview is a button for the keyboard too
+        private void OnMapPreviewKeyDown(KeyboardEventArgs e)
+        {
+            if (e.Key is "Enter" or " ")
+                ClubViewService.OpenOnMap();
         }
 
         private Task ReloadAsync() => ClubViewService.LoadAsync(Id);

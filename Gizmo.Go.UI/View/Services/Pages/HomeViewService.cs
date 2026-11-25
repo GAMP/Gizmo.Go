@@ -1,5 +1,6 @@
 using Gizmo.Go.Core.Models.Auth;
 using Gizmo.Go.Core.Models.Events;
+using Gizmo.Go.Core.Models.Options;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Helpers;
 using Gizmo.Go.UI.Services.Common;
@@ -33,6 +34,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly IReservationService _reservationService;
         private readonly INewsService _newsService;
         private readonly IBranchProvider _branchProvider;
+        private readonly IMobileOptionsService _mobileOptionsService;
+        private readonly IDeviceLocationService _locationService;
         private readonly IGizmoGoDialogService _dialogService;
         private readonly NavigationService _navigationService;
 
@@ -52,6 +55,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IReservationService reservationService,
             INewsService newsService,
             IBranchProvider branchProvider,
+            IMobileOptionsService mobileOptionsService,
+            IDeviceLocationService locationService,
             IGizmoGoDialogService dialogService,
             NavigationService navigationService) : base(viewState, logger, serviceProvider)
         {
@@ -64,6 +69,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _reservationService = reservationService;
             _newsService = newsService;
             _branchProvider = branchProvider;
+            _mobileOptionsService = mobileOptionsService;
+            _locationService = locationService;
             _dialogService = dialogService;
             _navigationService = navigationService;
         }
@@ -132,6 +139,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         public void OpenQrLogin() => _navigationService.NavigateTo(NavigationHelper.QrLoginRoute, NavigationHelper.InAppNavigation);
 
+        public void OpenMap() => _navigationService.NavigateTo(NavigationHelper.ClubsMapRoute, NavigationHelper.InAppNavigation);
+
         public void OpenNearestReservation()
         {
             if (ViewState.Reservation.Value is not { } reservation)
@@ -149,6 +158,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _authService.StateChanged += OnAuthStateChanged;
             _userEventsService.EventReceived += OnUserEventReceived;
             _balanceStateService.Changed += OnBalanceChanged;
+            _locationService.Changed += OnLocationChanged;
             return base.OnInitializing(ct);
         }
 
@@ -157,6 +167,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _authService.StateChanged -= OnAuthStateChanged;
             _userEventsService.EventReceived -= OnUserEventReceived;
             _balanceStateService.Changed -= OnBalanceChanged;
+            _locationService.Changed -= OnLocationChanged;
             base.OnDisposing(isDisposing);
         }
 
@@ -187,6 +198,12 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         // the shared balance reloads itself on a balance signal (top ups, usage charges): the screen only redraws
         private void OnBalanceChanged(object? sender, EventArgs e) => DebounceViewStateChanged();
+
+        private void OnLocationChanged(object? sender, EventArgs e)
+        {
+            ViewState.UserPosition = _locationService.Position;
+            DebounceViewStateChanged();
+        }
 
         // the news block follows the user events while the screen is open; the old value stays on screen until the new one arrives
         private void OnUserEventReceived(object? sender, UserEvent userEvent)
@@ -229,6 +246,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _loadCts = new CancellationTokenSource();
             var cancellationToken = _loadCts.Token;
 
+            // the position the map screen already read (nothing is asked here)
+            ViewState.UserPosition = _locationService.Position;
             RaiseViewStateChanged();
 
             await Task.WhenAll(
@@ -238,10 +257,39 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 ViewState.Reservation.LoadAsync(async ct => (await _reservationService.GetCurrentAsync(ct)).FirstOrDefault(), Logger, "nearest reservation", DebounceViewStateChanged, cancellationToken),
                 ViewState.News.LoadAsync(ct => _newsService.GetListAsync(CarouselNewsCount, ct)!, Logger, "news", DebounceViewStateChanged, cancellationToken),
                 ViewState.PaymentOptions.LoadAsync(ct => _paymentService.GetOptionsAsync(ct)!, Logger, "top up options", DebounceViewStateChanged, cancellationToken),
-                LoadClubsAsync(cancellationToken));
+                LoadClubsAsync(cancellationToken),
+                LoadMapAvailabilityAsync(cancellationToken),
+                _locationService.RefreshIfGrantedAsync());
 
             if (!cancellationToken.IsCancellationRequested)
                 RaiseViewStateChanged();
+        }
+
+        // the options are cached by the provider; a failure hides the map action
+        private async Task LoadMapAvailabilityAsync(CancellationToken cancellationToken)
+        {
+            try
+            {
+                // fresh: the operator may switch the map provider while the app runs
+                var options = await _mobileOptionsService.RefreshAsync(cancellationToken);
+
+                if (cancellationToken.IsCancellationRequested)
+                    return;
+
+                ViewState.IsMapAvailable = options.MapProvider != GoMapProvider.None;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot load the map options.");
+                ViewState.IsMapAvailable = false;
+            }
+
+            ViewState.IsMapAvailabilityKnown = true;
+            DebounceViewStateChanged();
         }
 
         private async Task LoadClubsAsync(CancellationToken cancellationToken)

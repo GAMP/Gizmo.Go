@@ -1753,4 +1753,43 @@
   <data name="GO_QR_LOGIN_CAMERA_ERROR_TEXT" xml:space="preserve">
     <value>Kamera pysähtyi tai ei käynnistynyt. Sulje muut kameraa käyttävät sovellukset ja yritä uudelleen.</value>
   </data>
+  <data name="GO_CLUBS_MAP_TITLE" xml:space="preserve">
+    <value>Kerhot kartalla</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
+    <value>Kerhon nimi tai osoite</value>
+  </data>
+  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
+    <value>Löytyi: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
+    <value>Kerhoja ei löytynyt</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
+    <value>Kokeile muuttaa hakua tai valitse toinen kaupunki.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
+    <value>Karttaa ei voitu ladata</value>
+  </data>
+  <data name="GO_CLUBS_MAP_RETRY" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="GO_CLUBS_MAP_MY_LOCATION" xml:space="preserve">
+    <value>Oma sijaintini</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_IN" xml:space="preserve">
+    <value>Lähennä</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ZOOM_OUT" xml:space="preserve">
+    <value>Loitonna</value>
+  </data>
+  <data name="GO_CLUBS_MAP_LOCATION_DENIED" xml:space="preserve">
+    <value>Sijaintiin pääsy on estetty. Salli se selaimen tai puhelimen asetuksissa.</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_M" xml:space="preserve">
+    <value>{0} m</value>
+  </data>
+  <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
+    <value>{0} km</value>
+  </data>
 </root>

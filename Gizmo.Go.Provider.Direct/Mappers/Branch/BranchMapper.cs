@@ -17,6 +17,8 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Branch
                 Address              = source.Address,
                 PostalCode           = source.PostalCode,
                 Region               = source.Region,
+                Latitude             = source.Latitude,
+                Longitude            = source.Longitude,
                 Phone                = source.Phone,
                 Email                = source.Email,
                 WebSite              = source.WebSite,

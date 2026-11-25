@@ -142,6 +142,19 @@
     border-radius: 14px;
     background: linear-gradient(135deg, $color-club-map-start 0%, $color-club-map-mid 50%, $color-club-map-end 100%);
 
+    .club-page__map-preview {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      cursor: pointer;
+
+      .club-map {
+        position: absolute;
+        inset: 0;
+        height: auto;
+      }
+    }
+
     .club-page__placeholder {
       display: flex;
       flex: 1;

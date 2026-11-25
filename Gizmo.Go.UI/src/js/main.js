@@ -1,6 +1,8 @@
 // Gizmo Go - main JS entry point.
 import '../scss/app.scss';
 import './qr-scanner';
+import './geolocation';
+import './map';
 
 window.gizmoGoLifecycle = {
     // Комбинированный детектор возврата пользователя из внешнего приложения (Telegram).

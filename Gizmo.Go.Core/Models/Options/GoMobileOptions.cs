@@ -42,5 +42,15 @@ namespace Gizmo.Go.Core.Models.Options
         /// Gets the password rules.
         /// </summary>
         public PasswordValidationOptions PasswordValidation { get; init; } = new();
+
+        /// <summary>
+        /// Gets the active map provider; <see cref="GoMapProvider.None"/> when no map is configured.
+        /// </summary>
+        public GoMapProvider MapProvider { get; init; }
+
+        /// <summary>
+        /// Gets the API key of the active map provider; null when no map is configured.
+        /// </summary>
+        public string? MapApiKey { get; init; }
     }
 }

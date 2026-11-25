@@ -14,6 +14,7 @@ public static class NavigationHelper
     public const string NewsDetailsRoute = "/news/{id:int}";
     public const string ReservationsRoute = "/reservations";
     public const string QrLoginRoute = "/qr-login";
+    public const string ClubsMapRoute = "/clubs/map";
     public const string ClubRoute = "/clubs/{id:int}";
     public const string BookingRoute = "/clubs/{id:int}/booking";
     public const string ProfileLanguageRoute = "/profile/language";
@@ -38,6 +39,9 @@ public static class NavigationHelper
     public static string GetNewsDetailsRoute(int id) => $"{NewsRoute}/{id}";
 
     public static string GetClubRoute(int id) => $"/clubs/{id}";
+
+    /// <summary>Gets the clubs map route; with a club id the map opens with that club selected.</summary>
+    public static string GetClubsMapRoute(int? clubId = null) => clubId is { } id ? $"{ClubsMapRoute}?id={id}" : ClubsMapRoute;
 
     /// <summary>Gets the booking route of the club at the step (1 session, 2 PC selection, 3 confirmation).</summary>
     public static string GetBookingRoute(int id, int step = 1) => $"/clubs/{id}/booking?step={step}";

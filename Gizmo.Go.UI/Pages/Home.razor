@@ -29,7 +29,11 @@
                       OnNewsClick="OnNewsClick"
                       OnAllNewsClick="HomeViewService.OpenAllNews" />
 
-        <QuickActions OnOpenReservations="HomeViewService.OpenReservations" OnQrLogin="HomeViewService.OpenQrLogin" />
+        <QuickActions ShowMap="@HomeViewState.IsMapAvailable"
+                      IsPending="@(!HomeViewState.IsMapAvailabilityKnown)"
+                      OnOpenMap="HomeViewService.OpenMap"
+                      OnOpenReservations="HomeViewService.OpenReservations"
+                      OnQrLogin="HomeViewService.OpenQrLogin" />
 
         <section class="page-home__clubs">
             @* the city selector follows the title *@
@@ -58,7 +62,7 @@
                 <div class="page-home__clubs-list">
                     @foreach (var club in clubs)
                     {
-                        <ClubCard @key="club.Id" Club="club" OnOpen="HomeViewService.OpenClub" />
+                        <ClubCard @key="club.Id" Club="club" DistanceText="@GetDistanceText(club)" OnOpen="HomeViewService.OpenClub" />
                     }
                 </div>
             }

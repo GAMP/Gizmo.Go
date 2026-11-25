@@ -7,5 +7,8 @@ namespace Gizmo.Go.Provider.Platform.Services
     {
         public Task<GoMobileOptions> GetAsync(CancellationToken cancellationToken = default) =>
             throw new NotImplementedException();
+
+        public Task<GoMobileOptions> RefreshAsync(CancellationToken cancellationToken = default) =>
+            throw new NotImplementedException();
     }
 }

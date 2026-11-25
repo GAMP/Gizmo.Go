@@ -21,6 +21,22 @@ namespace Gizmo.Go.UI.View.States.Pages
             _balanceStateService = balanceStateService;
         }
 
+        /// <summary>
+        /// Gets whether a map provider is configured: the "Clubs on the map" action is shown. False until the options are loaded.
+        /// </summary>
+        public bool IsMapAvailable { get; internal set; }
+
+        /// <summary>
+        /// Gets whether <see cref="IsMapAvailable"/> is known (the options were loaded or failed): the quick actions are hidden
+        /// until then, so the row does not change its tiles in front of the user.
+        /// </summary>
+        public bool IsMapAvailabilityKnown { get; internal set; }
+
+        /// <summary>
+        /// Gets the position of the device when it is known; the club cards show the distance.
+        /// </summary>
+        public DevicePosition? UserPosition { get; internal set; }
+
         public ViewBlock<string> Logo { get; } = new();
 
         public ViewBlock<LadderLevel> Level { get; } = new();

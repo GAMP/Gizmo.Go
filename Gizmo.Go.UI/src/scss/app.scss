@@ -26,6 +26,7 @@
 @use 'pages/home';
 @use 'pages/news';
 @use 'pages/club';
+@use 'pages/clubs-map';
 @use 'pages/booking';
 @use 'pages/reservations';
 @use 'pages/qr-login';
@@ -57,6 +58,7 @@
 @use 'components/channel-icon';
 @use 'components/city-select';
 @use 'components/club-card';
+@use 'components/club-map';
 @use 'components/confirm-dialog';
 @use 'components/contact-entry';
 @use 'components/date-input';
