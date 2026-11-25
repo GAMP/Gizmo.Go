@@ -1697,7 +1697,10 @@
     <value>Yetersiz bakiye</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>Bu bilgisayara giriş yapılamıyor: rezerve edilmiş veya grubunuza kapalı</value>
+    <value>Bu bilgisayara giriş sizin için kapalı</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>Çok fazla yanlış rezervasyon PIN'i. 10 dakika sonra tekrar deneyin.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>Hesap engellendi</value>

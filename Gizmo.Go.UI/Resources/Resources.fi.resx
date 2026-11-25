@@ -1697,7 +1697,10 @@
     <value>Saldo ei riitä</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>Kirjautuminen tälle tietokoneelle ei ole mahdollista: se on varattu tai suljettu ryhmällesi</value>
+    <value>Kirjautuminen tälle tietokoneelle on suljettu sinulta</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>Liian monta väärää varauksen PIN-koodia. Yritä uudelleen 10 minuutin kuluttua.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>Tili on estetty</value>

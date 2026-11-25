@@ -19,11 +19,5 @@ namespace Gizmo.Go.Core.Models.HostLogin
         /// Gets the number of the host (set on success).
         /// </summary>
         public int? HostNumber { get; init; }
-
-        /// <summary>
-        /// Gets whether the host is reserved by a reservation the user is not in and its PIN would let the user in
-        /// (set with <see cref="HostLoginResultCode.Denied"/>).
-        /// </summary>
-        public bool IsPinRequired { get; init; }
     }
 }

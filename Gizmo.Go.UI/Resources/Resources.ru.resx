@@ -1697,7 +1697,10 @@
     <value>Недостаточно средств на балансе</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>Вход на этот ПК недоступен: он забронирован или закрыт для вашей группы</value>
+    <value>Вход на этот ПК для вас закрыт</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>Слишком много неверных PIN брони. Попробуйте через 10 минут.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>Аккаунт заблокирован</value>

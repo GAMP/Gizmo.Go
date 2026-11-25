@@ -1697,7 +1697,10 @@
     <value>Saldo insuficiente</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>O login neste PC não está disponível: ele está reservado ou fechado para o seu grupo</value>
+    <value>O login neste PC está fechado para você</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>Muitos PINs de reserva incorretos. Tente novamente em 10 minutos.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>A conta está bloqueada</value>

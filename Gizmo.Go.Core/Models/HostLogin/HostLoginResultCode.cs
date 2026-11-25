@@ -1,47 +1,50 @@
 namespace Gizmo.Go.Core.Models.HostLogin
 {
     /// <summary>
-    /// Result of a login on a host by its QR code. The values are the numbers of the server login result.
+    /// Result of a login on a host by its QR code. The names and numbers mirror the server result.
     /// </summary>
     public enum HostLoginResultCode
     {
         /// <summary>The user is logged in on the host.</summary>
         Success = 0,
 
-        /// <summary>The request parameters are invalid.</summary>
-        InvalidParameters = 1,
+        /// <summary>No such host, or the branch of the QR code is not the branch of the host.</summary>
+        HostNotFound = 1,
+
+        /// <summary>The PC is out of order or its client is not connected.</summary>
+        HostUnavailable = 2,
+
+        /// <summary>Another session is on the PC.</summary>
+        HostOccupied = 3,
+
+        /// <summary>The user already has a session on another PC.</summary>
+        AlreadyLoggedIn = 4,
+
+        /// <summary>A reservation the user is not in holds the PC; repeat with its PIN.</summary>
+        PinRequired = 5,
+
+        /// <summary>The PIN sent does not open the reservation.</summary>
+        PinInvalid = 6,
 
         /// <summary>The account is disabled.</summary>
-        AccountDisabled = 2,
+        AccountDisabled = 7,
 
-        /// <summary>Unspecified error (also any value this app does not know).</summary>
-        Failed = 16,
+        /// <summary>No balance or time for this PC.</summary>
+        InsufficientBalance = 8,
 
-        /// <summary>The login was denied (the host is reserved, closed for the user group, out of order, …).</summary>
-        Denied = 32,
+        /// <summary>The login is restricted by age.</summary>
+        RestrictedByAge = 9,
 
-        /// <summary>The host cannot take the login now (not a computer or its client is not connected).</summary>
-        CantExecute = 128,
+        /// <summary>The waiting line of the host group does not let the user in.</summary>
+        NotInWaitingLine = 10,
 
-        /// <summary>The user is already logged in on a host.</summary>
-        AlreadyLoggedIn = 256,
+        /// <summary>The login is not allowed for the user.</summary>
+        Denied = 11,
 
-        /// <summary>The user id is invalid.</summary>
-        InvalidUserId = 2048,
+        /// <summary>Anything else (also any value this app does not know).</summary>
+        Failed = 12,
 
-        /// <summary>The code is not a host QR code, or the host is not found.</summary>
-        InvalidHostId = 4096,
-
-        /// <summary>The balance or time is not enough.</summary>
-        InsufficientBalance = 16384,
-
-        /// <summary>The host is occupied by another session.</summary>
-        SlotInUse = 65536,
-
-        /// <summary>The user must be in the waiting line first.</summary>
-        NotInWaitingLine = 262144,
-
-        /// <summary>The login is restricted by the age hours.</summary>
-        RestrictedByAge = 1048576,
+        /// <summary>Too many wrong PINs in a row; a PIN is refused for a while.</summary>
+        PinAttemptsExceeded = 13,
     }
 }

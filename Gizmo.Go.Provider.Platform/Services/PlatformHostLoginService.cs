@@ -5,7 +5,7 @@ namespace Gizmo.Go.Provider.Platform.Services
 {
     internal sealed class PlatformHostLoginService : IHostLoginService
     {
-        public Task<HostLoginResult> LoginAsync(string code, string? pin = null, CancellationToken cancellationToken = default) =>
+        public Task<HostLoginResult> LoginAsync(Guid hostGuid, Guid? branchGuid, string? pin = null, CancellationToken cancellationToken = default) =>
             throw new NotImplementedException();
     }
 }

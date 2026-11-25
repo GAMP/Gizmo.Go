@@ -1,26 +1,37 @@
 using Gizmo.Go.Core.Models.HostLogin;
 using Gizmo.Go.Core.Services;
+using Gizmo.Go.Provider.Direct.Mappers.HostLogin;
+using Gizmo.Web.Api.Models;
+using Microsoft.Extensions.DependencyInjection;
+using HostsClient = Gizmo.Web.Api.User.Clients.HostsWebApiClient;
 
 namespace Gizmo.Go.Provider.Direct.Services
 {
     /// <summary>
-    /// Login on a host by its QR code. The server has no user endpoint for it yet: every scanned code is answered with a
-    /// success, so the screens can be checked.
+    /// Direct Gizmo Server login on a host by its QR code (api/user/v3/hosts/login; secured).
     /// </summary>
     internal sealed class DirectHostLoginService : IHostLoginService
     {
-        // demo data until the server user endpoint of the QR login exists
-        private static readonly TimeSpan DemoDelay = TimeSpan.FromSeconds(1);
+        private readonly IServiceProvider _serviceProvider;
 
-        public async Task<HostLoginResult> LoginAsync(string code, string? pin = null, CancellationToken cancellationToken = default)
+        public DirectHostLoginService(IServiceProvider serviceProvider)
         {
-            // the delay shows the sending state of the screen
-            await Task.Delay(DemoDelay, cancellationToken);
-
-            return new HostLoginResult
-            {
-                Code = HostLoginResultCode.Success,
-            };
+            _serviceProvider = serviceProvider;
         }
+
+        public async Task<HostLoginResult> LoginAsync(Guid hostGuid, Guid? branchGuid, string? pin = null, CancellationToken cancellationToken = default)
+        {
+            var model = new UserHostLoginModel
+            {
+                HostGuid   = hostGuid,
+                BranchGuid = branchGuid,
+                Pin        = pin,
+            };
+
+            var result = await Client.LoginAsync(model, cancellationToken);
+            return HostLoginMapper.Map(result);
+        }
+
+        private HostsClient Client => _serviceProvider.GetRequiredService<HostsClient>();
     }
 }

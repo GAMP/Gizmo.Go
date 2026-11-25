@@ -38,25 +38,40 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  // the frame and its text are one block centred in the space below the header
   &__scan {
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
-    gap: $spacing-md;
-    padding: $spacing-lg $spacing-md $spacing-xl;
+    justify-content: center;
+    gap: 28px;
+    padding: 0 $spacing-lg 72px;
     text-align: center;
   }
 
-  // square camera frame with corner accents and a moving scan line
+  // square camera frame with corner accents on its edges and a moving scan line
   &__frame {
     position: relative;
-    width: min(100%, 320px);
+    flex-shrink: 0;
+    width: min(100%, 220px);
     aspect-ratio: 1;
+    box-sizing: border-box;
     overflow: hidden;
-    border-radius: 20px;
-    background: $color-home-card;
-    border: 1px solid $color-home-card-border;
+    border-radius: 16px;
+    border: 1px solid rgba($color-text-on-primary, 0.1);
+    background: rgba($color-home-shadow, 0.55);
+    box-shadow: 0 0 40px rgba($color-welcome-btn-primary, 0.2);
+
+    // darkened edges over the camera picture
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle, transparent 55%, rgba($color-home-shadow, 0.5) 100%);
+    }
   }
 
   &__video {
@@ -68,52 +83,55 @@
 
   &__corner {
     position: absolute;
-    width: 36px;
-    height: 36px;
-    border: 4px solid $color-welcome-accent;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    box-sizing: border-box;
+    border: 2px solid $color-welcome-accent-mid;
 
     &--tl {
-      top: 14px;
-      left: 14px;
+      top: 0;
+      left: 0;
       border-right: 0;
       border-bottom: 0;
-      border-top-left-radius: 14px;
+      border-top-left-radius: 15px;
     }
 
     &--tr {
-      top: 14px;
-      right: 14px;
+      top: 0;
+      right: 0;
       border-left: 0;
       border-bottom: 0;
-      border-top-right-radius: 14px;
+      border-top-right-radius: 15px;
     }
 
     &--bl {
-      bottom: 14px;
-      left: 14px;
+      bottom: 0;
+      left: 0;
       border-right: 0;
       border-top: 0;
-      border-bottom-left-radius: 14px;
+      border-bottom-left-radius: 15px;
     }
 
     &--br {
-      right: 14px;
-      bottom: 14px;
+      right: 0;
+      bottom: 0;
       border-left: 0;
       border-top: 0;
-      border-bottom-right-radius: 14px;
+      border-bottom-right-radius: 15px;
     }
   }
 
   &__line {
     position: absolute;
-    left: 14px;
-    right: 14px;
-    top: 14px;
+    z-index: 2;
+    left: 9px;
+    right: 9px;
+    top: 9px;
     height: 2px;
-    border-radius: $radius-full;
-    background: $color-welcome-accent;
-    box-shadow: 0 0 12px $color-welcome-accent;
+    border-radius: 1px;
+    background: linear-gradient(90deg, transparent 0%, $color-welcome-accent-mid 20%, $color-welcome-accent 50%, $color-welcome-accent-mid 80%, transparent 100%);
+    box-shadow: 0 0 8px rgba($color-welcome-accent-mid, 0.8), 0 0 16px rgba($color-welcome-accent-mid, 0.4);
     animation: qr-login-scan 2.2s ease-in-out infinite alternate;
   }
 
@@ -122,17 +140,28 @@
     opacity: 0;
   }
 
+  &__scan-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    max-width: 275px;
+  }
+
   &__scan-title {
-    font-size: 17px;
+    font-family: 'Rubik', $font-family-heading;
+    font-size: 19px;
     font-weight: $font-weight-bold;
-    line-height: 25px;
+    line-height: 24px;
+    letter-spacing: 0.12px;
   }
 
   &__scan-hint {
-    max-width: 300px;
-    font-size: 13px;
-    line-height: 19px;
-    color: $color-home-text-secondary;
+    font-family: 'Noto Sans', $font-family-base;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.23px;
+    color: $color-home-text-muted;
   }
 
   &__sending {
@@ -153,71 +182,95 @@
     animation: qr-login-spin 0.9s linear infinite;
   }
 
+  // icon, texts, the reason / pin field and the actions are one block centred on the screen
   &__result {
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: $spacing-sm;
-    padding: $spacing-lg $spacing-md;
+    gap: 24px;
+    padding: $spacing-md;
     text-align: center;
   }
 
   &__icon {
     @include flex-center;
-    width: 88px;
-    height: 88px;
-    margin-bottom: $spacing-sm;
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    box-sizing: border-box;
+    border: 2px solid transparent;
     border-radius: $radius-full;
 
     &--success {
-      background: rgba($color-success, 0.16);
+      border-color: rgba($color-success-light, 0.4);
+      background: rgba($color-success-light, 0.12);
       color: $color-success-light;
     }
 
     &--failure {
-      background: rgba($color-home-danger, 0.16);
+      border-color: rgba($color-home-danger, 0.3);
+      background: rgba($color-home-danger, 0.1);
       color: $color-home-danger;
     }
 
     &--pin {
-      background: rgba($color-welcome-accent, 0.16);
+      border-color: rgba($color-welcome-accent, 0.4);
+      background: rgba($color-welcome-accent, 0.12);
       color: $color-welcome-accent;
     }
   }
 
+  &__result-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
   &__result-title {
-    font-size: 20px;
+    font-family: 'Rubik', $font-family-heading;
+    font-size: 22px;
     font-weight: $font-weight-bold;
     line-height: 28px;
+    letter-spacing: 0.38px;
   }
 
   &__result-text {
-    max-width: 320px;
-    font-size: 14px;
+    font-family: 'Noto Sans', $font-family-base;
+    font-size: 15px;
     line-height: 20px;
-    color: $color-home-text-secondary;
+    letter-spacing: -0.23px;
+    color: $color-home-text-muted;
   }
 
   &__warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     width: 100%;
-    max-width: 340px;
     box-sizing: border-box;
-    margin-top: $spacing-sm;
-    padding: 12px $spacing-md;
-    border: 1px solid rgba($color-warning, 0.35);
+    padding: 14px;
+    border: 1px solid rgba($color-reservation-danger, 0.15);
     border-radius: 12px;
-    background: rgba($color-warning, 0.1);
+    background: rgba($color-reservation-danger, 0.08);
+    font-family: 'Noto Sans', $font-family-base;
     font-size: 13px;
-    line-height: 19px;
-    color: $color-warning;
+    line-height: 18px;
+    letter-spacing: -0.08px;
+    color: rgba($color-text-on-primary, 0.8);
+    text-align: left;
+  }
+
+  &__warning-icon {
+    flex-shrink: 0;
+    color: $color-reservation-danger;
   }
 
   &__pin {
     width: 100%;
-    max-width: 340px;
-    margin-top: $spacing-sm;
     text-align: left;
   }
 
@@ -231,21 +284,24 @@
   &__actions {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: $spacing-md $spacing-md $spacing-lg;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
   }
 
   &__button {
     width: 100%;
     height: 52px;
     padding: 0;
-    border: 1px solid rgba($color-text-on-primary, 0.09);
+    border: none;
     border-radius: 12px;
-    background: rgba($color-text-on-primary, 0.05);
-    color: rgba($color-text-on-primary, 0.7);
+    background: $color-welcome-btn-primary;
+    color: $color-text-on-primary;
     font-family: 'Noto Sans', $font-family-base;
     font-size: 15px;
     font-weight: $font-weight-medium;
+    line-height: 22px;
+    letter-spacing: 0.02px;
     cursor: pointer;
     appearance: none;
     -webkit-tap-highlight-color: transparent;
@@ -259,22 +315,42 @@
       opacity: 0.5;
       cursor: default;
     }
+  }
 
-    &--primary {
-      border: none;
-      background: $color-welcome-btn-primary;
-      color: $color-text-on-primary;
+  // text action under the primary button
+  &__link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: rgba($color-text-on-primary, 0.65);
+    font-family: 'Noto Sans', $font-family-base;
+    font-size: 15px;
+    font-weight: $font-weight-medium;
+    line-height: 22px;
+    letter-spacing: 0.02px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
     }
   }
 }
 
 @keyframes qr-login-scan {
   from {
-    top: 14px;
+    top: 9px;
   }
 
   to {
-    top: calc(100% - 16px);
+    top: calc(100% - 11px);
   }
 }
 

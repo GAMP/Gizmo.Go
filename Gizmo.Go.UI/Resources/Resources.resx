@@ -1697,7 +1697,10 @@
     <value>Not enough balance</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>Login on this PC is not available: it is reserved or closed for your group</value>
+    <value>Login on this PC is closed for you</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>Too many wrong reservation PINs. Try again in 10 minutes.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>The account is blocked</value>

@@ -13,7 +13,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
 {
     /// <summary>
     /// Login on a club PC by the QR code of its login screen. The page owns the camera and the decoder and passes the scanned
-    /// text here; the text goes to the server as is.
+    /// text here; the view service reads the host guids from it.
     /// </summary>
     [Register()]
     [Route(NavigationHelper.QrLoginRoute)]
@@ -30,8 +30,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
         // changes when the screen is left or reset: a request that finishes later is ignored
         private int _session;
 
-        // the scanned text, sent again with the reservation pin
-        private string? _code;
+        // the guids read from the scanned code, sent again with the reservation pin
+        private Guid? _hostGuid;
+        private Guid? _branchGuid;
 
         public QrLoginViewService(
             QrLoginViewState viewState,
@@ -94,7 +95,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             });
 
         /// <summary>
-        /// Sends the scanned QR code text to the server and shows the result.
+        /// Reads the host and branch guids from the scanned QR code text, sends them to the server and shows the result.
         /// </summary>
         /// <param name="code">The scanned QR code text.</param>
         /// <param name="historyEntryState">History entry state of the current screen (the success screen leaves through it).</param>
@@ -104,10 +105,10 @@ namespace Gizmo.Go.UI.View.Services.Pages
             if (ViewState.State != QrLoginState.Scanning)
                 return;
 
-            // the scanner stops after every decoded code, so an empty text still ends with a result
-            if (string.IsNullOrWhiteSpace(code))
+            // the scanner stops after every decoded code, so a text that is not a host code still ends with a result
+            if (!HostQrCodeParser.TryParse(code, out var hostGuid, out var branchGuid))
             {
-                ViewState.ErrorKey = QrLoginMessageHelper.GetErrorKey(HostLoginResultCode.InvalidHostId);
+                ViewState.ErrorKey = QrLoginMessageHelper.NotHostCodeKey;
                 SetState(QrLoginState.Failure);
                 return;
             }
@@ -119,7 +120,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             try
             {
-                result = await _hostLoginService.LoginAsync(code);
+                result = await _hostLoginService.LoginAsync(hostGuid, branchGuid);
             }
             catch (Exception ex)
             {
@@ -130,9 +131,10 @@ namespace Gizmo.Go.UI.View.Services.Pages
             if (session != _session)
                 return;
 
-            if (result is { Code: HostLoginResultCode.Denied, IsPinRequired: true })
+            if (result is { Code: HostLoginResultCode.PinRequired or HostLoginResultCode.PinInvalid })
             {
-                _code = code;
+                _hostGuid = hostGuid;
+                _branchGuid = branchGuid;
                 ViewState.Pin = null;
                 ViewState.IsPinInvalid = false;
                 SetState(QrLoginState.PinRequired);
@@ -154,14 +156,14 @@ namespace Gizmo.Go.UI.View.Services.Pages
         }
 
         /// <summary>
-        /// Sends the scanned code again with the reservation PIN.
+        /// Sends the guids of the scanned code again with the reservation PIN.
         /// </summary>
         /// <param name="historyEntryState">History entry state of the current screen (the success screen leaves through it).</param>
         public async Task SubmitPinAsync(string? historyEntryState)
         {
             var pin = ViewState.Pin?.Trim();
 
-            if (ViewState.State != QrLoginState.PinRequired || ViewState.IsSendingPin || string.IsNullOrEmpty(pin) || _code is null)
+            if (ViewState.State != QrLoginState.PinRequired || ViewState.IsSendingPin || string.IsNullOrEmpty(pin) || _hostGuid is null)
                 return;
 
             var session = _session;
@@ -172,7 +174,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             try
             {
-                result = await _hostLoginService.LoginAsync(_code, pin);
+                result = await _hostLoginService.LoginAsync(_hostGuid.Value, _branchGuid, pin);
             }
             catch (Exception ex)
             {
@@ -185,7 +187,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.IsSendingPin = false;
 
             // the pin did not match: the same reservation still holds the PC
-            if (result is { Code: HostLoginResultCode.Denied, IsPinRequired: true })
+            if (result is { Code: HostLoginResultCode.PinInvalid or HostLoginResultCode.PinRequired })
             {
                 ViewState.IsPinInvalid = true;
                 RaiseViewStateChanged();
@@ -245,7 +247,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         private void ClearPin()
         {
-            _code = null;
+            _hostGuid = null;
+            _branchGuid = null;
             ViewState.Pin = null;
             ViewState.IsPinInvalid = false;
             ViewState.IsSendingPin = false;

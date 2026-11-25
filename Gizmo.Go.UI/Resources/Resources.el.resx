@@ -1697,7 +1697,10 @@
     <value>Ανεπαρκές υπόλοιπο</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>Η σύνδεση σε αυτόν τον υπολογιστή δεν είναι διαθέσιμη: είναι κρατημένος ή κλειστός για την ομάδα σας</value>
+    <value>Η σύνδεση σε αυτόν τον υπολογιστή είναι κλειστή για εσάς</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>Πάρα πολλά λάθος PIN κράτησης. Δοκιμάστε ξανά σε 10 λεπτά.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>Ο λογαριασμός είναι αποκλεισμένος</value>

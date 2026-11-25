@@ -1697,7 +1697,10 @@
     <value>Utilstrækkelig saldo</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>Login på denne pc er ikke muligt: den er reserveret eller lukket for din gruppe</value>
+    <value>Login på denne pc er lukket for dig</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>For mange forkerte PIN-koder til reservationen. Prøv igen om 10 minutter.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>Kontoen er spærret</value>

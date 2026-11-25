@@ -10,9 +10,10 @@ namespace Gizmo.Go.Core.Services
         /// <summary>
         /// Logs the user in on the host whose QR code was scanned.
         /// </summary>
-        /// <param name="code">The scanned QR code text as is.</param>
+        /// <param name="hostGuid">The host guid read from the QR code.</param>
+        /// <param name="branchGuid">The branch guid read from the QR code; null when the code has none.</param>
         /// <param name="pin">PIN of the reservation of the host when the user is not in it; otherwise null.</param>
         /// <param name="cancellationToken">Cancellation token.</param>
-        Task<HostLoginResult> LoginAsync(string code, string? pin = null, CancellationToken cancellationToken = default);
+        Task<HostLoginResult> LoginAsync(Guid hostGuid, Guid? branchGuid, string? pin = null, CancellationToken cancellationToken = default);
     }
 }

@@ -87,7 +87,7 @@ namespace Gizmo.Go.UI.Pages
 
         private void Retry() => QrLoginViewService.Retry();
 
-        private void SetPin(string? value) => QrLoginViewService.SetPin(value);
+        private void OnPinInput(ChangeEventArgs e) => QrLoginViewService.SetPin(e.Value?.ToString());
 
         private Task SubmitPinAsync() => QrLoginViewService.SubmitPinAsync(NavigationManager.HistoryEntryState);
 

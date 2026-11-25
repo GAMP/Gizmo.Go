@@ -1697,7 +1697,10 @@
     <value>الرصيد غير كافٍ</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_DENIED" xml:space="preserve">
-    <value>تسجيل الدخول على هذا الكمبيوتر غير متاح: محجوز أو مغلق لمجموعتك</value>
+    <value>تسجيل الدخول على هذا الكمبيوتر مغلق لك</value>
+  </data>
+  <data name="GO_QR_LOGIN_ERROR_PIN_ATTEMPTS" xml:space="preserve">
+    <value>عدد كبير جدًا من رموز PIN غير الصحيحة للحجز. حاول مرة أخرى بعد 10 دقائق.</value>
   </data>
   <data name="GO_QR_LOGIN_ERROR_ACCOUNT_DISABLED" xml:space="preserve">
     <value>الحساب محظور</value>
