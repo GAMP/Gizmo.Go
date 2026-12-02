@@ -82,8 +82,8 @@
   <data name="GO_LOGIN_SUBMIT_LOADING" xml:space="preserve">
     <value>Signing in...</value>
   </data>
-  <data name="GO_LOGIN_PAGE_HEADING" xml:space="preserve">
-    <value>Sign in to Gizmo</value>
+  <data name="GO_LOGIN_PAGE_HEADING_WITH_NAME" xml:space="preserve">
+    <value>Sign in to {0}</value>
   </data>
   <data name="GO_LOGIN_PAGE_SUBTITLE" xml:space="preserve">
     <value>Choose a sign-in method</value>
@@ -111,18 +111,6 @@
   </data>
   <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
     <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SECTION_LABEL" xml:space="preserve">
-    <value>Esports clubs</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE1" xml:space="preserve">
-    <value>Your gaming club —</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE2" xml:space="preserve">
-    <value>right in your pocket</value>
-  </data>
-  <data name="GO_WELCOME_DESCRIPTION" xml:space="preserve">
-    <value>Pick a club on the map, book a PC in advance, sign in with a QR code and top up your balance — no queues.</value>
   </data>
   <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
     <value>Sign in</value>
@@ -1031,7 +1019,7 @@
     <value>Confirm the reservation cancellation.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND" xml:space="preserve">
-    <value>Refund — within 24 hours.</value>
+    <value>Contact the operator to request a refund. Refunds are processed within 24 hours.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND_EXPIRED" xml:space="preserve">
     <value>The refund time has expired.</value>
@@ -1189,18 +1177,6 @@
   <data name="GO_PROFILE_ABOUT_INFO" xml:space="preserve">
     <value>Info</value>
   </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TITLE" xml:space="preserve">
-    <value>Section 1</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TEXT" xml:space="preserve">
-    <value>The text of this section will be added soon.</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TITLE" xml:space="preserve">
-    <value>Section 2</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TEXT" xml:space="preserve">
-    <value>The text of this section will be added soon.</value>
-  </data>
   <data name="GO_PROFILE_CHANGE_PASSWORD_CURRENT_LABEL" xml:space="preserve">
     <value>Current password</value>
   </data>
@@ -1243,20 +1219,17 @@
   <data name="GO_NOTIFY_DETAILS" xml:space="preserve">
     <value>Details</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>No API data</value>
+  <data name="GO_CLUB_GALLERY_PREVIOUS_PHOTO" xml:space="preserve">
+    <value>Previous photo</value>
   </data>
-  <data name="GO_GEN_PRICE_PLACEHOLDER" xml:space="preserve">
-    <value>XXX</value>
+  <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
+    <value>Next photo</value>
+  </data>
+  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
+    <value>No data</value>
   </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
     <value>Club</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_PCS" xml:space="preserve">
-    <value>Total PCs</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS" xml:space="preserve">
-    <value>Free</value>
   </data>
   <data name="GO_CLUB_ADDRESS" xml:space="preserve">
     <value>Address</value>
@@ -1794,5 +1767,53 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} km</value>
+  </data>
+  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
+    <value>Total devices</value>
+  </data>
+  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
+    <value>Free devices</value>
+  </data>
+  <data name="GO_RULES_LOADING" xml:space="preserve">
+    <value>Loading rules…</value>
+  </data>
+  <data name="GO_RULES_MINUTES" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
+    <value>No limit</value>
+  </data>
+  <data name="GO_RULES_PERCENT" xml:space="preserve">
+    <value>{0:0.##}%</value>
+  </data>
+  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
+    <value>Minimum duration: {0}</value>
+  </data>
+  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
+    <value>Maximum duration: {0}</value>
+  </data>
+  <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
+    <value>Only one PC per reservation.</value>
+  </data>
+  <data name="GO_RULES_MULTI_PC" xml:space="preserve">
+    <value>Multiple PCs can be booked in one reservation.</value>
+  </data>
+  <data name="GO_RULES_FEE" xml:space="preserve">
+    <value>Booking fee: {0}</value>
+  </data>
+  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
+    <value>Minimum payment: {0:0.##}%</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
+    <value>To be eligible for a refund, cancel more than {0} min before the booking starts.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
+    <value>To be eligible for a refund, cancel before the booking starts.</value>
+  </data>
+  <data name="GO_RULES_REFUND_NONE" xml:space="preserve">
+    <value>No refund is available on cancellation.</value>
+  </data>
+  <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
+    <value>{0} A refund of {1:0.##}% is possible.</value>
   </data>
 </root>

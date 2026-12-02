@@ -1,4 +1,5 @@
 using Gizmo.Client.UI;
+using Gizmo.Go.Core.Models.Booking;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Components.Dialog;
 using Gizmo.UI;
@@ -70,17 +71,35 @@ namespace Gizmo.Go.UI.Services.Dialog
             }, default, cancellationToken);
         }
 
-        public Task<AddDialogResult<EmptyComponentResult>> ShowRulesDialogAsync(string title, CancellationToken cancellationToken = default)
+        public Task<AddDialogResult<EmptyComponentResult>> ShowRulesDialogAsync(string title,
+            Func<CancellationToken, Task<BookingOptions>> loadOptions, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>
             {
-                [nameof(RulesDialog.Title)] = title
+                [nameof(RulesDialog.Title)] = title,
+                [nameof(RulesDialog.LoadOptions)] = loadOptions
             };
 
             return ShowDialogAsync<RulesDialog, EmptyComponentResult>(parameters, new DialogDisplayOptions()
             {
                 Closable = true,
                 CloseOnClick = true
+            }, default, cancellationToken);
+        }
+
+        public Task<AddDialogResult<EmptyComponentResult>> ShowAboutTextDialogAsync(
+            string title, string text, CancellationToken cancellationToken = default)
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                [nameof(AboutTextDialog.Title)] = title,
+                [nameof(AboutTextDialog.Text)] = text,
+            };
+
+            return ShowDialogAsync<AboutTextDialog, EmptyComponentResult>(parameters, new DialogDisplayOptions
+            {
+                Closable = true,
+                CloseOnClick = true,
             }, default, cancellationToken);
         }
 

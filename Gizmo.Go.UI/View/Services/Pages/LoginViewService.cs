@@ -61,6 +61,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.IsRegistrationEnabled = options?.IsRegistrationEnabled ?? false;
             ViewState.IsPasswordRecoveryEnabled = options?.IsPasswordRecoveryEnabled ?? false;
             ViewState.LogoUrl = options?.LogoUrl;
+            ViewState.WelcomeLabel = options?.WelcomeLabel;
             ViewState.DefaultPhoneRegionCode = options?.CountryCode;
             ViewState.RaiseChanged();
         }

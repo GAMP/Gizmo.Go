@@ -21,7 +21,7 @@ namespace Gizmo.Go.Provider.Direct.Mappers.News
         // null means "all clubs" in the UI
         private static string? MapBranchName(NewsModel source)
         {
-            if (source.IsAllBranches || source.BranchNames is null)
+            if (source.BranchNames is null)
                 return null;
 
             var names = string.Join(", ", source.BranchNames);

@@ -13,6 +13,8 @@ namespace Gizmo.Go.UI.View.States.Pages
 
         public ViewBlock<LadderLevel> Level { get; } = new();
 
+        public string? ProfilePictureDataUrl { get; internal set; }
+
         /// <summary>
         /// Gets the avatar initials: first letters of the first and last name, otherwise the first two letters of the username.
         /// </summary>

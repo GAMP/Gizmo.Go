@@ -8,6 +8,9 @@ namespace Gizmo.Go.Provider.Platform.Services
         public Task<UserProfileDetails> GetAsync(CancellationToken cancellationToken = default) =>
             throw new NotImplementedException();
 
+        public Task<UserProfileDetails> GetWithPictureAsync(CancellationToken cancellationToken = default) =>
+            throw new NotImplementedException();
+
         public Task<RequiredUserInfo> GetRequiredInfoAsync(CancellationToken cancellationToken = default) =>
             throw new NotImplementedException();
 

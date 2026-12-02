@@ -82,8 +82,8 @@
   <data name="GO_LOGIN_SUBMIT_LOADING" xml:space="preserve">
     <value>جارٍ تسجيل الدخول...</value>
   </data>
-  <data name="GO_LOGIN_PAGE_HEADING" xml:space="preserve">
-    <value>تسجيل الدخول إلى Gizmo</value>
+  <data name="GO_LOGIN_PAGE_HEADING_WITH_NAME" xml:space="preserve">
+    <value>تسجيل الدخول إلى {0}</value>
   </data>
   <data name="GO_LOGIN_PAGE_SUBTITLE" xml:space="preserve">
     <value>اختر طريقة تسجيل الدخول</value>
@@ -111,18 +111,6 @@
   </data>
   <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
     <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SECTION_LABEL" xml:space="preserve">
-    <value>نوادي الرياضات الإلكترونية</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE1" xml:space="preserve">
-    <value>نادي الألعاب —</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE2" xml:space="preserve">
-    <value>في جيبك مباشرة</value>
-  </data>
-  <data name="GO_WELCOME_DESCRIPTION" xml:space="preserve">
-    <value>اختر نادياً على الخريطة، واحجز جهازاً مسبقاً، وسجّل الدخول برمز QR وأعد شحن رصيدك — بلا طوابير.</value>
   </data>
   <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
     <value>تسجيل الدخول</value>
@@ -1031,7 +1019,7 @@
     <value>أكّد إلغاء الحجز.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND" xml:space="preserve">
-    <value>سيتم استرداد المبلغ خلال 24 ساعة.</value>
+    <value>لطلب استرداد المبلغ، يُرجى التواصل مع مشغّل النادي. يُردّ المبلغ خلال 24 ساعة.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND_EXPIRED" xml:space="preserve">
     <value>انتهت مهلة استرداد المبلغ.</value>
@@ -1189,18 +1177,6 @@
   <data name="GO_PROFILE_ABOUT_INFO" xml:space="preserve">
     <value>معلومات</value>
   </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TITLE" xml:space="preserve">
-    <value>القسم 1</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TEXT" xml:space="preserve">
-    <value>سيتم إضافة نص هذا القسم قريبًا.</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TITLE" xml:space="preserve">
-    <value>القسم 2</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TEXT" xml:space="preserve">
-    <value>سيتم إضافة نص هذا القسم قريبًا.</value>
-  </data>
   <data name="GO_PROFILE_CHANGE_PASSWORD_CURRENT_LABEL" xml:space="preserve">
     <value>كلمة المرور الحالية</value>
   </data>
@@ -1243,20 +1219,17 @@
   <data name="GO_NOTIFY_DETAILS" xml:space="preserve">
     <value>التفاصيل</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>لا توجد بيانات في الواجهة</value>
+  <data name="GO_CLUB_GALLERY_PREVIOUS_PHOTO" xml:space="preserve">
+    <value>الصورة السابقة</value>
   </data>
-  <data name="GO_GEN_PRICE_PLACEHOLDER" xml:space="preserve">
-    <value>XXX</value>
+  <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
+    <value>الصورة التالية</value>
+  </data>
+  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
+    <value>لا توجد بيانات</value>
   </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
     <value>النادي</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_PCS" xml:space="preserve">
-    <value>إجمالي الأجهزة</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS" xml:space="preserve">
-    <value>المتاحة</value>
   </data>
   <data name="GO_CLUB_ADDRESS" xml:space="preserve">
     <value>العنوان</value>
@@ -1794,5 +1767,53 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} كم</value>
+  </data>
+  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
+    <value>إجمالي الأجهزة</value>
+  </data>
+  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
+    <value>الأجهزة المتاحة</value>
+  </data>
+  <data name="GO_RULES_LOADING" xml:space="preserve">
+    <value>جارٍ تحميل القواعد…</value>
+  </data>
+  <data name="GO_RULES_MINUTES" xml:space="preserve">
+    <value>{0} دقيقة</value>
+  </data>
+  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
+    <value>بلا حد</value>
+  </data>
+  <data name="GO_RULES_PERCENT" xml:space="preserve">
+    <value>{0:0.##}٪</value>
+  </data>
+  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
+    <value>المدة الدنيا: {0}</value>
+  </data>
+  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
+    <value>المدة القصوى: {0}</value>
+  </data>
+  <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
+    <value>حاسوب واحد فقط لكل حجز.</value>
+  </data>
+  <data name="GO_RULES_MULTI_PC" xml:space="preserve">
+    <value>يمكن حجز عدة حواسيب في حجز واحد.</value>
+  </data>
+  <data name="GO_RULES_FEE" xml:space="preserve">
+    <value>رسوم الحجز: {0}</value>
+  </data>
+  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
+    <value>الحد الأدنى للدفع: {0:0.##}٪</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
+    <value>لتكون مؤهلاً لاسترداد المبلغ، ألغِ الحجز قبل بدايته بأكثر من {0} دقيقة.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
+    <value>لتكون مؤهلاً لاسترداد المبلغ، ألغِ الحجز قبل بدايته.</value>
+  </data>
+  <data name="GO_RULES_REFUND_NONE" xml:space="preserve">
+    <value>لا يتوفر استرداد للمبلغ عند الإلغاء.</value>
+  </data>
+  <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
+    <value>{0} يمكن استرداد {1:0.##}٪.</value>
   </data>
 </root>

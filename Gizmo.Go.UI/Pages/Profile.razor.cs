@@ -19,6 +19,8 @@ namespace Gizmo.Go.UI.Pages
         [Inject]
         private NavigationManager NavigationManager { get; set; } = null!;
 
+        private string? _failedPictureSource;
+
         protected override void OnInitialized()
         {
             this.SubscribeChange(ProfileViewState);
@@ -31,9 +33,21 @@ namespace Gizmo.Go.UI.Pages
             await base.OnInitializedAsync();
         }
 
+        protected override void OnAfterRender(bool firstRender)
+        {
+            if (_failedPictureSource != ProfileViewState.ProfilePictureDataUrl)
+                _failedPictureSource = null;
+        }
+
         public void Dispose()
         {
             this.UnsubscribeChange(ProfileViewState);
+        }
+
+        private void OnPictureError(string source)
+        {
+            if (ProfileViewState.ProfilePictureDataUrl == source)
+                _failedPictureSource = source;
         }
 
         private Task BackAsync() => ProfileViewService.BackAsync(NavigationManager.HistoryEntryState);

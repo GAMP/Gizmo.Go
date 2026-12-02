@@ -7,6 +7,8 @@ namespace Gizmo.Go.Provider.Direct.Helpers
 {
     internal static class BackendUrl
     {
+        internal static string FileUrl(string baseUrl, Guid guid) => $"{baseUrl.TrimEnd('/')}/files/{guid:N}";
+
         /// <summary>
         /// Gets the Gizmo Server base URL: the configured backend, otherwise the origin the app was loaded from.
         /// </summary>

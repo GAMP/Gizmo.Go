@@ -147,36 +147,40 @@ namespace Gizmo.Go.Provider.Direct.Services
                 return;
             }
 
+            var expiresUtc = stored.ExpiresUtc ?? ReadExpiration(stored.Token);
+            var user = ReadUserProfile(stored.Token);
+            if (expiresUtc is null || user is null)
+            {
+                await LogoutAsync(cancellationToken);
+                return;
+            }
+
             await _tokenLock.WaitAsync(cancellationToken);
             try
             {
                 _accessToken = stored.Token;
                 _refreshToken = stored.RefreshToken;
-                _expiresUtc = stored.ExpiresUtc ?? ReadExpiration(stored.Token);
-                CurrentUser = ReadUserProfile(stored.Token);
+                _expiresUtc = expiresUtc;
+                CurrentUser = user;
                 _isPersonalInfoRequested = stored.IsPersonalInfoRequested;
+
+                if (expiresUtc.Value <= DateTime.UtcNow)
+                {
+                    await RefreshTokenAsync(cancellationToken);
+
+                    if (_accessToken is null)
+                        return;
+
+                    if (_expiresUtc is not { } renewedExpiration || renewedExpiration <= DateTime.UtcNow || CurrentUser is null)
+                    {
+                        await LogoutAsync(cancellationToken);
+                        return;
+                    }
+                }
             }
             finally
             {
                 _tokenLock.Release();
-            }
-
-            // if the access token is expired, attempt a refresh
-            if (_expiresUtc.HasValue && _expiresUtc.Value <= DateTime.UtcNow)
-            {
-                await _tokenLock.WaitAsync(cancellationToken);
-                try
-                {
-                    await RefreshTokenAsync(cancellationToken);
-                }
-                finally
-                {
-                    _tokenLock.Release();
-                }
-
-                // RefreshTokenAsync calls LogoutAsync on failure, which clears everything
-                if (State == AuthState.Unauthenticated)
-                    return;
             }
 
             SetState(AuthState.Authenticated);
@@ -244,7 +248,8 @@ namespace Gizmo.Go.Provider.Direct.Services
             var jwt = _jwtHandler.ReadJwtToken(token);
 
             var idClaim = jwt.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)
-                       ?? jwt.Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Sub);
+                       ?? jwt.Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Sub)
+                       ?? jwt.Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.NameId);
             var nameClaim = jwt.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)
                         ?? jwt.Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.UniqueName);
             var emailClaim = jwt.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)

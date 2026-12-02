@@ -21,6 +21,7 @@ namespace Gizmo.Go.Core.Models.Profile
         public string? City { get; init; }
         public string? PostCode { get; init; }
         public string? Country { get; init; }
+        public byte[]? Picture { get; init; }
 
         /// <summary>
         /// Gets the registration date; null until the server provides it.

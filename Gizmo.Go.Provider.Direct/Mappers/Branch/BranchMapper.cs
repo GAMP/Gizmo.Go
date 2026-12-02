@@ -1,5 +1,7 @@
 using System.Globalization;
 using Gizmo.Go.Core.Models.Branch;
+using Gizmo.Go.Provider.Direct.Helpers;
+using Gizmo.Go.Provider.Direct.Mappers.Booking;
 using Gizmo.Web.Api.Models;
 using Microsoft.Extensions.Logging;
 
@@ -7,7 +9,7 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Branch
 {
     internal static class BranchMapper
     {
-        internal static Core.Models.Branch.Branch Map(UserBranchModel source, ILogger logger) =>
+        internal static Core.Models.Branch.Branch Map(UserBranchModel source, string baseUrl, ILogger logger) =>
             new()
             {
                 Id                   = source.Id,
@@ -23,6 +25,7 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Branch
                 Email                = source.Email,
                 WebSite              = source.WebSite,
                 Info                 = source.Info,
+                CoverPhotoUrl        = source.CoverPhotoGuid is { } guid ? BackendUrl.FileUrl(baseUrl, guid) : null,
                 TimeZone             = source.TimeZone,
                 BusinessStartWeekDay = source.BusinessStartWeekDay,
                 BusinessEndWeekDay   = source.BusinessEndWeekDay,
@@ -30,13 +33,17 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Branch
                 BusinessDayEnd       = ParseTime(source, source.BusinessDayEnd, logger),
             };
 
-        internal static BranchDetails Map(UserBranchDetailsModel source, ILogger logger) =>
+        internal static BranchDetails Map(UserBranchDetailsModel source, string baseUrl, ILogger logger) =>
             new()
             {
-                Branch         = Map(source.Branch, logger),
+                Branch         = Map(source.Branch, baseUrl, logger),
                 TotalComputers = source.TotalComputers,
                 FreeComputers  = source.FreeComputers,
+                TotalDevices = source.TotalDevices ?? source.TotalComputers,
+                FreeDevices = source.FreeDevices ?? source.FreeComputers,
                 HostGroups     = source.HostGroups.ToList(),
+                PhotoUrls      = (source.PhotoGuids ?? []).Select(guid => BackendUrl.FileUrl(baseUrl, guid)).ToArray(),
+                PriceSummary   = source.PriceSummary is { } prices ? BookingMapper.Map(prices) : null,
             };
 
         // an empty or unparsable time means no business hours; an unparsable one is logged

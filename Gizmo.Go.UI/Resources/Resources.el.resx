@@ -82,8 +82,8 @@
   <data name="GO_LOGIN_SUBMIT_LOADING" xml:space="preserve">
     <value>Σύνδεση...</value>
   </data>
-  <data name="GO_LOGIN_PAGE_HEADING" xml:space="preserve">
-    <value>Σύνδεση στο Gizmo</value>
+  <data name="GO_LOGIN_PAGE_HEADING_WITH_NAME" xml:space="preserve">
+    <value>Σύνδεση στο {0}</value>
   </data>
   <data name="GO_LOGIN_PAGE_SUBTITLE" xml:space="preserve">
     <value>Επιλέξτε τρόπο σύνδεσης</value>
@@ -111,18 +111,6 @@
   </data>
   <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
     <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SECTION_LABEL" xml:space="preserve">
-    <value>Κλαμπ ηλεκτρονικών αθλημάτων</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE1" xml:space="preserve">
-    <value>Το gaming club σας —</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE2" xml:space="preserve">
-    <value>ακριβώς στην τσέπη σας</value>
-  </data>
-  <data name="GO_WELCOME_DESCRIPTION" xml:space="preserve">
-    <value>Επιλέξτε κλαμπ στον χάρτη, κλείστε PC εκ των προτέρων, συνδεθείτε με κωδικό QR και φορτίστε το υπόλοιπό σας — χωρίς ουρές.</value>
   </data>
   <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
     <value>Σύνδεση</value>
@@ -1031,7 +1019,7 @@
     <value>Επιβεβαιώστε την ακύρωση της κράτησης.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND" xml:space="preserve">
-    <value>Επιστροφή χρημάτων εντός 24 ωρών.</value>
+    <value>Για επιστροφή χρημάτων, επικοινωνήστε με τον υπεύθυνο του χώρου. Η επιστροφή διεκπεραιώνεται εντός 24 ωρών.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND_EXPIRED" xml:space="preserve">
     <value>Ο χρόνος επιστροφής χρημάτων έχει λήξει.</value>
@@ -1189,18 +1177,6 @@
   <data name="GO_PROFILE_ABOUT_INFO" xml:space="preserve">
     <value>Πληροφορίες</value>
   </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TITLE" xml:space="preserve">
-    <value>Ενότητα 1</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TEXT" xml:space="preserve">
-    <value>Το κείμενο αυτής της ενότητας θα προστεθεί σύντομα.</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TITLE" xml:space="preserve">
-    <value>Ενότητα 2</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TEXT" xml:space="preserve">
-    <value>Το κείμενο αυτής της ενότητας θα προστεθεί σύντομα.</value>
-  </data>
   <data name="GO_PROFILE_CHANGE_PASSWORD_CURRENT_LABEL" xml:space="preserve">
     <value>Τρέχων κωδικός πρόσβασης</value>
   </data>
@@ -1243,20 +1219,17 @@
   <data name="GO_NOTIFY_DETAILS" xml:space="preserve">
     <value>Λεπτομέρειες</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>Δεν υπάρχουν δεδομένα API</value>
+  <data name="GO_CLUB_GALLERY_PREVIOUS_PHOTO" xml:space="preserve">
+    <value>Προηγούμενη φωτογραφία</value>
   </data>
-  <data name="GO_GEN_PRICE_PLACEHOLDER" xml:space="preserve">
-    <value>XXX</value>
+  <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
+    <value>Επόμενη φωτογραφία</value>
+  </data>
+  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
+    <value>Δεν υπάρχουν δεδομένα</value>
   </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
     <value>Κλαμπ</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_PCS" xml:space="preserve">
-    <value>Σύνολο υπολογιστών</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS" xml:space="preserve">
-    <value>Ελεύθεροι</value>
   </data>
   <data name="GO_CLUB_ADDRESS" xml:space="preserve">
     <value>Διεύθυνση</value>
@@ -1794,5 +1767,53 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} χλμ.</value>
+  </data>
+  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
+    <value>Σύνολο συσκευών</value>
+  </data>
+  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
+    <value>Διαθέσιμες συσκευές</value>
+  </data>
+  <data name="GO_RULES_LOADING" xml:space="preserve">
+    <value>Φόρτωση κανόνων…</value>
+  </data>
+  <data name="GO_RULES_MINUTES" xml:space="preserve">
+    <value>{0} λεπτά</value>
+  </data>
+  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
+    <value>Χωρίς όριο</value>
+  </data>
+  <data name="GO_RULES_PERCENT" xml:space="preserve">
+    <value>{0:0.##}%</value>
+  </data>
+  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
+    <value>Ελάχιστη διάρκεια: {0}</value>
+  </data>
+  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
+    <value>Μέγιστη διάρκεια: {0}</value>
+  </data>
+  <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
+    <value>Μόνο ένας υπολογιστής ανά κράτηση.</value>
+  </data>
+  <data name="GO_RULES_MULTI_PC" xml:space="preserve">
+    <value>Μπορείτε να κλείσετε πολλούς υπολογιστές σε μία κράτηση.</value>
+  </data>
+  <data name="GO_RULES_FEE" xml:space="preserve">
+    <value>Χρέωση κράτησης: {0}</value>
+  </data>
+  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
+    <value>Ελάχιστη πληρωμή: {0:0.##}%</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
+    <value>Για να δικαιούστε επιστροφή χρημάτων, ακυρώστε πάνω από {0} λεπτά πριν από την έναρξη της κράτησης.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
+    <value>Για να δικαιούστε επιστροφή χρημάτων, ακυρώστε πριν από την έναρξη της κράτησης.</value>
+  </data>
+  <data name="GO_RULES_REFUND_NONE" xml:space="preserve">
+    <value>Δεν προβλέπεται επιστροφή χρημάτων σε περίπτωση ακύρωσης.</value>
+  </data>
+  <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
+    <value>{0} Είναι δυνατή η επιστροφή του {1:0.##}%.</value>
   </data>
 </root>

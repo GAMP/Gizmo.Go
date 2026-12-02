@@ -10,6 +10,8 @@ namespace Gizmo.Go.UI.Components.Home
     /// </summary>
     public partial class ClubCard : ComponentBase
     {
+        private string? _failedPhotoUrl;
+
         [Inject]
         private ILocalizationService LocalizationService { get; set; } = null!;
 
@@ -29,6 +31,8 @@ namespace Gizmo.Go.UI.Components.Home
         public string? DistanceText { get; set; }
 
         private Task OpenAsync() => OnOpen.InvokeAsync(Club.Id);
+
+        private void OnPhotoError(string photoUrl) => _failedPhotoUrl = photoUrl;
 
         private bool? IsOpen => BranchScheduleHelper.IsOpen(Club, DateTime.UtcNow);
 

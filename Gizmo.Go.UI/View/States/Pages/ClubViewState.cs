@@ -1,3 +1,4 @@
+using Gizmo.Go.Core.Models.Agreements;
 using Gizmo.Go.Core.Models.Branch;
 using Gizmo.Go.Core.Models.Options;
 using Gizmo.UI;
@@ -10,6 +11,10 @@ namespace Gizmo.Go.UI.View.States.Pages
     public sealed class ClubViewState : ViewStateBase
     {
         public ViewBlock<BranchDetails> Details { get; } = new();
+
+        public ViewBlock<IReadOnlyList<UserAgreement>> Agreements { get; } = new();
+
+        public bool IsClubRulesExpanded { get; internal set; }
 
         /// <summary>
         /// Gets the active map provider; <see cref="GoMapProvider.None"/> when no map is configured or the options are not loaded.

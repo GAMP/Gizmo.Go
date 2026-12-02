@@ -91,10 +91,50 @@ window.gizmoGoLifecycle = {
     }
 };
 
+const boundGalleryTracks = new WeakSet();
+
+function currentGalleryPhoto(track) {
+    return Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+}
+
+function updateGalleryControls(track) {
+    if (!track.clientWidth || !track.parentElement) return;
+
+    const gallery = track.parentElement;
+    const index = currentGalleryPhoto(track);
+    const previous = gallery.querySelector('[data-gallery-step="-1"]');
+    const next = gallery.querySelector('[data-gallery-step="1"]');
+
+    if (previous) previous.disabled = index === 0;
+    if (next) next.disabled = index === track.children.length - 1;
+    gallery.querySelectorAll('.club-page__gallery-dot').forEach((dot, dotIndex) => {
+        dot.classList.toggle('is-current', dotIndex === index);
+    });
+}
+
 window.gizmoGoScroll = {
     // Scrolls a horizontal track back to its start (the news carousel when a new first news arrives).
     toStart: function (element) {
         if (!element) return;
         element.scrollTo({ left: 0, behavior: 'smooth' });
+    },
+    bindGallery: function (track) {
+        if (!track) return;
+
+        if (!boundGalleryTracks.has(track)) {
+            boundGalleryTracks.add(track);
+            track.addEventListener('scroll', () => updateGalleryControls(track), { passive: true });
+        }
+
+        updateGalleryControls(track);
+    },
+    moveGallery: function (track, step) {
+        if (!track?.clientWidth) return;
+
+        const index = currentGalleryPhoto(track) + step;
+        track.scrollTo({
+            left: index * track.clientWidth,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
     }
 };

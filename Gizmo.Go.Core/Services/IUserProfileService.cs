@@ -10,6 +10,11 @@ namespace Gizmo.Go.Core.Services
         Task<UserProfileDetails> GetAsync(CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Gets the current user's profile and includes the profile picture when available.
+        /// </summary>
+        Task<UserProfileDetails> GetWithPictureAsync(CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Gets the fields required by the group of the current user.
         /// </summary>
         Task<RequiredUserInfo> GetRequiredInfoAsync(CancellationToken cancellationToken = default);

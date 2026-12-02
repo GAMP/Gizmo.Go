@@ -82,8 +82,8 @@
   <data name="GO_LOGIN_SUBMIT_LOADING" xml:space="preserve">
     <value>Входим...</value>
   </data>
-  <data name="GO_LOGIN_PAGE_HEADING" xml:space="preserve">
-    <value>Вход в Gizmo</value>
+  <data name="GO_LOGIN_PAGE_HEADING_WITH_NAME" xml:space="preserve">
+    <value>Вход в {0}</value>
   </data>
   <data name="GO_LOGIN_PAGE_SUBTITLE" xml:space="preserve">
     <value>Выберите способ входа</value>
@@ -111,18 +111,6 @@
   </data>
   <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
     <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SECTION_LABEL" xml:space="preserve">
-    <value>Киберспортивные клубы</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE1" xml:space="preserve">
-    <value>Игровой клуб —</value>
-  </data>
-  <data name="GO_WELCOME_TITLE_LINE2" xml:space="preserve">
-    <value>прямо в кармане</value>
-  </data>
-  <data name="GO_WELCOME_DESCRIPTION" xml:space="preserve">
-    <value>Выбирай клуб на карте, брони ПК заранее, входи по QR-коду и пополняй баланс — всё без очередей.</value>
   </data>
   <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
     <value>Войти</value>
@@ -1031,7 +1019,7 @@
     <value>Подтвердите отмену бронирования.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND" xml:space="preserve">
-    <value>Возврат средств — в течение 24 часов.</value>
+    <value>Для возврата средств обратитесь к оператору. Возврат — в течение 24 часов.</value>
   </data>
   <data name="GO_RESERVATIONS_CANCEL_REFUND_EXPIRED" xml:space="preserve">
     <value>Время возврата средств истекло.</value>
@@ -1189,18 +1177,6 @@
   <data name="GO_PROFILE_ABOUT_INFO" xml:space="preserve">
     <value>Информация</value>
   </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TITLE" xml:space="preserve">
-    <value>Раздел 1</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC1_TEXT" xml:space="preserve">
-    <value>Текст этого раздела будет добавлен позже.</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TITLE" xml:space="preserve">
-    <value>Раздел 2</value>
-  </data>
-  <data name="GO_PROFILE_ABOUT_DOC2_TEXT" xml:space="preserve">
-    <value>Текст этого раздела будет добавлен позже.</value>
-  </data>
   <data name="GO_PROFILE_CHANGE_PASSWORD_CURRENT_LABEL" xml:space="preserve">
     <value>Текущий пароль</value>
   </data>
@@ -1243,20 +1219,17 @@
   <data name="GO_NOTIFY_DETAILS" xml:space="preserve">
     <value>Подробнее</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>Данных в АПИ нет</value>
+  <data name="GO_CLUB_GALLERY_PREVIOUS_PHOTO" xml:space="preserve">
+    <value>Предыдущее фото</value>
   </data>
-  <data name="GO_GEN_PRICE_PLACEHOLDER" xml:space="preserve">
-    <value>XXX</value>
+  <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
+    <value>Следующее фото</value>
+  </data>
+  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
+    <value>Нет данных</value>
   </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
     <value>Клуб</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_PCS" xml:space="preserve">
-    <value>Всего ПК</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS" xml:space="preserve">
-    <value>Свободно</value>
   </data>
   <data name="GO_CLUB_ADDRESS" xml:space="preserve">
     <value>Адрес</value>
@@ -1794,5 +1767,53 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} км</value>
+  </data>
+  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
+    <value>Всего устройств</value>
+  </data>
+  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
+    <value>Свободно устройств</value>
+  </data>
+  <data name="GO_RULES_LOADING" xml:space="preserve">
+    <value>Загрузка правил…</value>
+  </data>
+  <data name="GO_RULES_MINUTES" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
+    <value>Без ограничения</value>
+  </data>
+  <data name="GO_RULES_PERCENT" xml:space="preserve">
+    <value>{0:0.##}%</value>
+  </data>
+  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
+    <value>Минимальная длительность: {0}</value>
+  </data>
+  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
+    <value>Максимальная длительность: {0}</value>
+  </data>
+  <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
+    <value>В одной брони — только один ПК.</value>
+  </data>
+  <data name="GO_RULES_MULTI_PC" xml:space="preserve">
+    <value>В одной брони можно выбрать несколько ПК.</value>
+  </data>
+  <data name="GO_RULES_FEE" xml:space="preserve">
+    <value>Комиссия за бронирование: {0}</value>
+  </data>
+  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
+    <value>Минимальная оплата: {0:0.##}%</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
+    <value>Для возврата отмените бронирование более чем за {0} мин до его начала.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
+    <value>Для возврата отмените бронирование до его начала.</value>
+  </data>
+  <data name="GO_RULES_REFUND_NONE" xml:space="preserve">
+    <value>Возврат при отмене не предусмотрен.</value>
+  </data>
+  <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
+    <value>{0} Возможен возврат {1:0.##}%.</value>
   </data>
 </root>

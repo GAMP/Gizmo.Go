@@ -1,5 +1,6 @@
 using Gizmo.Go.Core.Models.Branch;
 using Gizmo.Go.Core.Services;
+using Gizmo.Go.Provider.Direct.Helpers;
 using Gizmo.Go.Provider.Direct.Mappers.Branch;
 using Gizmo.Server.Exceptions;
 using Gizmo.Web.Api.Clients;
@@ -33,7 +34,8 @@ namespace Gizmo.Go.Provider.Direct.Services
             };
 
             var page = await client.GetAsync(request, cancellationToken);
-            return page.Data.Select(branch => BranchMapper.Map(branch, _logger)).ToList();
+            var baseUrl = BackendUrl.Resolve(_serviceProvider);
+            return page.Data.Select(branch => BranchMapper.Map(branch, baseUrl, _logger)).ToList();
         }
 
         public async Task<BranchDetails?> GetDetailsAsync(int branchId, CancellationToken cancellationToken = default)
@@ -41,7 +43,8 @@ namespace Gizmo.Go.Provider.Direct.Services
             try
             {
                 var client = _serviceProvider.GetRequiredService<BranchesClient>();
-                return BranchMapper.Map(await client.GetByIdAsync(branchId, cancellationToken), _logger);
+                var details = await client.GetByIdAsync(branchId, cancellationToken);
+                return BranchMapper.Map(details, BackendUrl.Resolve(_serviceProvider), _logger);
             }
             catch (Exception ex) when (ex.IsExceptionCode(ExceptionCode.EntityNotFound))
             {

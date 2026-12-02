@@ -53,6 +53,7 @@ namespace Gizmo.Go.UI
         private ILogger<App> Logger { get; set; } = null!;
 
         private bool _initialized;
+        private bool _restoringSession;
         private bool _loginStatusStarted;
 
         protected override async Task OnInitializedAsync()
@@ -81,6 +82,7 @@ namespace Gizmo.Go.UI
             }
             finally
             {
+                _restoringSession = AuthService.State == AuthState.Authenticated;
                 // the router is rendered even after a failed initialization, never an endless empty screen
                 _initialized = true;
             }
@@ -88,7 +90,7 @@ namespace Gizmo.Go.UI
             await base.OnInitializedAsync();
         }
 
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             // pending agreements and profile completion of a restored session; started after the first render
             // of the router, because the agreement dialog needs the DialogHost of the layout
@@ -96,11 +98,17 @@ namespace Gizmo.Go.UI
             {
                 _loginStatusStarted = true;
 
-                if (AuthService.State == AuthState.Authenticated)
-                    _ = UserLoginStatusService.RunAsync(null);
+                if (_restoringSession)
+                {
+                    await UserLoginStatusService.RunAsync(null);
+                    _restoringSession = false;
+
+                    if (AuthService.State != AuthState.Authenticated)
+                        StateHasChanged();
+                }
             }
 
-            return base.OnAfterRenderAsync(firstRender);
+            await base.OnAfterRenderAsync(firstRender);
         }
 
         // MAUI only (Web always sets the culture in Program.cs before RunAsync): the start culture is the language stored on

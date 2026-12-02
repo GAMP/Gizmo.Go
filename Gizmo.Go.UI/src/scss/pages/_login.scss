@@ -28,6 +28,10 @@
     padding: max(118px, calc(env(safe-area-inset-top, 0px) + 64px)) 16px 32px;
   }
 
+  .auth-card__title {
+    overflow-wrap: anywhere;
+  }
+
   .auth-card > form {
     gap: 24px;
   }

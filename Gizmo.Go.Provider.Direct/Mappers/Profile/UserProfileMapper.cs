@@ -20,6 +20,7 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Profile
                 City        = source.City,
                 PostCode    = source.PostCode,
                 Country     = source.Country,
+                Picture     = source.Picture,
                 RegisteredAt = null, // the server does not provide the registration date yet
             };
 

@@ -10,6 +10,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   min-height: 100%;
   background-color: $color-welcome-bg;
   color: #ffffff;
@@ -28,6 +29,7 @@
   flex-direction: column;
   gap: 12px;
   flex-shrink: 0;
+  overflow-wrap: anywhere;
 }
 
 .welcome-section-label {
@@ -74,6 +76,7 @@
 
 .welcome-description {
   margin: 0;
+  white-space: pre-line;
   font-size: 15px;
   line-height: 20px;
   letter-spacing: -0.23px;

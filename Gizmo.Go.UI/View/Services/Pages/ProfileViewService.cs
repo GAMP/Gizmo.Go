@@ -29,12 +29,14 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly ILadderService _ladderService;
         private readonly IPhoneValidationService _phoneValidationService;
         private readonly IAuthService _authService;
+        private readonly IProfilePictureService _profilePictureService;
         private readonly IDeviceSettingsService _deviceSettingsService;
         private readonly IGizmoGoDialogService _dialogService;
         private readonly IGizmoGoNotificationsService _notificationsService;
         private readonly NavigationService _navigationService;
         private readonly ILocalizationService _localizationService;
 
+        private readonly object _profilePictureLock = new();
         private CancellationTokenSource? _loadCts;
 
         public ProfileViewService(
@@ -45,6 +47,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ILadderService ladderService,
             IPhoneValidationService phoneValidationService,
             IAuthService authService,
+            IProfilePictureService profilePictureService,
             IDeviceSettingsService deviceSettingsService,
             IGizmoGoDialogService dialogService,
             IGizmoGoNotificationsService notificationsService,
@@ -55,6 +58,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _ladderService = ladderService;
             _phoneValidationService = phoneValidationService;
             _authService = authService;
+            _profilePictureService = profilePictureService;
             _deviceSettingsService = deviceSettingsService;
             _dialogService = dialogService;
             _notificationsService = notificationsService;
@@ -202,6 +206,23 @@ namespace Gizmo.Go.UI.View.Services.Pages
             }
         }
 
+        protected override Task OnInitializing(CancellationToken ct)
+        {
+            lock (_profilePictureLock)
+            {
+                _profilePictureService.Changed += OnProfilePictureChanged;
+                ViewState.ProfilePictureDataUrl = _profilePictureService.DataUrl;
+            }
+
+            return base.OnInitializing(ct);
+        }
+
+        protected override void OnDisposing(bool isDisposing)
+        {
+            _profilePictureService.Changed -= OnProfilePictureChanged;
+            base.OnDisposing(isDisposing);
+        }
+
         protected override Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
         {
             // an unauthenticated user is redirected to Welcome by the page, the secured calls would only fail
@@ -215,6 +236,14 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             CancelLoad();
             return base.OnNavigatedOut(navigationParameters, cancellationToken);
+        }
+
+        private void OnProfilePictureChanged(object? sender, EventArgs args)
+        {
+            lock (_profilePictureLock)
+                ViewState.ProfilePictureDataUrl = _profilePictureService.DataUrl;
+
+            DebounceViewStateChanged();
         }
 
         private void CancelLoad()

@@ -15,11 +15,15 @@ namespace Gizmo.Go.UI.View.States.Pages
     public sealed class HomeViewState : ViewStateBase
     {
         private readonly IUserBalanceStateService _balanceStateService;
+        private readonly IProfilePictureService _profilePictureService;
 
-        public HomeViewState(IUserBalanceStateService balanceStateService)
+        public HomeViewState(IUserBalanceStateService balanceStateService, IProfilePictureService profilePictureService)
         {
             _balanceStateService = balanceStateService;
+            _profilePictureService = profilePictureService;
         }
+
+        public string? ProfilePictureDataUrl => _profilePictureService.DataUrl;
 
         /// <summary>
         /// Gets whether a map provider is configured: the "Clubs on the map" action is shown. False until the options are loaded.

@@ -1,4 +1,5 @@
 using Gizmo.Client.UI;
+using Gizmo.Go.Core.Models.Booking;
 using Gizmo.UI.Services;
 
 namespace Gizmo.Go.UI.Services.Dialog
@@ -39,7 +40,11 @@ namespace Gizmo.Go.UI.Services.Dialog
         /// </summary>
         Task<AddDialogResult<EmptyComponentResult>> ShowRulesDialogAsync(
             string title,
+            Func<CancellationToken, Task<BookingOptions>> loadOptions,
             CancellationToken cancellationToken = default);
+
+        Task<AddDialogResult<EmptyComponentResult>> ShowAboutTextDialogAsync(
+            string title, string text, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Shows the "no options" dialog of the booking. "Choose another time" and "Close" give

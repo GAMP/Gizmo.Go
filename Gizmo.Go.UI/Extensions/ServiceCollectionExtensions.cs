@@ -21,6 +21,7 @@ namespace Gizmo.Go.UI.Extensions
             services.AddSingleton<IPasswordRecoverySessionService, PasswordRecoverySessionService>();
             services.AddSingleton<IProfileCompletionSessionService, ProfileCompletionSessionService>();
             services.AddSingleton<IUserLoginStatusService, UserLoginStatusService>();
+            services.AddSingleton<IProfilePictureService, ProfilePictureService>();
             services.AddSingleton<IAuthOptionsService, AuthOptionsService>();
             services.AddSingleton<IAuthFlowService, AuthFlowService>();
             services.AddSingleton<IUserBalanceStateService, UserBalanceStateService>();

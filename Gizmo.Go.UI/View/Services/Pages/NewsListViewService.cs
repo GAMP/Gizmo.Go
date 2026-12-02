@@ -1,4 +1,5 @@
 using Gizmo.Go.Core.Models.Auth;
+using Gizmo.Go.Core.Models.Events;
 using Gizmo.Go.Core.Models.News;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Helpers;
@@ -21,7 +22,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
     {
         private readonly IAuthService _authService;
         private readonly INewsService _newsService;
+        private readonly IUserEventsService _userEventsService;
         private readonly NavigationService _navigationService;
+        private readonly SemaphoreSlim _newsLoadGate = new(1, 1);
 
         private CancellationTokenSource? _loadCts;
 
@@ -31,10 +34,12 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IServiceProvider serviceProvider,
             IAuthService authService,
             INewsService newsService,
+            IUserEventsService userEventsService,
             NavigationService navigationService) : base(viewState, logger, serviceProvider)
         {
             _authService = authService;
             _newsService = newsService;
+            _userEventsService = userEventsService;
             _navigationService = navigationService;
         }
 
@@ -51,9 +56,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.News.Reset();
             RaiseViewStateChanged();
 
-            return ViewState.News.LoadAsync(
-                async ct => (IReadOnlyList<NewsItem>)await _newsService.GetListAsync(null, ct),
-                Logger, "news list", RaiseViewStateChanged, _loadCts.Token);
+            return LoadNewsAsync(_loadCts.Token);
         }
 
         public void OpenNews(int id) => _navigationService.NavigateTo(NavigationHelper.GetNewsDetailsRoute(id), NavigationHelper.InAppNavigation);
@@ -63,6 +66,19 @@ namespace Gizmo.Go.UI.View.Services.Pages
         /// </summary>
         /// <param name="historyEntryState">History entry state of the current screen.</param>
         public Task BackAsync(string? historyEntryState) => _navigationService.GoBackOrNavigateAsync(historyEntryState, NavigationHelper.HomePage);
+
+        protected override Task OnInitializing(CancellationToken ct)
+        {
+            _userEventsService.EventReceived += OnUserEventReceived;
+            return base.OnInitializing(ct);
+        }
+
+        protected override void OnDisposing(bool isDisposing)
+        {
+            _userEventsService.EventReceived -= OnUserEventReceived;
+            CancelLoad();
+            base.OnDisposing(isDisposing);
+        }
 
         protected override Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
         {
@@ -77,6 +93,35 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             CancelLoad();
             return base.OnNavigatedOut(navigationParameters, cancellationToken);
+        }
+
+        private void OnUserEventReceived(object? sender, UserEvent userEvent)
+        {
+            if (userEvent is NewsChangedEvent && _loadCts is { } loadCts)
+                _ = LoadNewsAsync(loadCts.Token);
+        }
+
+        private async Task LoadNewsAsync(CancellationToken cancellationToken)
+        {
+            try
+            {
+                await _newsLoadGate.WaitAsync(cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return;
+            }
+
+            try
+            {
+                await ViewState.News.LoadAsync(
+                    async ct => (IReadOnlyList<NewsItem>)await _newsService.GetListAsync(null, ct),
+                    Logger, "news list", DebounceViewStateChanged, cancellationToken);
+            }
+            finally
+            {
+                _newsLoadGate.Release();
+            }
         }
 
         private void CancelLoad()

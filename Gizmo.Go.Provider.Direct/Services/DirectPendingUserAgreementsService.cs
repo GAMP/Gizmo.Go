@@ -22,12 +22,23 @@ namespace Gizmo.Go.Provider.Direct.Services
         public async Task<IReadOnlyList<PendingUserAgreement>> GetPendingAsync(CancellationToken cancellationToken = default)
         {
             var client = _serviceProvider.GetRequiredService<PendingUserAgreementsClient>();
-            var result = await client.GetPendingAsync(new UserAgreementsFilter(), cancellationToken);
+            var filter = new UserAgreementsFilter();
+            var agreements = new List<PendingUserAgreement>();
 
-            if (result.Data is null)
-                return Array.Empty<PendingUserAgreement>();
+            do
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var result = await client.GetPendingAsync(filter, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
 
-            return result.Data.Select(PendingUserAgreementMapper.Map).ToList();
+                if (result.Data is not null)
+                    agreements.AddRange(result.Data.Select(PendingUserAgreementMapper.Map));
+
+                filter.Pagination.Cursor = result.NextCursor;
+            }
+            while (filter.Pagination.Cursor is not null);
+
+            return agreements;
         }
 
         public async Task AcceptAsync(int userAgreementId, CancellationToken cancellationToken = default)

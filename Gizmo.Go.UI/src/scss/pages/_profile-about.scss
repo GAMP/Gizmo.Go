@@ -49,3 +49,9 @@
     color: rgba($color-text-on-primary, 0.35);
   }
 }
+
+.giz-about-text-dialog__title {
+  margin: 0;
+  font-size: $font-size-lg;
+  overflow-wrap: anywhere;
+}

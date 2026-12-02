@@ -34,6 +34,80 @@
     background: $color-home-skeleton;
   }
 
+  &__gallery-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__gallery-photo {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+  }
+
+  &__gallery-arrow {
+    @include flex-center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid $color-home-card-border;
+    border-radius: $radius-full;
+    background: rgba($color-club-bg-end, 0.72);
+    color: $color-text-on-primary;
+    cursor: pointer;
+
+    &--previous {
+      left: $spacing-md;
+    }
+
+    &--next {
+      right: $spacing-md;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+
+  &__gallery-indicators {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 $spacing-md;
+    pointer-events: none;
+  }
+
+  &__gallery-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+    background: rgba($color-text-on-primary, 0.45);
+
+    &.is-current {
+      width: 16px;
+      background: $color-text-on-primary;
+    }
+  }
+
   &__placeholder {
     font-size: 13px;
     line-height: 18px;

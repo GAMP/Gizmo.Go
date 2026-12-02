@@ -72,6 +72,11 @@ namespace Gizmo.Go.Core.Models.Branch
         public string? Info { get; init; }
 
         /// <summary>
+        /// Gets the URL of the first photo available for the club.
+        /// </summary>
+        public string? CoverPhotoUrl { get; init; }
+
+        /// <summary>
         /// Gets or sets the IANA time zone identifier of the branch.
         /// </summary>
         public required string TimeZone { get; init; }

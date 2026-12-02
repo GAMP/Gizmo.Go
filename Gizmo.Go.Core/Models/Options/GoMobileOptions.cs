@@ -24,6 +24,31 @@ namespace Gizmo.Go.Core.Models.Options
         public string? LogoUrl { get; init; }
 
         /// <summary>
+        /// Gets the configured label above the welcome title.
+        /// </summary>
+        public string? WelcomeLabel { get; init; }
+
+        /// <summary>
+        /// Gets the configured first line of the welcome slogan.
+        /// </summary>
+        public string? WelcomeSloganLine1 { get; init; }
+
+        /// <summary>
+        /// Gets the configured second line of the welcome slogan.
+        /// </summary>
+        public string? WelcomeSloganLine2 { get; init; }
+
+        /// <summary>
+        /// Gets the configured description below the welcome slogan.
+        /// </summary>
+        public string? WelcomeDescription { get; init; }
+
+        /// <summary>
+        /// Gets the configured About items.
+        /// </summary>
+        public IReadOnlyList<GoMobileAboutItem> AboutItems { get; init; } = [];
+
+        /// <summary>
         /// Gets the start UI culture of the server (used when no culture is stored).
         /// </summary>
         public string? PreferredLanguage { get; init; }

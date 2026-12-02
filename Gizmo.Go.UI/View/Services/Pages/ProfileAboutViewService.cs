@@ -1,5 +1,7 @@
 using System.Reflection;
+using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Helpers;
+using Gizmo.Go.UI.Services.Dialog;
 using Gizmo.Go.UI.View.States.Pages;
 using Gizmo.UI;
 using Gizmo.UI.Services;
@@ -18,18 +20,68 @@ namespace Gizmo.Go.UI.View.Services.Pages
     public sealed class ProfileAboutViewService : ViewStateServiceBase<ProfileAboutViewState>
     {
         private readonly NavigationService _navigationService;
+        private readonly IMobileOptionsService _mobileOptionsService;
+        private readonly IExternalLauncher _externalLauncher;
+        private readonly IGizmoGoDialogService _dialogService;
 
         public ProfileAboutViewService(
             ProfileAboutViewState viewState,
             ILogger<ProfileAboutViewService> logger,
             IServiceProvider serviceProvider,
-            NavigationService navigationService) : base(viewState, logger, serviceProvider)
+            NavigationService navigationService,
+            IMobileOptionsService mobileOptionsService,
+            IExternalLauncher externalLauncher,
+            IGizmoGoDialogService dialogService) : base(viewState, logger, serviceProvider)
         {
             _navigationService = navigationService;
+            _mobileOptionsService = mobileOptionsService;
+            _externalLauncher = externalLauncher;
+            _dialogService = dialogService;
             ViewState.Version = GetVersion();
         }
 
-        public void OpenDocument(int id) => _navigationService.NavigateTo(NavigationHelper.GetProfileAboutDocumentRoute(id), NavigationHelper.InAppNavigation);
+        public Task LoadAsync(CancellationToken cancellationToken)
+        {
+            ViewState.Items.Reset();
+            ViewState.HasOpenError = false;
+            return ViewState.Items.LoadAsync(async ct => (await _mobileOptionsService.GetAsync(ct)).AboutItems,
+                Logger, "mobile About items", RaiseViewStateChanged, cancellationToken);
+        }
+
+        public async Task OpenItemAsync(int index, CancellationToken cancellationToken)
+        {
+            if (ViewState.Items.Value is not { } items || index < 0 || index >= items.Count)
+                return;
+
+            ViewState.HasOpenError = false;
+            RaiseViewStateChanged();
+
+            var item = items[index];
+            try
+            {
+                if (item.Url is { } url && Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
+                    (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+                {
+                    await _externalLauncher.OpenWebLinkAsync(uri.AbsoluteUri, cancellationToken);
+                }
+                else if (item.Text is { } body)
+                {
+                    await _dialogService.ShowAboutTextDialogAsync(item.Title, body, cancellationToken);
+                }
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+            }
+            catch (Exception ex)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                    return;
+
+                Logger.LogError(ex, "Cannot open the mobile About item.");
+                ViewState.HasOpenError = true;
+                RaiseViewStateChanged();
+            }
+        }
 
         /// <summary>
         /// Returns to the previous screen; an entry opened directly (without an app history) opens the profile.

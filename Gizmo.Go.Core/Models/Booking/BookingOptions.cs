@@ -36,8 +36,13 @@ namespace Gizmo.Go.Core.Models.Booking
         public decimal MinimumPaymentPercentage { get; init; }
 
         /// <summary>
-        /// Gets the cancellation grace period in minutes.
+        /// Gets the number of minutes before the booking start at which refund eligibility ends.
         /// </summary>
         public int? CancellationGracePeriod { get; init; }
+
+        /// <summary>
+        /// Gets the refund percentage on eligible cancellation, when provided by the server.
+        /// </summary>
+        public decimal? CancellationRefundPercentage { get; init; }
     }
 }

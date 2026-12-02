@@ -43,6 +43,10 @@ namespace Gizmo.Go.UI.View.Services
 
             ViewState.HasOptionsError = options is null;
             ViewState.IsRegistrationEnabled = options?.IsRegistrationEnabled ?? false;
+            ViewState.WelcomeLabel = options?.WelcomeLabel;
+            ViewState.WelcomeSloganLine1 = options?.WelcomeSloganLine1;
+            ViewState.WelcomeSloganLine2 = options?.WelcomeSloganLine2;
+            ViewState.WelcomeDescription = options?.WelcomeDescription;
             ViewState.RaiseChanged();
         }
 

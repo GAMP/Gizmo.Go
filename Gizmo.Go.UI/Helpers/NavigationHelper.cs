@@ -54,7 +54,6 @@ public static class NavigationHelper
 
     public static string GetProfilePolicyRoute(int id) => $"{ProfilePoliciesRoute}/{id}";
 
-    public static string GetProfileAboutDocumentRoute(int id) => $"{ProfileAboutRoute}/{id}";
 
     /// <summary>
     /// Back button of a main zone screen: an entry opened inside the app steps back through the history; an entry opened

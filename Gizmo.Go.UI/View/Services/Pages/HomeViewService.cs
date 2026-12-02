@@ -29,6 +29,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly IAuthOptionsService _authOptionsService;
         private readonly ILadderService _ladderService;
         private readonly IUserBalanceStateService _balanceStateService;
+        private readonly IProfilePictureService _profilePictureService;
         private readonly IUserEventsService _userEventsService;
         private readonly IPaymentService _paymentService;
         private readonly IReservationService _reservationService;
@@ -38,6 +39,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly IDeviceLocationService _locationService;
         private readonly IGizmoGoDialogService _dialogService;
         private readonly NavigationService _navigationService;
+        private readonly SemaphoreSlim _newsLoadGate = new(1, 1);
 
         private CancellationTokenSource? _loadCts;
         private bool _isTopUpSheetOpen;
@@ -50,6 +52,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IAuthOptionsService authOptionsService,
             ILadderService ladderService,
             IUserBalanceStateService balanceStateService,
+            IProfilePictureService profilePictureService,
             IUserEventsService userEventsService,
             IPaymentService paymentService,
             IReservationService reservationService,
@@ -64,6 +67,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _authOptionsService = authOptionsService;
             _ladderService = ladderService;
             _balanceStateService = balanceStateService;
+            _profilePictureService = profilePictureService;
             _userEventsService = userEventsService;
             _paymentService = paymentService;
             _reservationService = reservationService;
@@ -158,6 +162,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _authService.StateChanged += OnAuthStateChanged;
             _userEventsService.EventReceived += OnUserEventReceived;
             _balanceStateService.Changed += OnBalanceChanged;
+            _profilePictureService.Changed += OnProfilePictureChanged;
             _locationService.Changed += OnLocationChanged;
             return base.OnInitializing(ct);
         }
@@ -167,6 +172,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _authService.StateChanged -= OnAuthStateChanged;
             _userEventsService.EventReceived -= OnUserEventReceived;
             _balanceStateService.Changed -= OnBalanceChanged;
+            _profilePictureService.Changed -= OnProfilePictureChanged;
             _locationService.Changed -= OnLocationChanged;
             base.OnDisposing(isDisposing);
         }
@@ -199,6 +205,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
         // the shared balance reloads itself on a balance signal (top ups, usage charges): the screen only redraws
         private void OnBalanceChanged(object? sender, EventArgs e) => DebounceViewStateChanged();
 
+        private void OnProfilePictureChanged(object? sender, EventArgs e) => DebounceViewStateChanged();
+
         private void OnLocationChanged(object? sender, EventArgs e)
         {
             ViewState.UserPosition = _locationService.Position;
@@ -208,16 +216,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
         // the news block follows the user events while the screen is open; the old value stays on screen until the new one arrives
         private void OnUserEventReceived(object? sender, UserEvent userEvent)
         {
-            var loadCts = _loadCts;
-            if (loadCts is null)
-                return;
-
-            switch (userEvent)
-            {
-                case NewsChangedEvent:
-                    _ = ViewState.News.LoadAsync(ct => _newsService.GetListAsync(CarouselNewsCount, ct)!, Logger, "news", DebounceViewStateChanged, loadCts.Token);
-                    break;
-            }
+            if (userEvent is NewsChangedEvent && _loadCts is { } loadCts)
+                _ = LoadNewsAsync(loadCts.Token);
         }
 
         private CancellationToken GetLoadToken() => (_loadCts ??= new CancellationTokenSource()).Token;
@@ -255,7 +255,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 ViewState.Level.LoadAsync(ct => _ladderService.GetLevelAsync(ct), Logger, "ladder level", DebounceViewStateChanged, cancellationToken),
                 _balanceStateService.RefreshAsync(),
                 ViewState.Reservation.LoadAsync(async ct => (await _reservationService.GetCurrentAsync(ct)).FirstOrDefault(), Logger, "nearest reservation", DebounceViewStateChanged, cancellationToken),
-                ViewState.News.LoadAsync(ct => _newsService.GetListAsync(CarouselNewsCount, ct)!, Logger, "news", DebounceViewStateChanged, cancellationToken),
+                LoadNewsAsync(cancellationToken),
                 ViewState.PaymentOptions.LoadAsync(ct => _paymentService.GetOptionsAsync(ct)!, Logger, "top up options", DebounceViewStateChanged, cancellationToken),
                 LoadClubsAsync(cancellationToken),
                 LoadMapAvailabilityAsync(cancellationToken),
@@ -263,6 +263,28 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             if (!cancellationToken.IsCancellationRequested)
                 RaiseViewStateChanged();
+        }
+
+        private async Task LoadNewsAsync(CancellationToken cancellationToken)
+        {
+            try
+            {
+                await _newsLoadGate.WaitAsync(cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return;
+            }
+
+            try
+            {
+                await ViewState.News.LoadAsync(ct => _newsService.GetListAsync(CarouselNewsCount, ct)!,
+                    Logger, "news", DebounceViewStateChanged, cancellationToken);
+            }
+            finally
+            {
+                _newsLoadGate.Release();
+            }
         }
 
         // the options are cached by the provider; a failure hides the map action

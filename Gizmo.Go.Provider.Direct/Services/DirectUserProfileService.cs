@@ -27,7 +27,15 @@ namespace Gizmo.Go.Provider.Direct.Services
         public async Task<UserProfileDetails> GetAsync(CancellationToken cancellationToken = default)
         {
             var client = _serviceProvider.GetRequiredService<ProfileClient>();
-            return UserProfileMapper.Map(await client.GetAsync(cancellationToken));
+            var profile = await client.GetAsync(cancellationToken);
+
+            return UserProfileMapper.Map(profile);
+        }
+
+        public async Task<UserProfileDetails> GetWithPictureAsync(CancellationToken cancellationToken = default)
+        {
+            var client = _serviceProvider.GetRequiredService<ProfileClient>();
+            return UserProfileMapper.Map(await client.GetWithPictureAsync(cancellationToken));
         }
 
         public async Task<RequiredUserInfo> GetRequiredInfoAsync(CancellationToken cancellationToken = default)

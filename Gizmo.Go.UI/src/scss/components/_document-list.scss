@@ -42,6 +42,12 @@
     background: $color-home-chip;
   }
 
+  &__icon-image {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
   &__title {
     flex: 1;
     min-width: 0;

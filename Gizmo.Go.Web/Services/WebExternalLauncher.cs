@@ -25,6 +25,9 @@ namespace Gizmo.Go.Web.Services
             await _jsRuntime.InvokeVoidAsync("window.open", cancellationToken, targetUrl, "_blank");
         }
 
+        public Task OpenWebLinkAsync(string url, CancellationToken cancellationToken = default) =>
+            _jsRuntime.InvokeVoidAsync("window.open", cancellationToken, url, "_blank", "noopener").AsTask();
+
         public async ValueTask<IDisposable?> OpenPlaceholderAsync(CancellationToken ct = default)
         {
             var opened = await _jsRuntime.InvokeAsync<bool>("window.gizmoGoLifecycle.openPlaceholder", ct);

@@ -34,6 +34,8 @@ namespace Gizmo.Go.UI.View.States.Pages
 
         public string? LogoUrl { get; internal set; }
 
+        public string? WelcomeLabel { get; internal set; }
+
         /// <summary>
         /// Gets if the server options could not be loaded (server unreachable or an old server).
         /// </summary>

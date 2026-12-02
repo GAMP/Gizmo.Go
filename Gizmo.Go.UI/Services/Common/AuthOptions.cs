@@ -17,6 +17,14 @@ namespace Gizmo.Go.UI.Services.Common
         /// </summary>
         public string? LogoUrl { get; init; }
 
+        public string? WelcomeLabel { get; init; }
+
+        public string? WelcomeSloganLine1 { get; init; }
+
+        public string? WelcomeSloganLine2 { get; init; }
+
+        public string? WelcomeDescription { get; init; }
+
         /// <summary>
         /// Gets the default phone country (ISO 3166-1 alpha-2).
         /// </summary>

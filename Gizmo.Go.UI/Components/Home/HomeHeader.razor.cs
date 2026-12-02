@@ -19,9 +19,26 @@ namespace Gizmo.Go.UI.Components.Home
         public LadderLevel? Level { get; set; }
 
         [Parameter]
+        public string? ProfilePictureDataUrl { get; set; }
+
+        [Parameter]
         public EventCallback OnLevelClick { get; set; }
 
         [Parameter]
         public EventCallback OnProfileClick { get; set; }
+
+        private string? _failedPictureSource;
+
+        protected override void OnParametersSet()
+        {
+            if (_failedPictureSource != ProfilePictureDataUrl)
+                _failedPictureSource = null;
+        }
+
+        private void OnProfilePictureError(string pictureSource)
+        {
+            if (ProfilePictureDataUrl == pictureSource)
+                _failedPictureSource = pictureSource;
+        }
     }
 }

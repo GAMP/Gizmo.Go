@@ -17,6 +17,7 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Booking
                 Fee                      = source.Fee,
                 MinimumPaymentPercentage = source.MinimumPaymentPercentage,
                 CancellationGracePeriod  = source.CancellationGracePeriod,
+                CancellationRefundPercentage = source.CancellationRefundPercentage,
             };
 
         internal static BookingHalls Map(UserReservationHallsModel source) =>
@@ -40,6 +41,14 @@ namespace Gizmo.Go.Provider.Direct.Mappers.Booking
                 HostGroupId = source.HostGroupId,
                 Price       = source.Price,
                 HourlyRate  = source.HourlyRate,
+            };
+
+        internal static BookingPriceSummary Map(UserReservationPriceSummaryModel source) =>
+            new()
+            {
+                MinimumHourlyPrice = source.MinimumHourlyPrice,
+                HostGroups = source.HostGroups.Select(group =>
+                    new BookingHostGroupPriceSummary(group.HostGroupId, group.Name, group.MinimumHourlyPrice)).ToArray(),
             };
 
         internal static BookingOfferResult Map(UserReservationOfferResultModel source) =>

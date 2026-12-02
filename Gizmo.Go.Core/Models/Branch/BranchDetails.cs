@@ -1,3 +1,5 @@
+using Gizmo.Go.Core.Models.Booking;
+
 namespace Gizmo.Go.Core.Models.Branch
 {
     /// <summary>
@@ -20,9 +22,23 @@ namespace Gizmo.Go.Core.Models.Branch
         /// </summary>
         public int FreeComputers { get; init; }
 
+        public int TotalDevices { get; init; }
+
+        public int FreeDevices { get; init; }
+
         /// <summary>
         /// Gets or sets the names of the host groups that have computers, ordered by name.
         /// </summary>
         public IReadOnlyList<string> HostGroups { get; init; } = [];
+
+        /// <summary>
+        /// Gets gallery photo URLs in display order.
+        /// </summary>
+        public IReadOnlyList<string> PhotoUrls { get; init; } = [];
+
+        /// <summary>
+        /// Gets indicative hourly prices included in the club details response when available.
+        /// </summary>
+        public BookingPriceSummary? PriceSummary { get; init; }
     }
 }

@@ -1,6 +1,11 @@
 <article class="club-card">
     <div class="club-card__row">
         <div class="club-card__thumb">
+            @if (Club.CoverPhotoUrl is { } photoUrl && photoUrl != _failedPhotoUrl)
+            {
+                <img @key="photoUrl" class="club-card__image" src="@photoUrl" alt="" loading="lazy"
+                     @onerror="() => OnPhotoError(photoUrl)" />
+            }
             @if (!string.IsNullOrEmpty(DistanceText))
             {
                 <span class="club-card__distance">@DistanceText</span>
