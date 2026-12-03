@@ -184,8 +184,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             try
             {
-                // pending agreements, profile completion, then the return url or home
-                await _userLoginStatusService.RunAsync(_returnUrl, cancellationToken);
+                // the return url or home, then pending agreements and profile completion; not bound to this page,
+                // which closes on the landing navigation
+                await _userLoginStatusService.RunAsync(_returnUrl);
             }
             finally
             {

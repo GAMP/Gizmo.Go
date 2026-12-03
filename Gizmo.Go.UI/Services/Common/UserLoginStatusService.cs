@@ -1,5 +1,6 @@
 using Gizmo.Client.UI;
 using Gizmo.Go.Core.Models.Agreements;
+using Gizmo.Go.Core.Models.Auth;
 using Gizmo.Go.Core.Models.PhoneValidation;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Helpers;
@@ -12,7 +13,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Gizmo.Go.UI.Services.Common
 {
-    public sealed class UserLoginStatusService : IUserLoginStatusService
+    public sealed class UserLoginStatusService : IUserLoginStatusService, IDisposable
     {
         public UserLoginStatusService(
             ILogger<UserLoginStatusService> logger,
@@ -34,6 +35,8 @@ namespace Gizmo.Go.UI.Services.Common
             _profileCompletionSession = profileCompletionSession;
             _authOptionsService = authOptionsService;
             _navigationService = navigationService;
+
+            _authService.StateChanged += OnAuthStateChanged;
         }
 
         private readonly ILogger<UserLoginStatusService> _logger;
@@ -47,6 +50,7 @@ namespace Gizmo.Go.UI.Services.Common
         private readonly NavigationService _navigationService;
 
         private bool _isRunning;
+        private CancellationTokenSource? _chainCts;
 
         public async Task RunAsync(string? returnUrl, CancellationToken cancellationToken = default)
         {
@@ -55,19 +59,24 @@ namespace Gizmo.Go.UI.Services.Common
 
             _isRunning = true;
 
+            // the chain outlives the page that started it (the login page closes on the landing navigation);
+            // a change of the auth state (logout) cancels it
+            using var chainCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            _chainCts = chainCts;
+
             try
             {
                 var landingUrl = ResolveLandingUrl(returnUrl);
 
-                if (!await ProcessUserAgreementsAsync(cancellationToken))
-                    return;
-
-                if (await ProcessProfileAsync(landingUrl, cancellationToken))
-                    return;
-
+                // the agreements are shown over the landing page, like in the Windows client;
                 // the landing replaces the auth screen entry: the system back button does not return to the login
                 if (!IsCurrentLocation(landingUrl))
                     _navigationService.NavigateTo(landingUrl, new NavigationOptions { ReplaceHistoryEntry = true });
+
+                if (!await ProcessUserAgreementsAsync(chainCts.Token))
+                    return;
+
+                await ProcessProfileAsync(landingUrl, chainCts.Token);
             }
             catch (OperationCanceledException)
             {
@@ -78,9 +87,18 @@ namespace Gizmo.Go.UI.Services.Common
             }
             finally
             {
+                _chainCts = null;
                 _isRunning = false;
             }
         }
+
+        public void Dispose()
+        {
+            _authService.StateChanged -= OnAuthStateChanged;
+            _chainCts?.Cancel();
+        }
+
+        private void OnAuthStateChanged(object? sender, AuthState state) => _chainCts?.Cancel();
 
         /// <summary>
         /// Shows the pending agreements one by one.
@@ -139,9 +157,9 @@ namespace Gizmo.Go.UI.Services.Common
 
                     if (!agreementPassed)
                     {
-                        // a mandatory agreement was declined: logout (tokens are cleared) and back to Welcome
-                        await _authService.LogoutAsync(cancellationToken);
-                        _navigationService.NavigateTo(NavigationHelper.WelcomePage);
+                        // a mandatory agreement was declined: logout (tokens are cleared) and back to the login form
+                        await _authService.LogoutAsync(CancellationToken.None);
+                        _navigationService.NavigateTo(NavigationHelper.LoginPage, new NavigationOptions { ReplaceHistoryEntry = true });
                         return false;
                     }
                 }

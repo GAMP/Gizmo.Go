@@ -1,8 +1,8 @@
 namespace Gizmo.Go.UI.Services.Common
 {
     /// <summary>
-    /// Post-login steps, after the client UserLoginStatusViewService: pending user agreements, then profile completion,
-    /// then the landing page. Runs after login and on every app start with a restored session.
+    /// Post-login steps, after the client UserLoginStatusViewService: the landing page, then pending user agreements over it,
+    /// then profile completion. Runs after login and on every app start with a restored session.
     /// </summary>
     public interface IUserLoginStatusService
     {

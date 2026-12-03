@@ -63,6 +63,12 @@ button {
   background: none;
 }
 
+// the focus ring stays for keyboard navigation only: a tap, a closed dialog or FocusOnNavigate do not outline the element
+:focus:not(:focus-visible),
+h1:focus {
+  outline: none;
+}
+
 ul,
 ol {
   list-style: none;
