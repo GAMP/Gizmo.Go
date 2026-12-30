@@ -1,3 +1,4 @@
+using Gizmo.Go.Core.Models.Branch;
 using Gizmo.Go.Core.Models.Payment;
 
 namespace Gizmo.Go.UI.Services.Dialog
@@ -26,6 +27,36 @@ namespace Gizmo.Go.UI.Services.Dialog
         /// A payment the caller already started (the booking with an online payment).
         /// </summary>
         Existing
+    }
+
+    /// <summary>
+    /// The booked or reserved session a payment belongs to.
+    /// </summary>
+    public sealed class PaymentSession
+    {
+        public required Branch Club { get; init; }
+
+        /// <summary>
+        /// Gets the start in the club time.
+        /// </summary>
+        public DateTime Start { get; init; }
+
+        /// <summary>
+        /// Gets the end in the club time.
+        /// </summary>
+        public DateTime End { get; init; }
+
+        /// <summary>
+        /// Gets the duration in minutes.
+        /// </summary>
+        public int Duration { get; init; }
+
+        public IReadOnlyList<int> HostNumbers { get; init; } = [];
+
+        /// <summary>
+        /// Gets the price of the whole order.
+        /// </summary>
+        public decimal Total { get; init; }
     }
 
     /// <summary>
@@ -61,6 +92,11 @@ namespace Gizmo.Go.UI.Services.Dialog
         public PaymentStart? Payment { get; private init; }
 
         /// <summary>
+        /// Gets the session that is paid or topped up for; null for a top up of the balance and for an unknown session.
+        /// </summary>
+        public PaymentSession? Session { get; private init; }
+
+        /// <summary>
         /// Gets the window opened in the click of the user for the payment page (null when none was opened).
         /// The sheet redirects it to the payment page or closes it.
         /// </summary>
@@ -78,22 +114,22 @@ namespace Gizmo.Go.UI.Services.Dialog
             new(PaymentRequestKind.TopUp) { Amount = amount };
 
         /// <summary>
-        /// A top up started at once.
+        /// A top up the booking of the session needs, started at once.
         /// </summary>
-        public static PaymentRequest TopUpStart(decimal amount, int methodId, IDisposable? placeholder = null) =>
-            new(PaymentRequestKind.TopUpStart) { Amount = amount, MethodId = methodId, Placeholder = placeholder };
+        public static PaymentRequest TopUpStart(decimal amount, int methodId, PaymentSession? session, IDisposable? placeholder = null) =>
+            new(PaymentRequestKind.TopUpStart) { Amount = amount, MethodId = methodId, Session = session, Placeholder = placeholder };
 
         /// <summary>
-        /// The payment of a not paid reservation: the method choice when there are several methods, otherwise started at once.
+        /// The payment of a not paid reservation with the first online method, started at once.
         /// </summary>
-        public static PaymentRequest ReservationPay(int reservationId, IDisposable? placeholder = null) =>
-            new(PaymentRequestKind.ReservationPay) { ReservationId = reservationId, Placeholder = placeholder };
+        public static PaymentRequest ReservationPay(int reservationId, PaymentSession? session, IDisposable? placeholder = null) =>
+            new(PaymentRequestKind.ReservationPay) { ReservationId = reservationId, Session = session, Placeholder = placeholder };
 
         /// <summary>
         /// Waiting for a payment the caller already started.
         /// </summary>
-        public static PaymentRequest Existing(PaymentStart payment, IDisposable? placeholder = null) =>
-            new(PaymentRequestKind.Existing) { Payment = payment, Amount = payment.Amount, Placeholder = placeholder };
+        public static PaymentRequest Existing(PaymentStart payment, PaymentSession? session, IDisposable? placeholder = null) =>
+            new(PaymentRequestKind.Existing) { Payment = payment, Amount = payment.Amount, Session = session, Placeholder = placeholder };
     }
 
     /// <summary>
@@ -102,9 +138,14 @@ namespace Gizmo.Go.UI.Services.Dialog
     public enum PaymentDialogOutcome
     {
         /// <summary>
-        /// The sheet was closed without a result (also the overlay and the global cancellation).
+        /// The sheet was closed without a result (also the global cancellation).
         /// </summary>
         Closed,
+
+        /// <summary>
+        /// The user left the payment for Home; the payment itself goes on.
+        /// </summary>
+        Home,
 
         /// <summary>
         /// The payment is completed.

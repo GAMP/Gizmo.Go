@@ -1,0 +1,141 @@
+// ============================================
+// Online payment: the full screen of a booking or a reservation, the results in the sheets.
+// ============================================
+@use '../themes/default/roles' as *;
+
+// compound selector: the overlay itself has no safe area
+.go-overlay.payment-screen {
+  padding-top: env(safe-area-inset-top, 0px);
+  overflow: hidden;
+  color: var(--go-text);
+}
+
+.payment-screen {
+  &__content {
+    gap: 20px;
+  }
+
+  &__status {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__icon {
+    height: 32px;
+    color: var(--go-text);
+
+    &--waiting {
+      color: var(--go-text-secondary);
+    }
+  }
+
+  &__heading {
+    @include go-type-title;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__text {
+    @include go-type-body;
+
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  &__note {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    gap: 12px;
+  }
+}
+
+.payment-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  &__label {
+    @include go-type-caption;
+
+    min-width: 0;
+    color: var(--go-text-secondary);
+  }
+
+  &__value {
+    @include go-type-label;
+
+    flex-shrink: 0;
+    text-align: right;
+  }
+}
+
+.payment-skeleton {
+  height: 122px;
+  border-radius: 12px;
+}
+
+.payment-error {
+  @include go-type-caption;
+
+  margin-top: 12px;
+  color: var(--go-error);
+  overflow-wrap: anywhere;
+}
+
+// -- Topped up balance --
+
+.payment-done {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+
+  &__amount {
+    @include go-type-display;
+
+    color: var(--go-success);
+  }
+
+  // the new balance comes a moment later
+  &__balance {
+    @include go-type-body;
+
+    min-height: 22px;
+  }
+}
+
+// -- New reservation --
+
+.payment-booked {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__club {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  &__hosts {
+    @include go-type-heading;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__amounts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--go-field-border);
+  }
+}

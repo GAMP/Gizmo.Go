@@ -184,19 +184,19 @@ namespace Gizmo.Go.UI.Services.Dialog
             }, default, cancellationToken);
         }
 
-        public Task<AddDialogResult<BookingSuccessResult>> ShowBookingSuccessDialogAsync(string hosts, string period, string cost, CancellationToken cancellationToken = default)
+        public Task<AddDialogResult<BookingSuccessResult>> ShowBookingSuccessDialogAsync(PaymentSession session, decimal paidAmount, bool isPaidOnline, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>
             {
-                [nameof(BookingSuccessDialog.Hosts)] = hosts,
-                [nameof(BookingSuccessDialog.Period)] = period,
-                [nameof(BookingSuccessDialog.Cost)] = cost
+                [nameof(BookingSuccessDialog.Session)] = session,
+                [nameof(BookingSuccessDialog.PaidAmount)] = paidAmount,
+                [nameof(BookingSuccessDialog.IsPaidOnline)] = isPaidOnline
             };
 
             return ShowDialogAsync<BookingSuccessDialog, BookingSuccessResult>(parameters, new DialogDisplayOptions()
             {
-                Closable = false,
-                CloseOnClick = false
+                Closable = true,
+                CloseOnClick = true
             }, default, cancellationToken);
         }
 

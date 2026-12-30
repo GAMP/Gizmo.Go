@@ -28,5 +28,7 @@ namespace Gizmo.Go.UI.Components.Common
         ChevronUp,
         Wallet,
         OpenExternal,
+        Error,
+        CheckCircle,
     }
 }

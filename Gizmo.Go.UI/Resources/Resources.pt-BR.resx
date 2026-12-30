@@ -998,13 +998,7 @@
     <value>Alterar o horário da sessão</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_TITLE" xml:space="preserve">
-    <value>Reservado!</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_COST" xml:space="preserve">
-    <value>Custo da sessão</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_PIN" xml:space="preserve">
-    <value>O código PIN está na seção de reservas</value>
+    <value>Reservado</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_RESERVATIONS" xml:space="preserve">
     <value>Minhas reservas</value>
@@ -1039,23 +1033,8 @@
   <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
     <value>Recarregar saldo</value>
   </data>
-  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
-    <value>Outro valor</value>
-  </data>
-  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
-    <value>Forma de pagamento</value>
-  </data>
   <data name="GO_PAYMENT_PAY" xml:space="preserve">
-    <value>Pagar {0}</value>
-  </data>
-  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
-    <value>Pagar</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
-    <value>Aguardando o pagamento</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
-    <value>Pague na página de pagamento. O resultado aparecerá aqui.</value>
+    <value>Adicionar {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
     <value>Valor</value>
@@ -1063,23 +1042,14 @@
   <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
     <value>Abrir página de pagamento</value>
   </data>
-  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
-    <value>Cancelar</value>
-  </data>
-  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
-    <value>Fechar</value>
-  </data>
   <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
-    <value>Saldo recarregado!</value>
+    <value>Saldo recarregado</value>
   </data>
   <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
-    <value>+{0} creditados na sua conta</value>
+    <value>Seu saldo agora é de {0}</value>
   </data>
   <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
     <value>O pagamento não foi realizado</value>
-  </data>
-  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
-    <value>O pagamento não foi concluído. Você pode tentar novamente.</value>
   </data>
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>Tentar novamente</value>
@@ -1087,14 +1057,8 @@
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
     <value>Pagamento parcial somente do saldo</value>
   </data>
-  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
-    <value>Reserva criada. Pague em Minhas reservas.</value>
-  </data>
   <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
     <value>Não foi possível iniciar o pagamento. A reserva foi criada, pague em Minhas reservas.</value>
-  </data>
-  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
-    <value>Reserva paga</value>
   </data>
   <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
     <value>Esta reserva não pode mais ser paga online</value>
@@ -1593,5 +1557,128 @@
   </data>
   <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
     <value>Escolher data e hora</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_RANGE" xml:space="preserve">
+    <value>Valor de {0} a {1}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MIN" xml:space="preserve">
+    <value>Valor a partir de {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MAX" xml:space="preserve">
+    <value>Valor até {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_RANGE" xml:space="preserve">
+    <value>Digite de {0} a {1}</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TITLE" xml:space="preserve">
+    <value>Verificando a recarga</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TEXT" xml:space="preserve">
+    <value>Aguardando a confirmação do pagamento. O saldo será atualizado após a resposta do serviço de pagamento.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TOPUP_TEXT" xml:space="preserve">
+    <value>Permaneça nesta tela: os lugares serão reservados após a confirmação do pagamento.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TITLE" xml:space="preserve">
+    <value>Verificando o pagamento</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TEXT" xml:space="preserve">
+    <value>Você pode ver o status da reserva em Minhas reservas.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_RESERVATION_TEXT" xml:space="preserve">
+    <value>O pagamento ainda não foi confirmado. Não é preciso pagar novamente.</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_SCREEN" xml:space="preserve">
+    <value>Recarga</value>
+  </data>
+  <data name="GO_PAYMENT_SCREEN" xml:space="preserve">
+    <value>Pagamento</value>
+  </data>
+  <data name="GO_PAYMENT_RESERVATION_SCREEN" xml:space="preserve">
+    <value>Pagamento da reserva</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_TOPUP" xml:space="preserve">
+    <value>Valor da recarga</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_PAYMENT" xml:space="preserve">
+    <value>Valor do pagamento</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_ORDER" xml:space="preserve">
+    <value>Valor do pedido</value>
+  </data>
+  <data name="GO_PAYMENT_ORDER" xml:space="preserve">
+    <value>Pedido</value>
+  </data>
+  <data name="GO_PAYMENT_DEPOSITED" xml:space="preserve">
+    <value>Pago</value>
+  </data>
+  <data name="GO_PAYMENT_DONE" xml:space="preserve">
+    <value>Concluir</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TITLE" xml:space="preserve">
+    <value>Recarga recusada</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TEXT" xml:space="preserve">
+    <value>O dinheiro não foi creditado. O valor foi mantido no formulário.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_AMOUNT" xml:space="preserve">
+    <value>Voltar ao valor</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TITLE" xml:space="preserve">
+    <value>Pagamento recusado</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TOPUP_TEXT" xml:space="preserve">
+    <value>O saldo não foi recarregado. Verificaremos os lugares antes da próxima tentativa.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_BOOKING_TEXT" xml:space="preserve">
+    <value>A reserva foi criada, mas não foi paga.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_RESERVATION_TEXT" xml:space="preserve">
+    <value>{0} · A reserva não foi paga. Repita o pagamento na mesma reserva.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_ORDER" xml:space="preserve">
+    <value>Voltar ao pedido</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_RESERVATION" xml:space="preserve">
+    <value>Voltar à reserva</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_RESERVATION" xml:space="preserve">
+    <value>Abrir a reserva</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TITLE" xml:space="preserve">
+    <value>Pagamento confirmado</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TEXT" xml:space="preserve">
+    <value>A reserva está paga integralmente.</value>
+  </data>
+  <data name="GO_PAYMENT_EXISTING_RESERVATION" xml:space="preserve">
+    <value>{0} · Reserva existente</value>
+  </data>
+  <data name="GO_BOOKING_CONFIRMING_TEXT" xml:space="preserve">
+    <value>Confirmando a reserva</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TITLE" xml:space="preserve">
+    <value>Cobrança recusada</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TEXT" xml:space="preserve">
+    <value>A recarga de {0} foi confirmada. A cobrança da reserva foi recusada. A reserva não foi paga.</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_LEFT" xml:space="preserve">
+    <value>Os lugares não foram reservados. O dinheiro entrará no saldo após a confirmação do pagamento.</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID_TITLE" xml:space="preserve">
+    <value>Reserva paga</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID" xml:space="preserve">
+    <value>Pago</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PART" xml:space="preserve">
+    <value>Pago · {0}%</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_NOT_PAID" xml:space="preserve">
+    <value>Sem pagamento antecipado</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_REST" xml:space="preserve">
+    <value>Falta pagar</value>
   </data>
 </root>

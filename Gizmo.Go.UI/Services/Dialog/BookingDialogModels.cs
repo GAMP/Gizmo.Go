@@ -28,7 +28,7 @@ namespace Gizmo.Go.UI.Services.Dialog
     }
 
     /// <summary>
-    /// What the user chose in the "Booked!" dialog.
+    /// What the user chose in the sheet of the new reservation.
     /// </summary>
     public sealed class BookingSuccessResult
     {

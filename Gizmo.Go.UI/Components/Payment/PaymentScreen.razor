@@ -1,0 +1,36 @@
+<div class="go-overlay payment-screen" role="dialog" aria-modal="true" aria-label="@Title" @onclick:stopPropagation="true">
+    <GoHeader Title="@Title" OnBack="OnBack" />
+
+    <div class="booking-scroll payment-screen__content">
+        @if (Heading is null)
+        {
+            <div class="home-skeleton payment-skeleton"></div>
+        }
+        else
+        {
+            <div class="payment-screen__status" role="status">
+                <span class="payment-screen__icon @(Icon == GoIconKind.Clock ? "payment-screen__icon--waiting" : "")"><GoIcon Kind="Icon" /></span>
+                <h2 class="payment-screen__heading">@Heading</h2>
+                <p class="payment-screen__text">@Text</p>
+            </div>
+
+            @if (Session is { } session)
+            {
+                <BookingClub Club="session.Club" />
+                <BookingInterval Start="session.Start" End="session.End" Duration="session.Duration" />
+            }
+
+            <PaymentLine Label="@AmountLabel" Amount="Amount" />
+
+            @if (!string.IsNullOrEmpty(Note))
+            {
+                <p class="payment-screen__note">@Note</p>
+            }
+        }
+    </div>
+
+    @if (Actions is not null)
+    {
+        <div class="booking-footer payment-screen__actions">@Actions</div>
+    }
+</div>

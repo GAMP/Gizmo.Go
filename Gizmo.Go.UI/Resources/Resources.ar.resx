@@ -998,13 +998,7 @@
     <value>تغيير وقت الجلسة</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_TITLE" xml:space="preserve">
-    <value>تم الحجز!</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_COST" xml:space="preserve">
-    <value>تكلفة الجلسة</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_PIN" xml:space="preserve">
-    <value>رمز PIN في قسم الحجوزات</value>
+    <value>تم الحجز</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_RESERVATIONS" xml:space="preserve">
     <value>حجوزاتي</value>
@@ -1039,23 +1033,8 @@
   <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
     <value>شحن الرصيد</value>
   </data>
-  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
-    <value>مبلغ آخر</value>
-  </data>
-  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
-    <value>وسيلة الدفع</value>
-  </data>
   <data name="GO_PAYMENT_PAY" xml:space="preserve">
-    <value>ادفع {0}</value>
-  </data>
-  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
-    <value>ادفع</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
-    <value>في انتظار الدفع</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
-    <value>أكمل الدفع في صفحة الدفع. ستظهر النتيجة هنا.</value>
+    <value>شحن {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
     <value>المبلغ</value>
@@ -1063,23 +1042,14 @@
   <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
     <value>فتح صفحة الدفع</value>
   </data>
-  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
-    <value>إلغاء</value>
-  </data>
-  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
-    <value>إغلاق</value>
-  </data>
   <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
-    <value>تم شحن الرصيد!</value>
+    <value>تم شحن الرصيد</value>
   </data>
   <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
-    <value>تمت إضافة {0} إلى حسابك</value>
+    <value>رصيدك الآن {0}</value>
   </data>
   <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
     <value>فشلت عملية الدفع</value>
-  </data>
-  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
-    <value>لم تكتمل عملية الدفع. يمكنك المحاولة مرة أخرى.</value>
   </data>
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>حاول مرة أخرى</value>
@@ -1087,14 +1057,8 @@
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
     <value>الدفع الجزئي من الرصيد فقط</value>
   </data>
-  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
-    <value>تم إنشاء الحجز. ادفعه من «حجوزاتي».</value>
-  </data>
   <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
     <value>تعذر بدء الدفع. تم إنشاء الحجز، ادفعه من «حجوزاتي».</value>
-  </data>
-  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
-    <value>تم دفع الحجز</value>
   </data>
   <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
     <value>لم يعد بالإمكان دفع هذا الحجز عبر الإنترنت</value>
@@ -1593,5 +1557,128 @@
   </data>
   <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
     <value>اختيار التاريخ والوقت</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_RANGE" xml:space="preserve">
+    <value>المبلغ من {0} إلى {1}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MIN" xml:space="preserve">
+    <value>المبلغ من {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MAX" xml:space="preserve">
+    <value>المبلغ حتى {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_RANGE" xml:space="preserve">
+    <value>أدخل من {0} إلى {1}</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TITLE" xml:space="preserve">
+    <value>جارٍ التحقق من الشحن</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TEXT" xml:space="preserve">
+    <value>ننتظر تأكيد الدفع. سيتم تحديث الرصيد بعد رد خدمة الدفع.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TOPUP_TEXT" xml:space="preserve">
+    <value>ابقَ في هذه الشاشة: سيتم حجز المقاعد بعد تأكيد الدفع.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TITLE" xml:space="preserve">
+    <value>جارٍ التحقق من الدفع</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TEXT" xml:space="preserve">
+    <value>يمكنك الاطلاع على حالة الحجز في «حجوزاتي».</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_RESERVATION_TEXT" xml:space="preserve">
+    <value>لم يتم تأكيد الدفع بعد. لا حاجة إلى الدفع مرة أخرى.</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_SCREEN" xml:space="preserve">
+    <value>الشحن</value>
+  </data>
+  <data name="GO_PAYMENT_SCREEN" xml:space="preserve">
+    <value>الدفع</value>
+  </data>
+  <data name="GO_PAYMENT_RESERVATION_SCREEN" xml:space="preserve">
+    <value>دفع الحجز</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_TOPUP" xml:space="preserve">
+    <value>مبلغ الشحن</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_PAYMENT" xml:space="preserve">
+    <value>مبلغ الدفع</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_ORDER" xml:space="preserve">
+    <value>مبلغ الطلب</value>
+  </data>
+  <data name="GO_PAYMENT_ORDER" xml:space="preserve">
+    <value>الطلب</value>
+  </data>
+  <data name="GO_PAYMENT_DEPOSITED" xml:space="preserve">
+    <value>المدفوع</value>
+  </data>
+  <data name="GO_PAYMENT_DONE" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TITLE" xml:space="preserve">
+    <value>تم رفض الشحن</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TEXT" xml:space="preserve">
+    <value>لم تتم إضافة المبلغ. تم حفظ المبلغ في نموذج الشحن.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_AMOUNT" xml:space="preserve">
+    <value>العودة إلى المبلغ</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TITLE" xml:space="preserve">
+    <value>تم رفض الدفع</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TOPUP_TEXT" xml:space="preserve">
+    <value>لم يتم شحن الرصيد. سنتحقق من توفر المقاعد قبل المحاولة التالية.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_BOOKING_TEXT" xml:space="preserve">
+    <value>تم إنشاء الحجز لكنه غير مدفوع.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_RESERVATION_TEXT" xml:space="preserve">
+    <value>{0} · الحجز غير مدفوع. أعد الدفع من الحجز نفسه.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_ORDER" xml:space="preserve">
+    <value>العودة إلى الطلب</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_RESERVATION" xml:space="preserve">
+    <value>العودة إلى الحجز</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_RESERVATION" xml:space="preserve">
+    <value>فتح الحجز</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TITLE" xml:space="preserve">
+    <value>تم تأكيد الدفع</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TEXT" xml:space="preserve">
+    <value>تم دفع الحجز بالكامل.</value>
+  </data>
+  <data name="GO_PAYMENT_EXISTING_RESERVATION" xml:space="preserve">
+    <value>{0} · حجز قائم</value>
+  </data>
+  <data name="GO_BOOKING_CONFIRMING_TEXT" xml:space="preserve">
+    <value>جارٍ تأكيد الحجز</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TITLE" xml:space="preserve">
+    <value>تم رفض الخصم</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TEXT" xml:space="preserve">
+    <value>تم تأكيد شحن {0}. تم رفض خصم مبلغ الحجز. الحجز غير مدفوع.</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_LEFT" xml:space="preserve">
+    <value>لم يتم حجز المقاعد. سيُضاف المبلغ إلى رصيدك بعد تأكيد الدفع.</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID_TITLE" xml:space="preserve">
+    <value>تم دفع الحجز</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID" xml:space="preserve">
+    <value>المدفوع</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PART" xml:space="preserve">
+    <value>المدفوع · {0}%</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_NOT_PAID" xml:space="preserve">
+    <value>بدون دفع مسبق</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_REST" xml:space="preserve">
+    <value>المتبقي للدفع</value>
   </data>
 </root>

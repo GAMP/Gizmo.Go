@@ -998,16 +998,10 @@
     <value>Изменить время сеанса</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_TITLE" xml:space="preserve">
-    <value>Забронировано!</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_COST" xml:space="preserve">
-    <value>Стоимость сеанса</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_PIN" xml:space="preserve">
-    <value>PIN-код в разделе бронирований</value>
+    <value>Забронировано</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_RESERVATIONS" xml:space="preserve">
-    <value>Мои бронирования</value>
+    <value>Мои брони</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_HOME" xml:space="preserve">
     <value>На главную</value>
@@ -1037,25 +1031,10 @@
     <value>Онлайн-оплата недоступна</value>
   </data>
   <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
-    <value>Пополнение баланса</value>
-  </data>
-  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
-    <value>Другая сумма</value>
-  </data>
-  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
-    <value>Способ оплаты</value>
+    <value>Пополнить баланс</value>
   </data>
   <data name="GO_PAYMENT_PAY" xml:space="preserve">
-    <value>Оплатить {0}</value>
-  </data>
-  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
-    <value>Оплатить</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
-    <value>Ожидаем оплату</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
-    <value>Оплатите на странице оплаты. Результат появится здесь.</value>
+    <value>Пополнить на {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
     <value>Сумма</value>
@@ -1063,23 +1042,14 @@
   <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
     <value>Открыть страницу оплаты</value>
   </data>
-  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
-    <value>Отменить</value>
-  </data>
-  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
-    <value>Закрыть</value>
-  </data>
   <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
-    <value>Баланс пополнен!</value>
+    <value>Баланс пополнен</value>
   </data>
   <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
-    <value>+{0} зачислено на ваш счёт</value>
+    <value>Теперь на балансе {0}</value>
   </data>
   <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
     <value>Оплата не прошла</value>
-  </data>
-  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
-    <value>Платёж не завершён. Можно попробовать снова.</value>
   </data>
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>Попробовать снова</value>
@@ -1087,14 +1057,8 @@
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
     <value>Частичная оплата — только с баланса</value>
   </data>
-  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
-    <value>Бронь создана. Оплатите её в «Мои бронирования».</value>
-  </data>
   <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
     <value>Не удалось начать оплату. Бронь создана, оплатите её в «Мои бронирования».</value>
-  </data>
-  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
-    <value>Бронь оплачена</value>
   </data>
   <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
     <value>Эту бронь больше нельзя оплатить онлайн</value>
@@ -1593,5 +1557,128 @@
   </data>
   <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
     <value>Выбрать дату и время</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_RANGE" xml:space="preserve">
+    <value>Сумма от {0} до {1}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MIN" xml:space="preserve">
+    <value>Сумма от {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MAX" xml:space="preserve">
+    <value>Сумма до {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_RANGE" xml:space="preserve">
+    <value>Введите от {0} до {1}</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TITLE" xml:space="preserve">
+    <value>Проверяем пополнение</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TEXT" xml:space="preserve">
+    <value>Ждём подтверждения платежа. Баланс обновится после ответа платёжного сервиса.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TOPUP_TEXT" xml:space="preserve">
+    <value>Не уходите с этого экрана: места забронируем после подтверждения платежа.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TITLE" xml:space="preserve">
+    <value>Проверяем платёж</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TEXT" xml:space="preserve">
+    <value>Статус брони можно посмотреть в «Моих бронях».</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_RESERVATION_TEXT" xml:space="preserve">
+    <value>Подтверждение ещё не получено. Повторно оплачивать бронь не нужно.</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_SCREEN" xml:space="preserve">
+    <value>Пополнение</value>
+  </data>
+  <data name="GO_PAYMENT_SCREEN" xml:space="preserve">
+    <value>Оплата</value>
+  </data>
+  <data name="GO_PAYMENT_RESERVATION_SCREEN" xml:space="preserve">
+    <value>Оплата брони</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_TOPUP" xml:space="preserve">
+    <value>Сумма пополнения</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_PAYMENT" xml:space="preserve">
+    <value>Сумма платежа</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_ORDER" xml:space="preserve">
+    <value>Сумма заказа</value>
+  </data>
+  <data name="GO_PAYMENT_ORDER" xml:space="preserve">
+    <value>Заказ</value>
+  </data>
+  <data name="GO_PAYMENT_DEPOSITED" xml:space="preserve">
+    <value>Внесено</value>
+  </data>
+  <data name="GO_PAYMENT_DONE" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TITLE" xml:space="preserve">
+    <value>Пополнение отклонено</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TEXT" xml:space="preserve">
+    <value>Деньги не зачислены. Сумма сохранена в форме пополнения.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_AMOUNT" xml:space="preserve">
+    <value>Вернуться к сумме</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TITLE" xml:space="preserve">
+    <value>Платёж отклонён</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TOPUP_TEXT" xml:space="preserve">
+    <value>Баланс не пополнен. Перед повтором проверим доступность мест.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_BOOKING_TEXT" xml:space="preserve">
+    <value>Бронь создана, но не оплачена.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_RESERVATION_TEXT" xml:space="preserve">
+    <value>{0} · Бронь не оплачена. Повторите оплату из этой же брони.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_ORDER" xml:space="preserve">
+    <value>Вернуться к оформлению</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_RESERVATION" xml:space="preserve">
+    <value>Вернуться к брони</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_RESERVATION" xml:space="preserve">
+    <value>Открыть бронь</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TITLE" xml:space="preserve">
+    <value>Платёж подтверждён</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TEXT" xml:space="preserve">
+    <value>Бронь оплачена полностью.</value>
+  </data>
+  <data name="GO_PAYMENT_EXISTING_RESERVATION" xml:space="preserve">
+    <value>{0} · Существующая бронь</value>
+  </data>
+  <data name="GO_BOOKING_CONFIRMING_TEXT" xml:space="preserve">
+    <value>Подтверждаем бронирование</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TITLE" xml:space="preserve">
+    <value>Списание отклонено</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TEXT" xml:space="preserve">
+    <value>Пополнение на {0} подтверждено. Списание за бронь отклонено. Бронь не оплачена.</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_LEFT" xml:space="preserve">
+    <value>Места не забронированы. Деньги поступят на баланс после подтверждения платежа.</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID_TITLE" xml:space="preserve">
+    <value>Бронь оплачена</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID" xml:space="preserve">
+    <value>Оплачено</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PART" xml:space="preserve">
+    <value>Внесено · {0}%</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_NOT_PAID" xml:space="preserve">
+    <value>Без предоплаты</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_REST" xml:space="preserve">
+    <value>Осталось оплатить</value>
   </data>
 </root>

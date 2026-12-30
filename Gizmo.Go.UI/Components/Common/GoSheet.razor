@@ -20,7 +20,13 @@
             {
                 <GoSheetHandle IsExpanded="_isExpanded" OnExpand="Expand" OnCollapse="CollapseAsync" />
             }
-            <h2 class="go-sheet__title @(IsError ? "go-sheet__title--error" : "")" id="@_titleId">@Title</h2>
+            <h2 class="go-sheet__title @(IsError ? "go-sheet__title--error" : "")" id="@_titleId">
+                @if (Icon is not null)
+                {
+                    <span class="go-sheet__icon" aria-hidden="true">@Icon</span>
+                }
+                @Title
+            </h2>
             <div class="go-sheet__body">@ChildContent</div>
             @if (Actions is not null)
             {

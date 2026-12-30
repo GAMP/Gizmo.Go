@@ -42,9 +42,6 @@ namespace Gizmo.Go.UI.View.Services
         private readonly object _earlyLock = new();
         private readonly List<(Guid Intent, GoPaymentIntentState State)> _earlyResults = [];
 
-        // the top up that was started and not finished: it is canceled when the user leaves it or starts another one
-        private Guid? _pendingTopUp;
-
         private bool _isChecking;
 
         // a new wait replaces the polling of the previous one
@@ -124,25 +121,19 @@ namespace Gizmo.Go.UI.View.Services
         }
 
         /// <summary>
-        /// Leaves the sheet and returns how it was left. An awaited top up is canceled on the server.
+        /// Leaves the sheet and returns how it was left. An awaited payment goes on: canceled on this side it could still be
+        /// paid at the provider and the money would not reach the balance.
         /// </summary>
-        public async Task<PaymentDialogResult> CloseAsync()
+        /// <param name="isGoingHome">Whether the user leaves for Home, not for the screen the payment was started from.</param>
+        public PaymentDialogResult Close(bool isGoingHome)
         {
             var outcome = ViewState.AutoCloseOutcome ?? ViewState.Step switch
             {
+                _ when isGoingHome => PaymentDialogOutcome.Home,
                 PaymentStep.Success => PaymentDialogOutcome.Completed,
                 PaymentStep.Failure => PaymentDialogOutcome.Failed,
                 _ => PaymentDialogOutcome.Closed
             };
-
-            if (ViewState.Step == PaymentStep.Waiting && ViewState.Request?.IsTopUp == true && _intent is { } intent)
-            {
-                ViewState.IsBusy = true;
-                RaiseViewStateChanged();
-
-                if (await CancelTopUpAsync(intent))
-                    outcome = PaymentDialogOutcome.Completed;
-            }
 
             ReleaseSheet();
             return new PaymentDialogResult { Outcome = outcome };
@@ -162,46 +153,26 @@ namespace Gizmo.Go.UI.View.Services
         public void SelectPreset(decimal amount)
         {
             ViewState.Amount = amount;
-            ViewState.IsCustom = false;
-            ViewState.AmountError = TopUpAmountError.None;
+            ViewState.AmountText = TopUpAmountHelper.Format(amount);
             ViewState.ErrorKey = null;
             RaiseViewStateChanged();
         }
 
-        public void SelectCustom()
+        public void SetAmountText(string text)
         {
-            ViewState.IsCustom = true;
-            ViewState.Amount = TopUpAmountHelper.TryParse(ViewState.CustomText, out var amount) ? amount : null;
-            ViewState.AmountError = TopUpAmountError.None;
-            ViewState.ErrorKey = null;
-            RaiseViewStateChanged();
-        }
-
-        public void SetCustomText(string text)
-        {
-            ViewState.CustomText = text;
-            ViewState.IsCustom = true;
+            ViewState.AmountText = text;
             ViewState.Amount = TopUpAmountHelper.TryParse(text, out var amount) ? amount : null;
-            ViewState.AmountError = TopUpAmountError.None;
             ViewState.ErrorKey = null;
             RaiseViewStateChanged();
         }
 
         /// <summary>
-        /// Validates the form and starts the top up.
+        /// Starts the top up of the chosen amount.
         /// </summary>
         public async Task SubmitAsync()
         {
-            if (ViewState.IsBusy || ViewState.Options is not { } options || _sheetCts is not { } cts)
+            if (ViewState.IsBusy || !ViewState.IsAmountValid || ViewState.MethodId is not { } methodId || _sheetCts is not { } cts)
                 return;
-
-            var error = TopUpAmountHelper.Validate(options, ViewState.Amount, ViewState.IsCustom);
-            if (error != TopUpAmountError.None || ViewState.MethodId is not { } methodId)
-            {
-                ViewState.AmountError = error;
-                RaiseViewStateChanged();
-                return;
-            }
 
             // the window for the payment page is opened in the click, so the browser does not block it
             var placeholder = await OpenPlaceholderAsync();
@@ -227,7 +198,7 @@ namespace Gizmo.Go.UI.View.Services
         }
 
         /// <summary>
-        /// "Try again" after a failure or an options load error: the top up form or the reservation payment from the start.
+        /// Returns to the top up form with the same amount after a refused top up; after an options load error starts again.
         /// </summary>
         public async Task RetryAsync()
         {
@@ -244,6 +215,10 @@ namespace Gizmo.Go.UI.View.Services
                 {
                     var placeholder = await OpenPlaceholderAsync();
                     await BeginReservationPayAsync(placeholder, token);
+                }
+                else if (ViewState.Options is not null)
+                {
+                    ShowForm();
                 }
                 else
                 {
@@ -284,19 +259,18 @@ namespace Gizmo.Go.UI.View.Services
 
             if (amount is { } value)
             {
-                var isPreset = options.Presets.Contains(value);
                 ViewState.Amount = value;
-                ViewState.IsCustom = !isPreset;
-                ViewState.CustomText = isPreset ? ViewState.CustomText : value.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture);
-            }
-            else
-            {
-                ViewState.IsCustom = true;
+                ViewState.AmountText = TopUpAmountHelper.Format(value);
             }
 
             var methodId = ViewState.MethodId ?? request.MethodId;
             ViewState.MethodId = options.Methods.Any(method => method.Id == methodId) ? methodId : options.Methods[0].Id;
-            ViewState.AmountError = TopUpAmountError.None;
+            ShowForm();
+        }
+
+        private void ShowForm()
+        {
+            ViewState.ErrorKey = null;
             ViewState.Step = PaymentStep.Form;
             RaiseViewStateChanged();
         }
@@ -359,15 +333,11 @@ namespace Gizmo.Go.UI.View.Services
 
             try
             {
-                // a new top up replaces the previous one that is still waiting
-                await CancelPendingTopUpAsync();
-
                 ClearEarlyResults();
                 var result = await _paymentService.CreateDepositAsync(amount, methodId, token);
 
                 if (result.Code == DepositResultCode.Success && result.Payment is { } payment)
                 {
-                    _pendingTopUp = payment.Intent;
                     ViewState.Amount = amount;
                     ViewState.MethodId = methodId;
                     await EnterWaitingAsync(payment, placeholder, token);
@@ -400,13 +370,11 @@ namespace Gizmo.Go.UI.View.Services
 
             await CloseUnusedAsync(placeholder);
 
-            // a top up started from outside has no form yet: the form is shown with the reason
-            if (ViewState.Options is null)
+            // a top up of the booking has no form: its amount follows from the order
+            if (ViewState.Request?.Kind == PaymentRequestKind.TopUpStart)
             {
-                await LoadFormAsync(token);
-
-                if (ViewState.Step != PaymentStep.Form)
-                    return;
+                SetFailure(errorKey);
+                return;
             }
 
             ViewState.ErrorKey = errorKey;
@@ -594,28 +562,33 @@ namespace Gizmo.Go.UI.View.Services
 
         private async Task CompleteAsync()
         {
-            if (_pendingTopUp == _intent)
-                _pendingTopUp = null;
+            var request = ViewState.Request;
 
-            if (ViewState.Request?.IsTopUp == true)
+            ViewState.Step = PaymentStep.Success;
+
+            if (request?.IsTopUp == true)
             {
                 // the toast of this top up is not shown: the sheet shows it; the balance is read again at once
                 _paymentSessionService.MarkTopUpShown();
-                ViewState.Step = PaymentStep.Success;
                 RaiseViewStateChanged();
                 await RefreshBalanceAsync();
-                return;
+
+                // left while the balance was loading
+                if (ViewState.Request != request || _sheetCts is null)
+                    return;
+
+                ViewState.NewBalance = _balanceStateService.Balance is { HasError: false, Value: { } balance } ? balance.Balance : null;
             }
 
-            ViewState.AutoCloseOutcome = PaymentDialogOutcome.Completed;
+            // the booking goes on by itself, the other payments show the result until the user leaves
+            if (request?.Kind is PaymentRequestKind.TopUpStart or PaymentRequestKind.Existing)
+                ViewState.AutoCloseOutcome = PaymentDialogOutcome.Completed;
+
             RaiseViewStateChanged();
         }
 
         private void SetFailure(string? errorKey)
         {
-            if (_pendingTopUp == _intent)
-                _pendingTopUp = null;
-
             ViewState.ErrorKey = errorKey;
             ViewState.IsBusy = false;
             ViewState.Step = PaymentStep.Failure;
@@ -679,38 +652,6 @@ namespace Gizmo.Go.UI.View.Services
             catch (Exception ex)
             {
                 Logger.LogWarning(ex, "Payment state check on app resume failed.");
-            }
-        }
-
-        private async Task CancelPendingTopUpAsync()
-        {
-            if (_pendingTopUp is not { } intent)
-                return;
-
-            _pendingTopUp = null;
-            await CancelTopUpAsync(intent);
-        }
-
-        // true when the payment was already completed
-        private async Task<bool> CancelTopUpAsync(Guid intent)
-        {
-            if (_pendingTopUp == intent)
-                _pendingTopUp = null;
-
-            try
-            {
-                var status = await _paymentService.CancelAsync(intent);
-
-                if (status?.State != GoPaymentIntentState.Completed)
-                    return false;
-
-                await RefreshBalanceAsync();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Logger.LogWarning(ex, "Cannot cancel the top up.");
-                return false;
             }
         }
 

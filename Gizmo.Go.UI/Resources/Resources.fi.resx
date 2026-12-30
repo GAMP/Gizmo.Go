@@ -998,13 +998,7 @@
     <value>Muuta istunnon aikaa</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_TITLE" xml:space="preserve">
-    <value>Varattu!</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_COST" xml:space="preserve">
-    <value>Istunnon hinta</value>
-  </data>
-  <data name="GO_BOOKING_SUCCESS_PIN" xml:space="preserve">
-    <value>PIN-koodi löytyy varaukset-osiosta</value>
+    <value>Varattu</value>
   </data>
   <data name="GO_BOOKING_SUCCESS_RESERVATIONS" xml:space="preserve">
     <value>Omat varaukset</value>
@@ -1039,23 +1033,8 @@
   <data name="GO_PAYMENT_TOPUP_TITLE" xml:space="preserve">
     <value>Lataa saldoa</value>
   </data>
-  <data name="GO_PAYMENT_CUSTOM_AMOUNT" xml:space="preserve">
-    <value>Muu summa</value>
-  </data>
-  <data name="GO_PAYMENT_METHOD_LABEL" xml:space="preserve">
-    <value>Maksutapa</value>
-  </data>
   <data name="GO_PAYMENT_PAY" xml:space="preserve">
-    <value>Maksa {0}</value>
-  </data>
-  <data name="GO_PAYMENT_PAY_SHORT" xml:space="preserve">
-    <value>Maksa</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TITLE" xml:space="preserve">
-    <value>Odotetaan maksua</value>
-  </data>
-  <data name="GO_PAYMENT_WAITING_TEXT" xml:space="preserve">
-    <value>Maksa maksusivulla. Tulos näkyy tässä.</value>
+    <value>Lataa {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_LABEL" xml:space="preserve">
     <value>Summa</value>
@@ -1063,23 +1042,14 @@
   <data name="GO_PAYMENT_OPEN_PAGE" xml:space="preserve">
     <value>Avaa maksusivu</value>
   </data>
-  <data name="GO_PAYMENT_CANCEL" xml:space="preserve">
-    <value>Peruuta</value>
-  </data>
-  <data name="GO_PAYMENT_CLOSE" xml:space="preserve">
-    <value>Sulje</value>
-  </data>
   <data name="GO_PAYMENT_SUCCESS_TITLE" xml:space="preserve">
-    <value>Saldo ladattu!</value>
+    <value>Saldo ladattu</value>
   </data>
   <data name="GO_PAYMENT_SUCCESS_TEXT" xml:space="preserve">
-    <value>+{0} lisätty tilillesi</value>
+    <value>Saldosi on nyt {0}</value>
   </data>
   <data name="GO_PAYMENT_FAILED_TITLE" xml:space="preserve">
     <value>Maksu epäonnistui</value>
-  </data>
-  <data name="GO_PAYMENT_FAILED_TEXT" xml:space="preserve">
-    <value>Maksua ei suoritettu loppuun. Voit yrittää uudelleen.</value>
   </data>
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>Yritä uudelleen</value>
@@ -1087,14 +1057,8 @@
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
     <value>Osamaksu vain saldosta</value>
   </data>
-  <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
-    <value>Varaus luotu. Maksa se kohdassa Omat varaukset.</value>
-  </data>
   <data name="GO_BOOKING_PAYMENT_NOT_STARTED" xml:space="preserve">
     <value>Maksua ei voitu aloittaa. Varaus on luotu, maksa se kohdassa Omat varaukset.</value>
-  </data>
-  <data name="GO_RESERVATIONS_PAID" xml:space="preserve">
-    <value>Varaus maksettu</value>
   </data>
   <data name="GO_RESERVATIONS_NOT_PAYABLE" xml:space="preserve">
     <value>Tätä varausta ei voi enää maksaa verkossa</value>
@@ -1593,5 +1557,128 @@
   </data>
   <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
     <value>Valitse päivä ja aika</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_RANGE" xml:space="preserve">
+    <value>Summa {0} – {1}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MIN" xml:space="preserve">
+    <value>Summa vähintään {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_LABEL_MAX" xml:space="preserve">
+    <value>Summa enintään {0}</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_RANGE" xml:space="preserve">
+    <value>Anna summa väliltä {0} – {1}</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TITLE" xml:space="preserve">
+    <value>Tarkistamme latausta</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TOPUP_TEXT" xml:space="preserve">
+    <value>Odotamme maksun vahvistusta. Saldo päivittyy, kun maksupalvelu vastaa.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TOPUP_TEXT" xml:space="preserve">
+    <value>Pysy tällä näytöllä: paikat varataan, kun maksu on vahvistettu.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_TITLE" xml:space="preserve">
+    <value>Tarkistamme maksua</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_BOOKING_TEXT" xml:space="preserve">
+    <value>Näet varauksen tilan kohdassa Omat varaukset.</value>
+  </data>
+  <data name="GO_PAYMENT_CHECK_RESERVATION_TEXT" xml:space="preserve">
+    <value>Maksua ei ole vielä vahvistettu. Sinun ei tarvitse maksaa uudelleen.</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_SCREEN" xml:space="preserve">
+    <value>Lataus</value>
+  </data>
+  <data name="GO_PAYMENT_SCREEN" xml:space="preserve">
+    <value>Maksu</value>
+  </data>
+  <data name="GO_PAYMENT_RESERVATION_SCREEN" xml:space="preserve">
+    <value>Varauksen maksu</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_TOPUP" xml:space="preserve">
+    <value>Latauksen summa</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_PAYMENT" xml:space="preserve">
+    <value>Maksun summa</value>
+  </data>
+  <data name="GO_PAYMENT_AMOUNT_ORDER" xml:space="preserve">
+    <value>Tilauksen summa</value>
+  </data>
+  <data name="GO_PAYMENT_ORDER" xml:space="preserve">
+    <value>Tilaus</value>
+  </data>
+  <data name="GO_PAYMENT_DEPOSITED" xml:space="preserve">
+    <value>Maksettu</value>
+  </data>
+  <data name="GO_PAYMENT_DONE" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TITLE" xml:space="preserve">
+    <value>Lataus hylättiin</value>
+  </data>
+  <data name="GO_PAYMENT_TOPUP_DECLINED_TEXT" xml:space="preserve">
+    <value>Rahaa ei hyvitetty. Summa on tallessa latauslomakkeella.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_AMOUNT" xml:space="preserve">
+    <value>Takaisin summaan</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TITLE" xml:space="preserve">
+    <value>Maksu hylättiin</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_TOPUP_TEXT" xml:space="preserve">
+    <value>Saldoa ei ladattu. Tarkistamme paikat ennen seuraavaa yritystä.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_BOOKING_TEXT" xml:space="preserve">
+    <value>Varaus on luotu, mutta sitä ei ole maksettu.</value>
+  </data>
+  <data name="GO_PAYMENT_DECLINED_RESERVATION_TEXT" xml:space="preserve">
+    <value>{0} · Varausta ei ole maksettu. Yritä maksua uudelleen samasta varauksesta.</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_ORDER" xml:space="preserve">
+    <value>Takaisin tilaukseen</value>
+  </data>
+  <data name="GO_PAYMENT_BACK_TO_RESERVATION" xml:space="preserve">
+    <value>Takaisin varaukseen</value>
+  </data>
+  <data name="GO_PAYMENT_OPEN_RESERVATION" xml:space="preserve">
+    <value>Avaa varaus</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TITLE" xml:space="preserve">
+    <value>Maksu vahvistettu</value>
+  </data>
+  <data name="GO_PAYMENT_PAID_TEXT" xml:space="preserve">
+    <value>Varaus on maksettu kokonaan.</value>
+  </data>
+  <data name="GO_PAYMENT_EXISTING_RESERVATION" xml:space="preserve">
+    <value>{0} · Olemassa oleva varaus</value>
+  </data>
+  <data name="GO_BOOKING_CONFIRMING_TEXT" xml:space="preserve">
+    <value>Vahvistamme varausta</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TITLE" xml:space="preserve">
+    <value>Veloitus hylättiin</value>
+  </data>
+  <data name="GO_BOOKING_REFUSED_TEXT" xml:space="preserve">
+    <value>Lataus {0} on vahvistettu. Varauksen veloitus hylättiin. Varausta ei ole maksettu.</value>
+  </data>
+  <data name="GO_BOOKING_TOPUP_LEFT" xml:space="preserve">
+    <value>Paikkoja ei varattu. Rahat siirtyvät saldolle, kun maksu on vahvistettu.</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID_TITLE" xml:space="preserve">
+    <value>Varaus maksettu</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PAID" xml:space="preserve">
+    <value>Maksettu</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_PART" xml:space="preserve">
+    <value>Maksettu · {0} %</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_NOT_PAID" xml:space="preserve">
+    <value>Ei ennakkomaksua</value>
+  </data>
+  <data name="GO_BOOKING_SUCCESS_REST" xml:space="preserve">
+    <value>Maksamatta</value>
   </data>
 </root>

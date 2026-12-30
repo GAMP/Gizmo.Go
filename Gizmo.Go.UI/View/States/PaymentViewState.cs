@@ -23,7 +23,7 @@ namespace Gizmo.Go.UI.View.States
         Unavailable,
 
         /// <summary>
-        /// The top up form: amount and method.
+        /// The top up form.
         /// </summary>
         Form,
 
@@ -33,7 +33,7 @@ namespace Gizmo.Go.UI.View.States
         Waiting,
 
         /// <summary>
-        /// A top up is completed.
+        /// The payment is completed.
         /// </summary>
         Success,
 
@@ -67,21 +67,19 @@ namespace Gizmo.Go.UI.View.States
         public bool HasLoadError { get; internal set; }
 
         /// <summary>
-        /// Gets the chosen amount; null while a custom amount is empty or not a number.
+        /// Gets the amount of the form; null while the field is empty or not a number.
         /// </summary>
         public decimal? Amount { get; internal set; }
 
         /// <summary>
-        /// Gets whether the custom amount field is the chosen amount.
+        /// Gets the text of the amount field.
         /// </summary>
-        public bool IsCustom { get; internal set; }
+        public string AmountText { get; internal set; } = string.Empty;
 
         /// <summary>
-        /// Gets the text of the custom amount field.
+        /// Gets whether the club allows the amount of the form.
         /// </summary>
-        public string CustomText { get; internal set; } = string.Empty;
-
-        public TopUpAmountError AmountError { get; internal set; }
+        public bool IsAmountValid => Options is { } options && TopUpAmountHelper.IsValid(options, Amount);
 
         /// <summary>
         /// Gets the chosen online payment method id.
@@ -104,15 +102,15 @@ namespace Gizmo.Go.UI.View.States
         public PaymentStart? Payment { get; internal set; }
 
         /// <summary>
-        /// Gets how the sheet leaves by itself (a reservation or booking payment that is completed, a reservation that
+        /// Gets the balance after a completed top up; null until it is known.
+        /// </summary>
+        public decimal? NewBalance { get; internal set; }
+
+        /// <summary>
+        /// Gets how the sheet leaves by itself (a completed payment of a booking or of its top up, a reservation that
         /// cannot be paid); null while the user decides.
         /// </summary>
         public PaymentDialogOutcome? AutoCloseOutcome { get; internal set; }
-
-        /// <summary>
-        /// Gets the chosen online payment method.
-        /// </summary>
-        public OnlinePaymentMethod? Method => Options?.Methods.FirstOrDefault(method => method.Id == MethodId);
 
         internal void Reset(PaymentRequest? request)
         {
@@ -121,13 +119,12 @@ namespace Gizmo.Go.UI.View.States
             Options = null;
             HasLoadError = false;
             Amount = null;
-            IsCustom = false;
-            CustomText = string.Empty;
-            AmountError = TopUpAmountError.None;
+            AmountText = string.Empty;
             MethodId = null;
             IsBusy = false;
             ErrorKey = null;
             Payment = null;
+            NewBalance = null;
             AutoCloseOutcome = null;
         }
     }

@@ -19,6 +19,12 @@ namespace Gizmo.Go.UI.Components.Common
         [EditorRequired]
         public string Title { get; set; } = string.Empty;
 
+        /// <summary>
+        /// Gets or sets the icon before the title.
+        /// </summary>
+        [Parameter]
+        public RenderFragment? Icon { get; set; }
+
         [Parameter]
         public RenderFragment? ChildContent { get; set; }
 

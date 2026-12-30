@@ -79,12 +79,18 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
+    gap: 10px;
     min-height: 44px;
     overflow-wrap: anywhere;
 
     &--error {
       color: var(--go-error);
     }
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
   }
 
   &__body {

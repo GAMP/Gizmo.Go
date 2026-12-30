@@ -5,6 +5,7 @@ using Gizmo.Go.Core.Models.Branch;
 using Gizmo.Go.Core.Models.Payment;
 using Gizmo.Go.UI.Helpers;
 using Gizmo.Go.UI.Services.Common;
+using Gizmo.Go.UI.Services.Dialog;
 using Gizmo.UI;
 using Gizmo.UI.View.States;
 using Microsoft.Extensions.DependencyInjection;
@@ -228,6 +229,16 @@ namespace Gizmo.Go.UI.View.States.Pages
             : null;
 
         /// <summary>
+        /// Gets the state of the booking after its top up.
+        /// </summary>
+        public BookingTopUpStage TopUpStage { get; internal set; }
+
+        /// <summary>
+        /// Gets the amount the balance was topped up with for this booking.
+        /// </summary>
+        public decimal ToppedUpAmount { get; internal set; }
+
+        /// <summary>
         /// Gets whether the booking can be made with the chosen payment method (after a top up when it is needed).
         /// </summary>
         public bool CanBook => PaymentAmount is { } amount
@@ -252,6 +263,21 @@ namespace Gizmo.Go.UI.View.States.Pages
         /// </summary>
         public DateTime? SessionEnd => HasSession && Club.Value is { } club
             ? BookingTimeHelper.GetEnd(club.Branch, Date!.Value, StartTime!.Value, Duration!.Value)
+            : null;
+
+        /// <summary>
+        /// Gets the session of the offer for the payment screens; null without an offer.
+        /// </summary>
+        public PaymentSession? PaymentSession => Offer is { } offer && Club.Value is { } club && SessionStart is { } start && SessionEnd is { } end
+            ? new PaymentSession
+            {
+                Club = club.Branch,
+                Start = start,
+                End = end,
+                Duration = offer.Duration,
+                HostNumbers = offer.Hosts.Select(item => GetHost(item.HostId)).OfType<BookingHost>().Select(host => host.Number).ToList(),
+                Total = offer.Total
+            }
             : null;
 
         /// <summary>
@@ -345,6 +371,7 @@ namespace Gizmo.Go.UI.View.States.Pages
             Zoom = 100;
             SelectedHostIds = [];
             Offer = null;
+            TopUpStage = BookingTopUpStage.None;
             AmountKind = BookingAmountKind.Full;
             ResetPaymentMethod();
         }

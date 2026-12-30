@@ -87,15 +87,15 @@ namespace Gizmo.Go.UI.Services.Dialog
             CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Shows the "Booked!" dialog with the summary of the reservation.
+        /// Shows the sheet with the summary of the new reservation.
         /// </summary>
-        /// <param name="hosts">Hosts, e.g. "PC 09, PC 15".</param>
-        /// <param name="period">Date and time, e.g. "18 Mar · 09:00 – 12:00".</param>
-        /// <param name="cost">Cost of the session, formatted.</param>
+        /// <param name="session">The booked session.</param>
+        /// <param name="paidAmount">The paid part of the order.</param>
+        /// <param name="isPaidOnline">Whether the order is paid with an online payment.</param>
         Task<AddDialogResult<BookingSuccessResult>> ShowBookingSuccessDialogAsync(
-            string hosts,
-            string period,
-            string cost,
+            PaymentSession session,
+            decimal paidAmount,
+            bool isPaidOnline,
             CancellationToken cancellationToken = default);
 
         /// <summary>

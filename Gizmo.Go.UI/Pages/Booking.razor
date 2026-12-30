@@ -37,6 +37,10 @@
                 break;
             case 3 when BookingViewState.Offer is not null:
                 <BookingOrder State="BookingViewState" />
+                @if (BookingViewState.TopUpStage != BookingTopUpStage.None)
+                {
+                    <BookingTopUpScreen State="BookingViewState" />
+                }
                 break;
         }
     }

@@ -42,7 +42,6 @@
 // -- Components --
 @use 'components/app-loading';
 @use 'components/balance-bar';
-@use 'components/booking-dialog';
 @use 'components/booking-parts';
 @use 'components/channel-icon';
 @use 'components/city-options';
@@ -74,7 +73,7 @@
 @use 'components/ladder-info-dialog';
 @use 'components/news-card';
 @use 'components/news-sheet';
-@use 'components/payment-dialog';
+@use 'components/payment';
 @use 'components/phone-input';
 @use 'components/quick-actions';
 @use 'components/reservation-card';
