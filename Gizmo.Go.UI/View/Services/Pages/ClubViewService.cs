@@ -1,6 +1,6 @@
-using Gizmo.Go.Core.Models.Options;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Helpers;
+using Gizmo.Go.UI.Services.Common;
 using Gizmo.Go.UI.Services.Dialog;
 using Gizmo.Go.UI.View.States.Pages;
 using Gizmo.UI;
@@ -22,13 +22,12 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly IUserAgreementsService _userAgreementsService;
         private readonly IBookingService _bookingService;
         private readonly IMobileOptionsService _mobileOptionsService;
-        private readonly IExternalLauncher _externalLauncher;
+        private readonly IClubContactService _contactService;
         private readonly IGizmoGoDialogService _dialogService;
         private readonly ILocalizationService _localizationService;
         private readonly NavigationService _navigationService;
 
         private CancellationTokenSource? _loadCts;
-        private bool _isLoadingAgreements;
 
         public ClubViewService(
             ClubViewState viewState,
@@ -38,7 +37,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IUserAgreementsService userAgreementsService,
             IBookingService bookingService,
             IMobileOptionsService mobileOptionsService,
-            IExternalLauncher externalLauncher,
+            IClubContactService contactService,
             IGizmoGoDialogService dialogService,
             ILocalizationService localizationService,
             NavigationService navigationService) : base(viewState, logger, serviceProvider)
@@ -47,7 +46,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _userAgreementsService = userAgreementsService;
             _bookingService = bookingService;
             _mobileOptionsService = mobileOptionsService;
-            _externalLauncher = externalLauncher;
+            _contactService = contactService;
             _dialogService = dialogService;
             _localizationService = localizationService;
             _navigationService = navigationService;
@@ -59,10 +58,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             var cts = _loadCts = new CancellationTokenSource();
             ViewState.Details.Reset();
-            ViewState.Agreements.Reset();
-            ViewState.IsClubRulesExpanded = false;
             ViewState.IsNotFound = false;
-            ViewState.IsScheduleExpanded = false;
             RaiseViewStateChanged();
 
             await Task.WhenAll(
@@ -83,32 +79,44 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             _loadCts?.Cancel();
             _loadCts = null;
-            _isLoadingAgreements = false;
-        }
-
-        public void ToggleSchedule()
-        {
-            ViewState.IsScheduleExpanded = !ViewState.IsScheduleExpanded;
-            RaiseViewStateChanged();
         }
 
         /// <summary>
-        /// Opens the system dialer with the club phone.
+        /// Shows the working hours of the week.
         /// </summary>
-        public async Task CallAsync()
+        public async Task ShowScheduleAsync()
         {
-            if (ViewState.Details.Value?.Branch.Phone is not { Length: > 0 } phone)
+            if (ViewState.Details.Value?.Branch is not { } club)
                 return;
 
             try
             {
-                await _externalLauncher.OpenAsync("tel:" + string.Concat(phone.Where(c => !char.IsWhiteSpace(c))));
+                await _dialogService.ShowScheduleSheetAsync(club);
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "Cannot open the dialer.");
+                Logger.LogError(ex, "Cannot show the schedule sheet.");
             }
         }
+
+        public Task CallAsync() =>
+            ViewState.Details.Value?.Branch is { } club ? _contactService.CallAsync(club) : Task.CompletedTask;
+
+        public Task OpenRouteAsync() =>
+            ViewState.Details.Value?.Branch is { } club ? _contactService.OpenRouteAsync(club, ViewState.MapProvider) : Task.CompletedTask;
+
+        public void OpenGallery()
+        {
+            if (ViewState.Details.Value?.Branch.Id is { } id)
+                _navigationService.NavigateTo(NavigationHelper.GetClubGalleryRoute(id), NavigationHelper.InAppNavigation);
+        }
+
+        /// <summary>
+        /// Closes the gallery; a gallery opened directly (without an app history) is replaced with the club page.
+        /// </summary>
+        /// <param name="historyEntryState">History entry state of the current screen.</param>
+        public Task CloseGalleryAsync(int id, string? historyEntryState) =>
+            _navigationService.GoBackOrNavigateAsync(historyEntryState, NavigationHelper.GetClubRoute(id));
 
         /// <summary>
         /// Opens the booking of this club.
@@ -128,35 +136,17 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 _navigationService.NavigateTo(NavigationHelper.GetClubsMapRoute(id), NavigationHelper.InAppNavigation);
         }
 
-        public Task ToggleClubRulesAsync()
+        public async Task ShowClubRulesAsync()
         {
-            ViewState.IsClubRulesExpanded = !ViewState.IsClubRulesExpanded;
-            RaiseViewStateChanged();
-            return ViewState.IsClubRulesExpanded && ViewState.Agreements.Value is null
-                ? LoadClubRulesAsync()
-                : Task.CompletedTask;
-        }
-
-        public async Task LoadClubRulesAsync()
-        {
-            if (_loadCts is not { } cts || _isLoadingAgreements)
-                return;
-
-            _isLoadingAgreements = true;
             try
             {
-                await ViewState.Agreements.LoadAsync(ct => _userAgreementsService.GetAsync(ct)!,
-                    Logger, "club agreements", RaiseViewStateChanged, cts.Token);
+                await _dialogService.ShowClubRulesSheetAsync(_userAgreementsService.GetAsync);
             }
-            finally
+            catch (Exception ex)
             {
-                if (_loadCts == cts)
-                    _isLoadingAgreements = false;
+                Logger.LogError(ex, "Cannot show the club rules sheet.");
             }
         }
-
-        public void OpenPolicy(int id) =>
-            _navigationService.NavigateTo(NavigationHelper.GetProfilePolicyRoute(id), NavigationHelper.InAppNavigation);
 
         /// <summary>
         /// Returns to the previous screen; an entry opened directly (without an app history) opens Home.
@@ -164,7 +154,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         /// <param name="historyEntryState">History entry state of the current screen.</param>
         public Task BackAsync(string? historyEntryState) => _navigationService.GoBackOrNavigateAsync(historyEntryState, NavigationHelper.HomePage);
 
-        // a failure keeps the provider None: the page shows the placeholder instead of the map
+        // a failure keeps the provider None: the page has no map
         private async Task LoadMapOptionsAsync(CancellationToken cancellationToken)
         {
             try

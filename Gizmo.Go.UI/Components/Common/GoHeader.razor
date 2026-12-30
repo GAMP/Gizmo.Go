@@ -10,6 +10,16 @@
             </svg>
         </button>
     }
-    <h1 class="go-header__title">@Title</h1>
+    <h1 class="go-header__title">
+        @if (string.IsNullOrEmpty(ScrolledTitle))
+        {
+            @Title
+        }
+        else
+        {
+            <span class="go-header__title-top">@Title</span>
+            <span class="go-header__title-scrolled">@ScrolledTitle</span>
+        }
+    </h1>
     @Actions
 </header>

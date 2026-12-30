@@ -50,10 +50,4 @@
     border-color: rgba($color-text-on-primary, 0.12);
     background: $color-home-chip;
   }
-
-  &--overlay {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 1;
-  }
 }

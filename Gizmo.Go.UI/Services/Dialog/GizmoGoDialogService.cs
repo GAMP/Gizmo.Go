@@ -1,7 +1,11 @@
 using Gizmo.Client.UI;
+using Gizmo.Go.Core.Models.Agreements;
 using Gizmo.Go.Core.Models.Booking;
+using Gizmo.Go.Core.Models.Branch;
+using Gizmo.Go.Core.Models.News;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Components.Dialog;
+using Gizmo.Go.UI.Components.News;
 using Gizmo.UI;
 using Gizmo.UI.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -69,6 +73,78 @@ namespace Gizmo.Go.UI.Services.Dialog
             };
 
             return ShowDialogAsync<RulesDialog, EmptyComponentResult>(parameters, new DialogDisplayOptions()
+            {
+                Closable = true,
+                CloseOnClick = true
+            }, default, cancellationToken);
+        }
+
+        public Task<AddDialogResult<EmptyComponentResult>> ShowActionSheetAsync(string title, string text, string confirmText, CancellationToken cancellationToken = default)
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                [nameof(ActionSheet.Title)] = title,
+                [nameof(ActionSheet.Text)] = text,
+                [nameof(ActionSheet.ConfirmText)] = confirmText
+            };
+
+            return ShowDialogAsync<ActionSheet, EmptyComponentResult>(parameters, new DialogDisplayOptions()
+            {
+                Closable = true,
+                CloseOnClick = true
+            }, default, cancellationToken);
+        }
+
+        public Task<AddDialogResult<CitySheetResult>> ShowCitySheetAsync(IReadOnlyList<string> cities, string? selectedCity, CancellationToken cancellationToken = default)
+        {
+            var parameters = new Dictionary<string, object> { [nameof(CitySheet.Cities)] = cities };
+
+            if (selectedCity is not null)
+                parameters[nameof(CitySheet.SelectedCity)] = selectedCity;
+
+            return ShowDialogAsync<CitySheet, CitySheetResult>(parameters, new DialogDisplayOptions()
+            {
+                Closable = true,
+                CloseOnClick = true
+            }, default, cancellationToken);
+        }
+
+        public Task<AddDialogResult<EmptyComponentResult>> ShowNewsSheetAsync(int newsId, NewsItem? initialNews,
+            Func<CancellationToken, Task<IReadOnlyList<NewsItem>>> loadNews, CancellationToken cancellationToken = default)
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                [nameof(NewsSheet.NewsId)] = newsId,
+                [nameof(NewsSheet.LoadNews)] = loadNews
+            };
+
+            if (initialNews is not null)
+                parameters[nameof(NewsSheet.InitialNews)] = initialNews;
+
+            return ShowDialogAsync<NewsSheet, EmptyComponentResult>(parameters, new DialogDisplayOptions()
+            {
+                Closable = true,
+                CloseOnClick = true
+            }, default, cancellationToken);
+        }
+
+        public Task<AddDialogResult<EmptyComponentResult>> ShowScheduleSheetAsync(Branch club, CancellationToken cancellationToken = default)
+        {
+            var parameters = new Dictionary<string, object> { [nameof(ScheduleSheet.Club)] = club };
+
+            return ShowDialogAsync<ScheduleSheet, EmptyComponentResult>(parameters, new DialogDisplayOptions()
+            {
+                Closable = true,
+                CloseOnClick = true
+            }, default, cancellationToken);
+        }
+
+        public Task<AddDialogResult<EmptyComponentResult>> ShowClubRulesSheetAsync(
+            Func<CancellationToken, Task<IReadOnlyList<UserAgreement>>> loadAgreements, CancellationToken cancellationToken = default)
+        {
+            var parameters = new Dictionary<string, object> { [nameof(ClubRulesSheet.LoadAgreements)] = loadAgreements };
+
+            return ShowDialogAsync<ClubRulesSheet, EmptyComponentResult>(parameters, new DialogDisplayOptions()
             {
                 Closable = true,
                 CloseOnClick = true

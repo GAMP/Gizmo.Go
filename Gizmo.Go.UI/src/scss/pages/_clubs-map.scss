@@ -1,192 +1,287 @@
-@use '../themes/default/theme' as *;
+// ============================================
+// Clubs map: the map fills the screen between the header and the search panel.
+// ============================================
+@use '../themes/default/roles' as *;
 
-// Clubs map: header, city and search row, the map with the bottom club card, the search results.
+$clubs-panel-height: calc(86px + env(safe-area-inset-bottom, 0px));
+
 .page-clubs-map {
-  position: relative;
-  min-height: 100dvh;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
 
-  .clubs-map__header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 38px;
-    padding: 24px 56px $spacing-md;
+  &__message {
+    padding: 12px 16px;
   }
 
-  .clubs-map__title {
-    margin: 0;
-    min-width: 0;
-    font-family: 'Rubik', $font-family-heading;
-    font-size: 17px;
-    font-weight: $font-weight-bold;
-    line-height: 25.5px;
-    letter-spacing: -0.17px;
-    @include text-truncate;
+  &__skeleton {
+    height: 320px;
   }
 
-  .clubs-map__header-button {
-    @include flex-center;
-    position: absolute;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 1px solid rgba($color-text-on-primary, 0.12);
-    border-radius: $radius-full;
-    background: $color-home-chip;
-    color: $color-text-on-primary;
-    cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
-
-    &--back {
-      left: $spacing-md;
-    }
-
-    &--close {
-      right: $spacing-md;
-    }
-  }
-
-  .clubs-map__filters {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 0 $spacing-md $spacing-md;
-  }
-
-  .clubs-map__search {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .clubs-map__search-icon {
-    position: absolute;
-    left: 12px;
-    color: $color-home-text-muted;
-    pointer-events: none;
-  }
-
-  .clubs-map__search-input {
-    width: 100%;
-    height: 44px;
-    padding: 0 40px;
-    border: 1px solid $color-home-card-border;
-    border-radius: 12px;
-    background: $color-home-card;
-    color: $color-text-on-primary;
-    font-family: 'Noto Sans', $font-family-base;
-    font-size: 14px;
-    outline: none;
-    appearance: none;
-
-    &::placeholder {
-      color: $color-home-text-muted;
-    }
-
-    &:focus {
-      border-color: rgba($color-welcome-accent-mid, 0.5);
-    }
-
-    // the clear button replaces the native one
-    &::-webkit-search-cancel-button {
-      display: none;
-    }
-  }
-
-  .clubs-map__search-clear {
-    @include flex-center;
-    position: absolute;
-    right: 8px;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border: none;
-    border-radius: $radius-full;
-    background: transparent;
-    color: $color-home-text-secondary;
-    cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .clubs-map__message {
-    padding: 0 $spacing-md;
-  }
-
-  // the map fills the rest of the screen
-  .clubs-map__map {
+  &__map {
     position: relative;
     flex: 1;
-    min-height: 320px;
+    min-height: 0;
+  }
 
-    // the search mode hides the map but keeps its size: the provider map is not created again and keeps the camera
-    &--hidden {
-      position: absolute;
-      inset: 0;
-      visibility: hidden;
-      pointer-events: none;
+  &__all {
+    @include go-type-caption;
+    @include go-focus-ring;
+
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--go-surface);
+    color: var(--go-text);
+    cursor: pointer;
+  }
+
+  // the provider notice stays visible under the card
+  &__card {
+    margin-bottom: 8px;
+
+    .club-state {
+      @include go-type-small(500);
+
+      line-height: 20px;
     }
   }
 
-  // bottom sheet with the card of the selected club
-  .clubs-map__card {
-    position: absolute;
-    left: $spacing-md;
-    right: $spacing-md;
-    bottom: $spacing-md;
-    z-index: 3;
-    border-radius: 16px;
-    background: $color-home-dialog;
-    box-shadow: 0 8px 24px rgba($color-home-shadow, 0.5);
+  // the only club: there is no panel under the map
+  &__map:last-child {
+    margin-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  .clubs-map__results {
+  &__slot {
+    position: relative;
+    flex-shrink: 0;
+    height: $clubs-panel-height;
+  }
+}
+
+.clubs-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 16px 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--go-sheet);
+  color: var(--go-text);
+
+  &--open {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 51;
+    height: min(528px, calc(100dvh - 76px));
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  &__search {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  &__field {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 44px;
+    padding-inline-start: 8px;
+    border: 1px solid var(--go-field);
+    border-radius: 12px;
+    background: var(--go-field);
+
+    &:focus-within {
+      border-color: var(--go-action);
+    }
+
+    > svg {
+      flex-shrink: 0;
+      color: var(--go-text-secondary);
+    }
+  }
+
+  &__chip {
+    @include go-type-caption;
+    @include go-focus-ring;
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    max-width: 50%;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 9px;
+    background: var(--go-chip);
+    color: var(--go-action);
+    cursor: pointer;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // 16 px: a smaller text makes iOS zoom the page into the field
+  &__input {
+    @include go-type-body;
+
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--go-text);
+    caret-color: var(--go-action);
+
+    &::placeholder {
+      color: var(--go-text-secondary);
+      opacity: 1;
+    }
+  }
+
+  &__clear,
+  &__filter {
+    @include go-focus-ring;
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--go-text-secondary);
+    cursor: pointer;
+  }
+
+  &__filter {
+    background: var(--go-field);
+    color: var(--go-text);
+
+    &--open {
+      background: var(--go-accent-muted);
+      color: var(--go-on-accent-muted);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-height: 0;
+    padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+  }
+
+  &__status {
+    @include go-type-caption;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--go-text-secondary);
+  }
+
+  &__dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--go-action);
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+  }
+
+  &__result {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 84px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--go-surface);
+    color: var(--go-text);
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    > svg {
+      flex-shrink: 0;
+      color: var(--go-text-disabled);
+    }
+  }
+
+  &__result-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__result-name {
+    @include go-type-body;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__result-address {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  &__empty {
+    @include go-type-body;
+
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 0 $spacing-md $spacing-xl;
+    padding-top: 12px;
+    overflow-wrap: anywhere;
+
+    p {
+      margin: 0;
+    }
   }
 
-  .clubs-map__found {
-    font-size: 13px;
-    line-height: 16px;
-    color: $color-home-text-secondary;
-  }
-
-  .clubs-map__empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: $spacing-sm;
-    padding: $spacing-xl $spacing-lg;
-    text-align: center;
-    color: $color-home-text-muted;
-  }
-
-  // search icon with a cross on a tinted square
-  .clubs-map__empty-icon {
-    @include flex-center;
-    width: 64px;
-    height: 64px;
-    margin-bottom: $spacing-sm;
-    border-radius: 20px;
-    background: rgba($color-welcome-btn-primary, 0.14);
-    color: $color-welcome-accent;
-  }
-
-  .clubs-map__empty-title {
-    margin: 0;
-    font-family: 'Rubik', $font-family-heading;
-    font-size: 16px;
-    font-weight: $font-weight-bold;
-    color: $color-text-on-primary;
-  }
-
-  .clubs-map__empty-text {
-    margin: 0;
-    font-size: 13px;
-    line-height: 18px;
+  &__empty-title {
+    @include go-type-heading;
   }
 }

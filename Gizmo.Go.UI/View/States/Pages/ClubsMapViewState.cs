@@ -45,9 +45,16 @@ namespace Gizmo.Go.UI.View.States.Pages
         public int? SelectedClubId { get; internal set; }
 
         /// <summary>
-        /// Gets the club the camera centers on when the map is created.
+        /// Gets the club the camera centers on instead of showing all the points.
         /// </summary>
         public int? FocusClubId { get; internal set; }
+
+        /// <summary>
+        /// Gets the number of the last request to move the camera to the focused club or to all the points.
+        /// </summary>
+        public int CameraRequest { get; internal set; }
+
+        public ClubsMapPanel Panel { get; internal set; }
 
         public DeviceLocationState LocationState { get; internal set; }
 
@@ -72,13 +79,13 @@ namespace Gizmo.Go.UI.View.States.Pages
             : (Clubs.Value ?? []).Where(club => string.Equals(club.City?.Trim(), city, StringComparison.OrdinalIgnoreCase)).ToList();
 
         /// <summary>
-        /// Gets whether the result list replaces the map.
+        /// Gets whether the results do not follow the input text yet.
         /// </summary>
-        public bool IsSearchMode => AppliedSearchText.Length > 0;
+        public bool IsSearchPending => SearchText.Trim() != AppliedSearchText;
 
         /// <summary>
         /// Gets the clubs of the selected city whose name or address contains the search text (case-insensitive); clubs without
-        /// a point are included.
+        /// a point are included. Without a text these are all the clubs of the city.
         /// </summary>
         public IReadOnlyList<Branch> SearchResults => ShownClubs
             .Where(club => club.Name.Contains(AppliedSearchText, StringComparison.CurrentCultureIgnoreCase)
@@ -90,8 +97,36 @@ namespace Gizmo.Go.UI.View.States.Pages
         /// </summary>
         public IReadOnlyList<ClubMapMarker> Markers => ShownClubs
             .Where(GeoHelper.HasPoint)
-            .Select(club => new ClubMapMarker(club.Id, club.Latitude, club.Longitude, club.Name, BranchScheduleHelper.IsOpen(club, DateTime.UtcNow)))
+            .Select(ClubMapMarker.Create)
             .ToList();
+
+        /// <summary>
+        /// Gets the city points of a distant zoom; empty while a city is selected and when there is only one point. A club
+        /// without a city is a point of its own.
+        /// </summary>
+        public IReadOnlyList<ClubMapCity> CityPoints
+        {
+            get
+            {
+                if (SelectedCity is not null)
+                    return [];
+
+                var points = (Clubs.Value ?? [])
+                    .Where(GeoHelper.HasPoint)
+                    .GroupBy(club => string.IsNullOrWhiteSpace(club.City) ? $"#{club.Id}" : club.City.Trim(), StringComparer.OrdinalIgnoreCase)
+                    .Select(group =>
+                    {
+                        var first = group.First();
+                        var label = string.IsNullOrWhiteSpace(first.City) ? first.Name : first.City.Trim();
+                        var count = group.Count();
+
+                        return new ClubMapCity(label, group.Average(club => club.Latitude), group.Average(club => club.Longitude), count, count == 1 ? first.Id : null);
+                    })
+                    .ToList();
+
+                return points.Count > 1 ? points : [];
+            }
+        }
 
         /// <summary>
         /// Gets the club of the open card; null when none is selected.

@@ -512,10 +512,10 @@
     <value>Προφίλ</value>
   </data>
   <data name="GO_HOME_MAIN_BALANCE" xml:space="preserve">
-    <value>Κύριο υπόλοιπο</value>
+    <value>Υπόλοιπο δικτύου</value>
   </data>
   <data name="GO_HOME_BONUSES" xml:space="preserve">
-    <value>Μπόνους</value>
+    <value>Πόντοι</value>
   </data>
   <data name="GO_HOME_TOP_UP" xml:space="preserve">
     <value>Ανανέωση</value>
@@ -534,9 +534,6 @@
   </data>
   <data name="GO_HOME_RESERVATION_NOT_CONFIRMED" xml:space="preserve">
     <value>Μη επιβεβαιωμένη</value>
-  </data>
-  <data name="GO_HOME_OPEN_RESERVATION" xml:space="preserve">
-    <value>Άνοιγμα κράτησης</value>
   </data>
   <data name="GO_HOME_TODAY" xml:space="preserve">
     <value>Σήμερα</value>
@@ -665,16 +662,10 @@
     <value>Η κράτηση δεν μπορεί πλέον να ακυρωθεί</value>
   </data>
   <data name="GO_HOME_NEWS_ALL_CLUBS" xml:space="preserve">
-    <value>Όλα τα κλαμπ</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS" xml:space="preserve">
-    <value>Όλα τα νέα</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS_TEXT" xml:space="preserve">
-    <value>Ανοίξτε την πλήρη λίστα ειδήσεων</value>
+    <value>Όλο το δίκτυο</value>
   </data>
   <data name="GO_HOME_QUICK_CLUBS_MAP" xml:space="preserve">
-    <value>Κλαμπ στον χάρτη</value>
+    <value>Στον χάρτη</value>
   </data>
   <data name="GO_HOME_QUICK_RESERVATIONS" xml:space="preserve">
     <value>Οι κρατήσεις μου</value>
@@ -692,10 +683,7 @@
     <value>Κλειστό</value>
   </data>
   <data name="GO_HOME_CLUB_AROUND_THE_CLOCK" xml:space="preserve">
-    <value>Όλο το 24ωρο • 24/7</value>
-  </data>
-  <data name="GO_HOME_CLUB_BOOK" xml:space="preserve">
-    <value>Κράτηση</value>
+    <value>Όλο το 24ωρο</value>
   </data>
   <data name="GO_HOME_NO_CLUBS" xml:space="preserve">
     <value>Δεν βρέθηκαν κλαμπ</value>
@@ -704,13 +692,10 @@
     <value>Όλες οι πόλεις</value>
   </data>
   <data name="GO_NEWS_PAGE_TITLE" xml:space="preserve">
-    <value>Νέα</value>
+    <value>Νέα του κλαμπ</value>
   </data>
   <data name="GO_NEWS_NOT_FOUND" xml:space="preserve">
     <value>Η είδηση δεν βρέθηκε.</value>
-  </data>
-  <data name="GO_NEWS_EMPTY" xml:space="preserve">
-    <value>Δεν υπάρχουν ειδήσεις ακόμα.</value>
   </data>
   <data name="GO_LADDER_INFO_TITLE" xml:space="preserve">
     <value>Πώς λειτουργεί το Ladder</value>
@@ -856,23 +841,11 @@
   <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
     <value>Επόμενη φωτογραφία</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>Δεν υπάρχουν δεδομένα</value>
-  </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
-    <value>Κλαμπ</value>
-  </data>
-  <data name="GO_CLUB_ADDRESS" xml:space="preserve">
-    <value>Διεύθυνση</value>
+    <value>Σχετικά με το κλαμπ</value>
   </data>
   <data name="GO_CLUB_HOURS" xml:space="preserve">
     <value>Ωράριο λειτουργίας</value>
-  </data>
-  <data name="GO_CLUB_CONTACTS" xml:space="preserve">
-    <value>Επικοινωνία</value>
-  </data>
-  <data name="GO_CLUB_PRICES" xml:space="preserve">
-    <value>Τιμές</value>
   </data>
   <data name="GO_CLUB_RULES" xml:space="preserve">
     <value>Κανόνες</value>
@@ -880,17 +853,11 @@
   <data name="GO_CLUB_PRICE_LIST" xml:space="preserve">
     <value>Τιμοκατάλογος</value>
   </data>
-  <data name="GO_CLUB_MORE" xml:space="preserve">
-    <value>Περισσότερα</value>
-  </data>
   <data name="GO_CLUB_RULES_CLUB" xml:space="preserve">
     <value>Κανόνες του κλαμπ</value>
   </data>
   <data name="GO_CLUB_RULES_BOOKING" xml:space="preserve">
     <value>Κανόνες κράτησης</value>
-  </data>
-  <data name="GO_CLUB_TAP_TO_CALL" xml:space="preserve">
-    <value>Πατήστε για κλήση</value>
   </data>
   <data name="GO_CLUB_CLOSED" xml:space="preserve">
     <value>Κλειστό</value>
@@ -901,23 +868,8 @@
   <data name="GO_CLUB_NOT_FOUND" xml:space="preserve">
     <value>Το κλαμπ δεν βρέθηκε</value>
   </data>
-  <data name="GO_CLUB_TODAY" xml:space="preserve">
-    <value>Σήμερα — {0}</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS_COUNT" xml:space="preserve">
-    <value>{0} υπολογιστές ελεύθεροι</value>
-  </data>
   <data name="GO_CLUB_PRICE_FROM_HOUR" xml:space="preserve">
     <value>από {0}/ώρα</value>
-  </data>
-  <data name="GO_CLUB_PRICE_FROM" xml:space="preserve">
-    <value>από</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR" xml:space="preserve">
-    <value>/ώρα</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR_SHORT" xml:space="preserve">
-    <value>/ώρα</value>
   </data>
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Κράτηση</value>
@@ -1364,16 +1316,13 @@
     <value>Κλαμπ στον χάρτη</value>
   </data>
   <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
-    <value>Όνομα κλαμπ ή διεύθυνση</value>
-  </data>
-  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
-    <value>Βρέθηκαν: {0}</value>
+    <value>Όνομα ή διεύθυνση</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
     <value>Δεν βρέθηκαν κλαμπ</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
-    <value>Δοκιμάστε να αλλάξετε την αναζήτηση ή να επιλέξετε άλλη πόλη.</value>
+    <value>Δεν βρέθηκε τίποτα για «{0}». Δοκιμάστε να αλλάξετε την αναζήτηση.</value>
   </data>
   <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
     <value>Δεν ήταν δυνατή η φόρτωση του χάρτη</value>
@@ -1398,12 +1347,6 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} χλμ.</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
-    <value>Σύνολο συσκευών</value>
-  </data>
-  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
-    <value>Διαθέσιμες συσκευές</value>
   </data>
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Φόρτωση κανόνων…</value>
@@ -1593,5 +1536,77 @@
   </data>
   <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
     <value>Για να μπείτε στην εφαρμογή, εισαγάγετε τη διεύθυνση email σας.</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_ONE" xml:space="preserve">
+    <value>{0} κλαμπ</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_FEW" xml:space="preserve">
+    <value>{0} κλαμπ</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_MANY" xml:space="preserve">
+    <value>{0} κλαμπ</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ALL" xml:space="preserve">
+    <value>Όλα: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SINGLE_TITLE" xml:space="preserve">
+    <value>Το κλαμπ στον χάρτη</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_CLEAR" xml:space="preserve">
+    <value>Καθαρισμός</value>
+  </data>
+  <data name="GO_CLUBS_MAP_UPDATING" xml:space="preserve">
+    <value>Ενημέρωση αποτελεσμάτων…</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_CITY_TEXT" xml:space="preserve">
+    <value>Δεν βρέθηκε τίποτα για «{0}» στην επιλεγμένη πόλη. Ελέγξτε τις άλλες πόλεις.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_ALL_CITIES" xml:space="preserve">
+    <value>Αναζήτηση σε όλες τις πόλεις</value>
+  </data>
+  <data name="GO_CLUB_CALL" xml:space="preserve">
+    <value>Κλήση</value>
+  </data>
+  <data name="GO_CLUB_CALL_TITLE" xml:space="preserve">
+    <value>Κλήση στο κλαμπ;</value>
+  </data>
+  <data name="GO_CLUB_ROUTE" xml:space="preserve">
+    <value>Διαδρομή</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_TITLE" xml:space="preserve">
+    <value>Άνοιγμα των Χαρτών Google;</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_BUTTON" xml:space="preserve">
+    <value>Άνοιγμα στους Χάρτες Google</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_TITLE" xml:space="preserve">
+    <value>Άνοιγμα των Χαρτών Yandex;</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_BUTTON" xml:space="preserve">
+    <value>Άνοιγμα στους Χάρτες Yandex</value>
+  </data>
+  <data name="GO_CLUB_GALLERY_OPEN" xml:space="preserve">
+    <value>Όλες οι φωτογραφίες</value>
+  </data>
+  <data name="GO_HOME_CITY_TITLE" xml:space="preserve">
+    <value>Πόλη</value>
+  </data>
+  <data name="GO_NEWS_PREVIOUS" xml:space="preserve">
+    <value>Προηγούμενο νέο</value>
+  </data>
+  <data name="GO_NEWS_NEXT" xml:space="preserve">
+    <value>Επόμενο νέο</value>
+  </data>
+  <data name="GO_RULES_SECTION_TIME" xml:space="preserve">
+    <value>Ώρα και θέσεις</value>
+  </data>
+  <data name="GO_RULES_SECTION_PAYMENT" xml:space="preserve">
+    <value>Πληρωμή</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="GO_SHEET_RESIZE" xml:space="preserve">
+    <value>Αλλαγή ύψους πίνακα</value>
   </data>
 </root>

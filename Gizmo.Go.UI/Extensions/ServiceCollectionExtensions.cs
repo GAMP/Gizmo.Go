@@ -29,6 +29,7 @@ namespace Gizmo.Go.UI.Extensions
             services.AddSingleton<IDeviceLocationService, DeviceLocationService>();
             services.AddSingleton<IUserNotificationsService, UserNotificationsService>();
             services.AddSingleton<IPaymentSessionService, PaymentSessionService>();
+            services.AddSingleton<IClubContactService, ClubContactService>();
 
             services.AddSingleton<GizmoGoNotificationsService>();
             services.AddSingleton<IGizmoGoNotificationsService>(sp => sp.GetRequiredService<GizmoGoNotificationsService>());

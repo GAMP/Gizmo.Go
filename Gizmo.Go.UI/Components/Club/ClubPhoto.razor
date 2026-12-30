@@ -1,0 +1,10 @@
+<span class="club-photo">
+    @if (Url is { Length: > 0 } url && url != _failedUrl)
+    {
+        <img @key="url" class="club-photo__image" src="@url" alt="" loading="lazy" @onerror="() => _failedUrl = url" />
+    }
+    else
+    {
+        <GoIcon Kind="GoIconKind.Computer" Size="24" />
+    }
+</span>

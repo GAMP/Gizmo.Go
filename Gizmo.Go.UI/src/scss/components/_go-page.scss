@@ -194,6 +194,10 @@
     margin-bottom: 12px;
   }
 
+  &__part + &__part {
+    margin-top: 24px;
+  }
+
   ul,
   ol {
     margin-bottom: 12px;

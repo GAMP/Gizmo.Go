@@ -512,10 +512,10 @@
     <value>Profile</value>
   </data>
   <data name="GO_HOME_MAIN_BALANCE" xml:space="preserve">
-    <value>Main balance</value>
+    <value>Network balance</value>
   </data>
   <data name="GO_HOME_BONUSES" xml:space="preserve">
-    <value>Bonuses</value>
+    <value>Points</value>
   </data>
   <data name="GO_HOME_TOP_UP" xml:space="preserve">
     <value>Top up</value>
@@ -534,9 +534,6 @@
   </data>
   <data name="GO_HOME_RESERVATION_NOT_CONFIRMED" xml:space="preserve">
     <value>Not confirmed</value>
-  </data>
-  <data name="GO_HOME_OPEN_RESERVATION" xml:space="preserve">
-    <value>Open reservation</value>
   </data>
   <data name="GO_HOME_TODAY" xml:space="preserve">
     <value>Today</value>
@@ -665,16 +662,10 @@
     <value>The reservation can no longer be canceled</value>
   </data>
   <data name="GO_HOME_NEWS_ALL_CLUBS" xml:space="preserve">
-    <value>All clubs</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS" xml:space="preserve">
-    <value>All news</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS_TEXT" xml:space="preserve">
-    <value>Open the full list of news</value>
+    <value>The whole network</value>
   </data>
   <data name="GO_HOME_QUICK_CLUBS_MAP" xml:space="preserve">
-    <value>Clubs on the map</value>
+    <value>On the map</value>
   </data>
   <data name="GO_HOME_QUICK_RESERVATIONS" xml:space="preserve">
     <value>My reservations</value>
@@ -692,10 +683,7 @@
     <value>Closed</value>
   </data>
   <data name="GO_HOME_CLUB_AROUND_THE_CLOCK" xml:space="preserve">
-    <value>Around the clock • 24/7</value>
-  </data>
-  <data name="GO_HOME_CLUB_BOOK" xml:space="preserve">
-    <value>Book</value>
+    <value>Around the clock</value>
   </data>
   <data name="GO_HOME_NO_CLUBS" xml:space="preserve">
     <value>No clubs found</value>
@@ -704,13 +692,10 @@
     <value>All cities</value>
   </data>
   <data name="GO_NEWS_PAGE_TITLE" xml:space="preserve">
-    <value>News</value>
+    <value>Club news</value>
   </data>
   <data name="GO_NEWS_NOT_FOUND" xml:space="preserve">
     <value>The news was not found.</value>
-  </data>
-  <data name="GO_NEWS_EMPTY" xml:space="preserve">
-    <value>No news yet.</value>
   </data>
   <data name="GO_LADDER_INFO_TITLE" xml:space="preserve">
     <value>How Ladder works</value>
@@ -856,23 +841,11 @@
   <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
     <value>Next photo</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>No data</value>
-  </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
-    <value>Club</value>
-  </data>
-  <data name="GO_CLUB_ADDRESS" xml:space="preserve">
-    <value>Address</value>
+    <value>About the club</value>
   </data>
   <data name="GO_CLUB_HOURS" xml:space="preserve">
     <value>Working hours</value>
-  </data>
-  <data name="GO_CLUB_CONTACTS" xml:space="preserve">
-    <value>Contacts</value>
-  </data>
-  <data name="GO_CLUB_PRICES" xml:space="preserve">
-    <value>Prices</value>
   </data>
   <data name="GO_CLUB_RULES" xml:space="preserve">
     <value>Rules</value>
@@ -880,17 +853,11 @@
   <data name="GO_CLUB_PRICE_LIST" xml:space="preserve">
     <value>Price list</value>
   </data>
-  <data name="GO_CLUB_MORE" xml:space="preserve">
-    <value>More</value>
-  </data>
   <data name="GO_CLUB_RULES_CLUB" xml:space="preserve">
     <value>Club rules</value>
   </data>
   <data name="GO_CLUB_RULES_BOOKING" xml:space="preserve">
     <value>Booking rules</value>
-  </data>
-  <data name="GO_CLUB_TAP_TO_CALL" xml:space="preserve">
-    <value>Tap to call</value>
   </data>
   <data name="GO_CLUB_CLOSED" xml:space="preserve">
     <value>Closed</value>
@@ -901,23 +868,8 @@
   <data name="GO_CLUB_NOT_FOUND" xml:space="preserve">
     <value>Club not found</value>
   </data>
-  <data name="GO_CLUB_TODAY" xml:space="preserve">
-    <value>Today — {0}</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS_COUNT" xml:space="preserve">
-    <value>{0} PCs free</value>
-  </data>
   <data name="GO_CLUB_PRICE_FROM_HOUR" xml:space="preserve">
     <value>from {0}/h</value>
-  </data>
-  <data name="GO_CLUB_PRICE_FROM" xml:space="preserve">
-    <value>from</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR" xml:space="preserve">
-    <value>/hour</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR_SHORT" xml:space="preserve">
-    <value>/h</value>
   </data>
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Booking</value>
@@ -1364,16 +1316,13 @@
     <value>Clubs on the map</value>
   </data>
   <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
-    <value>Club name or address</value>
-  </data>
-  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
-    <value>Found: {0}</value>
+    <value>Name or address</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
     <value>No clubs found</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
-    <value>Try changing the search or choosing another city.</value>
+    <value>Nothing matches “{0}”. Try changing the search.</value>
   </data>
   <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
     <value>Could not load the map</value>
@@ -1398,12 +1347,6 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} km</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
-    <value>Total devices</value>
-  </data>
-  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
-    <value>Free devices</value>
   </data>
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Loading rules…</value>
@@ -1593,5 +1536,77 @@
   </data>
   <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
     <value>To use the app, enter your email address.</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_ONE" xml:space="preserve">
+    <value>{0} club</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_FEW" xml:space="preserve">
+    <value>{0} clubs</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_MANY" xml:space="preserve">
+    <value>{0} clubs</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ALL" xml:space="preserve">
+    <value>All {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SINGLE_TITLE" xml:space="preserve">
+    <value>Club on the map</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_CLEAR" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="GO_CLUBS_MAP_UPDATING" xml:space="preserve">
+    <value>Updating the results…</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_CITY_TEXT" xml:space="preserve">
+    <value>Nothing matches “{0}” in the selected city. Check the other cities.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_ALL_CITIES" xml:space="preserve">
+    <value>Search in all cities</value>
+  </data>
+  <data name="GO_CLUB_CALL" xml:space="preserve">
+    <value>Call</value>
+  </data>
+  <data name="GO_CLUB_CALL_TITLE" xml:space="preserve">
+    <value>Call the club?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE" xml:space="preserve">
+    <value>Route</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_TITLE" xml:space="preserve">
+    <value>Open Google Maps?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_BUTTON" xml:space="preserve">
+    <value>Open in Google Maps</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_TITLE" xml:space="preserve">
+    <value>Open Yandex Maps?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_BUTTON" xml:space="preserve">
+    <value>Open in Yandex Maps</value>
+  </data>
+  <data name="GO_CLUB_GALLERY_OPEN" xml:space="preserve">
+    <value>All photos</value>
+  </data>
+  <data name="GO_HOME_CITY_TITLE" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="GO_NEWS_PREVIOUS" xml:space="preserve">
+    <value>Previous news</value>
+  </data>
+  <data name="GO_NEWS_NEXT" xml:space="preserve">
+    <value>Next news</value>
+  </data>
+  <data name="GO_RULES_SECTION_TIME" xml:space="preserve">
+    <value>Time and seats</value>
+  </data>
+  <data name="GO_RULES_SECTION_PAYMENT" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
+    <value>Cancellation</value>
+  </data>
+  <data name="GO_SHEET_RESIZE" xml:space="preserve">
+    <value>Change the height of the panel</value>
   </data>
 </root>

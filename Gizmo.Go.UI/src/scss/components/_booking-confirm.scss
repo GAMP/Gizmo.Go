@@ -428,3 +428,61 @@
     color: $color-text-on-primary;
   }
 }
+
+// Rules row: icon box, title, chevron.
+.club-page {
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 12px $spacing-md;
+    box-sizing: border-box;
+    border: 1px solid $color-home-card-border;
+    border-radius: 12px;
+    background: $color-home-card;
+    color: $color-text-on-primary;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+
+    & + & {
+      margin-top: 1px;
+    }
+  }
+
+  &__row-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba($color-text-on-primary, 0.06);
+    color: rgba($color-text-on-primary, 0.50);
+  }
+
+  &__row-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__row-title {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: -0.08px;
+    overflow-wrap: anywhere;
+  }
+
+  &__row-chevron {
+    flex-shrink: 0;
+    color: rgba($color-text-on-primary, 0.30);
+  }
+}

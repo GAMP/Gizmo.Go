@@ -33,6 +33,15 @@
   --go-success: #60d29d;
   --go-points: #ffb13e;
 
+  // blocks with their own colour
+  --go-news: #1d3147;
+  --go-news-border: #365674;
+  --go-chip: #243e54;
+  --go-avatar-ring: rgba(255, 255, 255, 0.12);
+  --go-map-marker: #191d21;
+  --go-map-marker-open: #1b2a26;
+  --go-map-city: #151b21;
+
   // shade over a photo: keeps the text at the top left readable and ends in the canvas colour
   --go-photo-shade:
     linear-gradient(180deg, rgba(16, 19, 22, 0.24) 0%, rgba(16, 19, 22, 0) 34%, rgba(16, 19, 22, 0.26) 60%, rgb(16, 19, 22) 100%),

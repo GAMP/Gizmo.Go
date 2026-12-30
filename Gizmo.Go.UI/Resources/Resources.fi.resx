@@ -512,10 +512,10 @@
     <value>Profiili</value>
   </data>
   <data name="GO_HOME_MAIN_BALANCE" xml:space="preserve">
-    <value>Pääsaldo</value>
+    <value>Verkoston saldo</value>
   </data>
   <data name="GO_HOME_BONUSES" xml:space="preserve">
-    <value>Bonukset</value>
+    <value>Pisteet</value>
   </data>
   <data name="GO_HOME_TOP_UP" xml:space="preserve">
     <value>Lisää saldoa</value>
@@ -534,9 +534,6 @@
   </data>
   <data name="GO_HOME_RESERVATION_NOT_CONFIRMED" xml:space="preserve">
     <value>Ei vahvistettu</value>
-  </data>
-  <data name="GO_HOME_OPEN_RESERVATION" xml:space="preserve">
-    <value>Avaa varaus</value>
   </data>
   <data name="GO_HOME_TODAY" xml:space="preserve">
     <value>Tänään</value>
@@ -665,16 +662,10 @@
     <value>Varausta ei voi enää perua</value>
   </data>
   <data name="GO_HOME_NEWS_ALL_CLUBS" xml:space="preserve">
-    <value>Kaikki kerhot</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS" xml:space="preserve">
-    <value>Kaikki uutiset</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS_TEXT" xml:space="preserve">
-    <value>Avaa koko uutislista</value>
+    <value>Koko verkosto</value>
   </data>
   <data name="GO_HOME_QUICK_CLUBS_MAP" xml:space="preserve">
-    <value>Kerhot kartalla</value>
+    <value>Kartalla</value>
   </data>
   <data name="GO_HOME_QUICK_RESERVATIONS" xml:space="preserve">
     <value>Omat varaukset</value>
@@ -692,10 +683,7 @@
     <value>Kiinni</value>
   </data>
   <data name="GO_HOME_CLUB_AROUND_THE_CLOCK" xml:space="preserve">
-    <value>Ympäri vuorokauden • 24/7</value>
-  </data>
-  <data name="GO_HOME_CLUB_BOOK" xml:space="preserve">
-    <value>Varaa</value>
+    <value>Ympäri vuorokauden</value>
   </data>
   <data name="GO_HOME_NO_CLUBS" xml:space="preserve">
     <value>Kerhoja ei löytynyt</value>
@@ -704,13 +692,10 @@
     <value>Kaikki kaupungit</value>
   </data>
   <data name="GO_NEWS_PAGE_TITLE" xml:space="preserve">
-    <value>Uutiset</value>
+    <value>Klubin uutiset</value>
   </data>
   <data name="GO_NEWS_NOT_FOUND" xml:space="preserve">
     <value>Uutista ei löytynyt.</value>
-  </data>
-  <data name="GO_NEWS_EMPTY" xml:space="preserve">
-    <value>Ei vielä uutisia.</value>
   </data>
   <data name="GO_LADDER_INFO_TITLE" xml:space="preserve">
     <value>Näin Ladder toimii</value>
@@ -856,23 +841,11 @@
   <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
     <value>Seuraava kuva</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>Ei tietoja</value>
-  </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
-    <value>Klubi</value>
-  </data>
-  <data name="GO_CLUB_ADDRESS" xml:space="preserve">
-    <value>Osoite</value>
+    <value>Tietoa klubista</value>
   </data>
   <data name="GO_CLUB_HOURS" xml:space="preserve">
     <value>Aukioloajat</value>
-  </data>
-  <data name="GO_CLUB_CONTACTS" xml:space="preserve">
-    <value>Yhteystiedot</value>
-  </data>
-  <data name="GO_CLUB_PRICES" xml:space="preserve">
-    <value>Hinnat</value>
   </data>
   <data name="GO_CLUB_RULES" xml:space="preserve">
     <value>Säännöt</value>
@@ -880,17 +853,11 @@
   <data name="GO_CLUB_PRICE_LIST" xml:space="preserve">
     <value>Hinnasto</value>
   </data>
-  <data name="GO_CLUB_MORE" xml:space="preserve">
-    <value>Lisää</value>
-  </data>
   <data name="GO_CLUB_RULES_CLUB" xml:space="preserve">
     <value>Klubin säännöt</value>
   </data>
   <data name="GO_CLUB_RULES_BOOKING" xml:space="preserve">
     <value>Varaussäännöt</value>
-  </data>
-  <data name="GO_CLUB_TAP_TO_CALL" xml:space="preserve">
-    <value>Soita napauttamalla</value>
   </data>
   <data name="GO_CLUB_CLOSED" xml:space="preserve">
     <value>Suljettu</value>
@@ -901,23 +868,8 @@
   <data name="GO_CLUB_NOT_FOUND" xml:space="preserve">
     <value>Klubia ei löytynyt</value>
   </data>
-  <data name="GO_CLUB_TODAY" xml:space="preserve">
-    <value>Tänään — {0}</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS_COUNT" xml:space="preserve">
-    <value>{0} konetta vapaana</value>
-  </data>
   <data name="GO_CLUB_PRICE_FROM_HOUR" xml:space="preserve">
     <value>alkaen {0}/h</value>
-  </data>
-  <data name="GO_CLUB_PRICE_FROM" xml:space="preserve">
-    <value>alkaen</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR" xml:space="preserve">
-    <value>/tunti</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR_SHORT" xml:space="preserve">
-    <value>/h</value>
   </data>
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Varaus</value>
@@ -1364,16 +1316,13 @@
     <value>Kerhot kartalla</value>
   </data>
   <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
-    <value>Kerhon nimi tai osoite</value>
-  </data>
-  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
-    <value>Löytyi: {0}</value>
+    <value>Nimi tai osoite</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
     <value>Kerhoja ei löytynyt</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
-    <value>Kokeile muuttaa hakua tai valitse toinen kaupunki.</value>
+    <value>Haulla ”{0}” ei löytynyt mitään. Kokeile muuttaa hakua.</value>
   </data>
   <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
     <value>Karttaa ei voitu ladata</value>
@@ -1398,12 +1347,6 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} km</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
-    <value>Laitteita yhteensä</value>
-  </data>
-  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
-    <value>Vapaita laitteita</value>
   </data>
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Ladataan sääntöjä…</value>
@@ -1593,5 +1536,77 @@
   </data>
   <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
     <value>Anna sähköpostiosoitteesi, jotta voit käyttää sovellusta.</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_ONE" xml:space="preserve">
+    <value>{0} klubi</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_FEW" xml:space="preserve">
+    <value>{0} klubia</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_MANY" xml:space="preserve">
+    <value>{0} klubia</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ALL" xml:space="preserve">
+    <value>Kaikki: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SINGLE_TITLE" xml:space="preserve">
+    <value>Klubi kartalla</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_CLEAR" xml:space="preserve">
+    <value>Tyhjennä</value>
+  </data>
+  <data name="GO_CLUBS_MAP_UPDATING" xml:space="preserve">
+    <value>Päivitetään tuloksia…</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_CITY_TEXT" xml:space="preserve">
+    <value>Haulla ”{0}” ei löytynyt mitään valitusta kaupungista. Tarkista muut kaupungit.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_ALL_CITIES" xml:space="preserve">
+    <value>Hae kaikista kaupungeista</value>
+  </data>
+  <data name="GO_CLUB_CALL" xml:space="preserve">
+    <value>Soita</value>
+  </data>
+  <data name="GO_CLUB_CALL_TITLE" xml:space="preserve">
+    <value>Soitetaanko klubille?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE" xml:space="preserve">
+    <value>Reitti</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_TITLE" xml:space="preserve">
+    <value>Avataanko Google Maps?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_BUTTON" xml:space="preserve">
+    <value>Avaa Google Mapsissa</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_TITLE" xml:space="preserve">
+    <value>Avataanko Yandex Maps?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_BUTTON" xml:space="preserve">
+    <value>Avaa Yandex Mapsissa</value>
+  </data>
+  <data name="GO_CLUB_GALLERY_OPEN" xml:space="preserve">
+    <value>Kaikki kuvat</value>
+  </data>
+  <data name="GO_HOME_CITY_TITLE" xml:space="preserve">
+    <value>Kaupunki</value>
+  </data>
+  <data name="GO_NEWS_PREVIOUS" xml:space="preserve">
+    <value>Edellinen uutinen</value>
+  </data>
+  <data name="GO_NEWS_NEXT" xml:space="preserve">
+    <value>Seuraava uutinen</value>
+  </data>
+  <data name="GO_RULES_SECTION_TIME" xml:space="preserve">
+    <value>Aika ja paikat</value>
+  </data>
+  <data name="GO_RULES_SECTION_PAYMENT" xml:space="preserve">
+    <value>Maksu</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
+    <value>Peruutus</value>
+  </data>
+  <data name="GO_SHEET_RESIZE" xml:space="preserve">
+    <value>Muuta paneelin korkeutta</value>
   </data>
 </root>

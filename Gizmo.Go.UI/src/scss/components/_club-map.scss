@@ -1,4 +1,5 @@
 @use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
 
 // Scheme colours of the provider maps: map.js reads them from the root element.
 :root {
@@ -28,60 +29,72 @@
     pointer-events: none;
   }
 
-  // in the upper part of the map, clear of the club card at the bottom
-  &__controls {
+  // the controls stand over the card; the map between them stays free for the gestures
+  &__bottom {
     position: absolute;
-    top: 178px;
     right: 16px;
+    bottom: 16px;
+    left: 16px;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    gap: 12px;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-end;
     gap: 12px;
   }
 
   &__control {
-    @include flex-center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 1px solid $color-home-surface-border;
-    border-radius: 12px;
-    background: $color-home-surface;
-    color: $color-text-on-primary;
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--go-text);
     cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    & + & {
+      border-top: 1px solid var(--go-outline);
+    }
+
+    &--locate {
+      border-radius: 14px;
+      background: var(--go-surface);
+    }
 
     &--active {
-      color: $color-welcome-accent;
+      color: var(--go-action);
     }
 
     &--denied {
-      color: $color-home-text-dim;
+      color: var(--go-text-disabled);
     }
   }
 
   &__zoom {
-    display: flex;
-    flex-direction: column;
     overflow: hidden;
-    border: 1px solid $color-home-surface-border;
-    border-radius: 12px;
-    background: $color-home-surface;
-
-    .club-map__control {
-      border: none;
-      border-radius: 0;
-      background: transparent;
-    }
-
-    .club-map__control + .club-map__control {
-      border-top: 1px solid $color-home-divider;
-    }
+    border-radius: 14px;
+    background: var(--go-surface);
   }
 
   &__failure {
+    @include go-type-caption;
+
     position: absolute;
     inset: 0;
     z-index: 2;
@@ -89,26 +102,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: $spacing-sm;
-    padding: $spacing-md;
+    padding: 16px;
     background: $color-club-map-land;
-    color: $color-home-text-secondary;
-    font-size: 13px;
-    line-height: 18px;
+    color: var(--go-text-secondary);
     text-align: center;
-  }
-
-  &__retry {
-    padding: 8px 16px;
-    border: 1px solid rgba($color-welcome-accent-mid, 0.32);
-    border-radius: 10px;
-    background: rgba($color-welcome-btn-primary, 0.14);
-    color: $color-welcome-accent;
-    font-size: 13px;
-    font-weight: $font-weight-medium;
-    cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -117,112 +114,145 @@
   position: absolute;
 }
 
-// Club marker: a pin (square with the PC icon, a stem, a dot at the point) and the name with the state to the right of it.
-// The root is a zero-size box at the point: the pin is moved so that the centre of its dot is the point; the fixed sizes
-// keep the marker from stretching over the map.
-$club-map-pin-width: 52px;
-$club-map-pin-height: 68px;
-$club-map-pin-dot-center: 60px;
+// Dark outline and shadow keep the labels readable on any part of the map.
+@mixin map-label {
+  color: var(--go-text);
+  white-space: nowrap;
+  text-shadow: 0 0 2px #000, 0 0 4px #000, 0 1px 6px rgba(0, 0, 0, 0.8);
+}
 
+// Club marker: a circle on the point and the label to the right of it. The root is a zero-size box at the point.
 .club-map-marker {
   position: relative;
   width: 0;
   height: 0;
   cursor: pointer;
 
-  &__pin {
+  &__circle {
     position: absolute;
-    left: -$club-map-pin-width * 0.5;
-    top: -$club-map-pin-dot-center;
-    width: $club-map-pin-width;
-    height: $club-map-pin-height;
+    top: -22px;
+    left: -22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--go-text-secondary);
+    border-radius: 50%;
+    background: var(--go-map-marker);
+    color: var(--go-text-secondary);
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
   }
 
-  &__box {
-    @include flex-center;
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 1;
-    width: $club-map-pin-width;
-    height: 48px;
-    border: 1.5px solid $color-club-map-marker-closed-border;
-    border-radius: 10px;
-    background: $color-club-map-marker-closed;
-    color: $color-club-map-marker-closed-icon;
-    box-shadow: 0 4px 8px rgba($color-home-shadow, 0.4);
-  }
-
-  &__stem {
-    position: absolute;
-    left: 25px;
-    top: 44px;
-    width: 2px;
-    height: 11px;
-    background: $color-club-map-marker-closed-pin;
-    opacity: 0.35;
-  }
-
-  &__dot {
-    position: absolute;
-    left: 21px;
-    top: 55px;
-    width: 10px;
-    height: 10px;
-    border-radius: $radius-full;
-    background: $color-club-map-marker-closed-pin;
-    opacity: 0.5;
-  }
-
-  // to the right of the square, 9px from it, centred on its middle
   &__text {
+    @include map-label;
+
     position: absolute;
-    left: $club-map-pin-width * 0.5 + 9px;
-    top: -42px;
+    top: 0;
+    left: 30px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    color: $color-text-on-primary;
-    white-space: nowrap;
-    // dark outline and shadow keep the white text readable on any part of the map
-    text-shadow: 0 0 1px rgba($color-home-shadow, 0.6), 0 2px 8px rgba($color-home-shadow, 0.4);
+    transform: translateY(-50%);
   }
 
   &__name {
-    font-size: 13px;
-    line-height: 16px;
-    letter-spacing: -0.08px;
-    text-transform: uppercase;
+    @include go-type-label(600);
   }
 
+  &__address,
   &__state {
-    font-size: 11px;
-    line-height: 12px;
-    letter-spacing: 0.06px;
+    @include go-type-caption;
   }
 
-  &--open &__box {
-    border-color: $color-welcome-accent;
-    background: $color-welcome-btn-primary;
-    color: $color-welcome-accent;
+  &--open &__circle {
+    border-color: var(--go-success);
+    background: var(--go-map-marker-open);
   }
 
-  &--open &__stem,
-  &--open &__dot {
-    background: $color-welcome-accent;
+  &--open &__state {
+    color: var(--go-success);
   }
 
-  &--open &__dot {
-    opacity: 1;
+  &--closed &__circle {
+    border-color: var(--go-points);
+  }
+
+  &--closed &__state {
+    color: var(--go-points);
   }
 
   &--selected {
     z-index: 1;
   }
 
-  &--selected &__box {
-    box-shadow: 0 0 0 3px rgba($color-welcome-accent, 0.35), 0 4px 8px rgba($color-home-shadow, 0.4);
+  &--selected &__circle {
+    background: var(--go-primary);
+    color: var(--go-on-primary);
   }
+}
+
+// City point: a light pill on the point and the name under it.
+.club-map-city {
+  position: relative;
+  width: 0;
+  height: 0;
+  cursor: pointer;
+
+  &__pill {
+    position: absolute;
+    top: -15px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: max-content;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 7px;
+    border-radius: 15px;
+    background: var(--go-text);
+    color: var(--go-map-city);
+    transform: translateX(-50%);
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    // the tap area is larger than the pill
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -7px;
+    }
+  }
+
+  &__count {
+    @include go-type(14px, 20px, 600);
+  }
+
+  &__name {
+    @include go-type-caption;
+    @include map-label;
+
+    position: absolute;
+    top: 19px;
+    left: 0;
+    transform: translateX(-50%);
+  }
+}
+
+// What the zoom shows (map.js sets the scale). The selected club is always shown with its label.
+.club-map__canvas[data-scale='cities'] .club-map-marker:not(.club-map-marker--selected),
+.club-map__canvas[data-scale='clubs'] .club-map-marker:not(.club-map-marker--selected) .club-map-marker__text,
+.club-map__canvas:not([data-scale='cities']) .club-map-city,
+.club-map--preview .club-map-marker__text {
+  display: none;
 }
 
 // Position of the device.
@@ -236,8 +266,8 @@ $club-map-pin-dot-center: 60px;
     width: 14px;
     height: 14px;
     margin: -7px 0 0 -7px;
-    border: 2px solid $color-text-on-primary;
-    border-radius: $radius-full;
+    border: 2px solid var(--go-text);
+    border-radius: 50%;
     background: $color-club-map-user;
     box-shadow: 0 0 0 6px rgba($color-club-map-user, 0.25);
   }

@@ -1,0 +1,9 @@
+<div class="go-pager" dir="ltr">
+    <button type="button" class="go-pager__button" disabled="@(Index <= 0)" aria-label="@PreviousLabel" @onclick="() => IndexChanged.InvokeAsync(Index - 1)">
+        <GoIcon Kind="GoIconKind.ChevronLeft" Size="16" />
+    </button>
+    <span class="go-pager__count" aria-live="polite">@(Count > 0 ? $"{Index + 1} / {Count}" : "")</span>
+    <button type="button" class="go-pager__button" disabled="@(Index >= Count - 1)" aria-label="@NextLabel" @onclick="() => IndexChanged.InvokeAsync(Index + 1)">
+        <GoIcon Kind="GoIconKind.ChevronRight" Size="16" />
+    </button>
+</div>

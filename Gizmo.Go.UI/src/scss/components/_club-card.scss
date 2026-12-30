@@ -1,133 +1,118 @@
-@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
 
-// Club card: thumbnail, name with the open state, address, hours, "Book".
 .club-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 12px;
-  border: 1px solid $color-home-card-border;
+  overflow: hidden;
   border-radius: 16px;
-  background: $color-home-card;
+  background: var(--go-surface);
+  color: var(--go-text);
 
-  &__row {
+  &__open {
+    @include go-focus-ring;
+
     display: flex;
+    align-items: flex-start;
     gap: 12px;
-    min-width: 0;
-  }
-
-  &__thumb {
-    position: relative;
-    flex-shrink: 0;
-    width: 88px;
-    height: 88px;
-    border-radius: 12px;
-    background: $color-home-skeleton;
-    overflow: hidden;
-  }
-
-  &__distance {
-    position: absolute;
-    left: 6px;
-    bottom: 6px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: rgba($color-home-shadow, 0.65);
-    color: $color-text-on-primary;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 14px;
-  }
-
-  &__image {
-    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    padding: 12px;
+    border-radius: 16px;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    .club-photo {
+      flex-shrink: 0;
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+    }
   }
 
   &__info {
     display: flex;
-    flex-direction: column;
-    gap: $spacing-sm;
     flex: 1;
+    flex-direction: column;
+    gap: 6px;
     min-width: 0;
   }
 
   &__heading {
-    @include flex-between;
-    gap: $spacing-sm;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   &__name {
-    margin: 0;
-    font-family: 'Rubik', $font-family-heading;
-    font-size: 15px;
-    font-weight: $font-weight-bold;
-    line-height: 18px;
-    @include text-truncate;
-  }
+    @include go-type-caption;
 
-  &__state {
-    flex-shrink: 0;
-    padding: 4px 8px;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 15px;
-
-    &--open {
-      background: rgba($color-success-light, 0.10);
-      color: $color-success-light;
-    }
-
-    &--closed {
-      border-color: rgba($color-home-closed, 0.15);
-      background: rgba($color-home-closed, 0.08);
-      color: $color-home-closed;
-    }
-  }
-
-  &__details {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
     min-width: 0;
-    font-size: 13px;
-    line-height: 16px;
-    letter-spacing: -0.08px;
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
   }
 
   &__address {
-    color: $color-home-text-muted;
-    @include text-truncate;
+    @include go-type-body;
+
+    overflow-wrap: anywhere;
   }
 
   &__hours {
+    @include go-type-caption;
+
     display: flex;
     align-items: center;
     gap: 4px;
-    color: $color-home-text-dim;
+    color: var(--go-text-secondary);
+  }
 
-    svg {
-      flex-shrink: 0;
+  &__actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 12px 12px;
+  }
+
+  &__route {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--go-control);
+    color: var(--go-text);
+    cursor: pointer;
+  }
+
+  // -- The only club: the photo over the texts --
+
+  &--large &__open {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+
+    .club-photo {
+      width: 100%;
+      height: 280px;
+      border-radius: 0;
     }
   }
 
-  &__book {
-    width: 100%;
-    height: 40px;
-    border: 1px solid rgba($color-welcome-accent-mid, 0.32);
-    border-radius: 12px;
-    background: rgba($color-welcome-btn-primary, 0.14);
-    color: $color-welcome-accent;
-    font-family: 'Noto Sans', $font-family-base;
-    font-size: 13px;
-    font-weight: $font-weight-medium;
-    letter-spacing: -0.08px;
-    cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
+  &--large &__info {
+    align-self: stretch;
+    padding: 16px 16px 12px;
+  }
+
+  &--large &__address {
+    @include go-type-title;
+  }
+
+  &--large &__actions {
+    padding: 0 16px 16px;
   }
 }

@@ -1,0 +1,74 @@
+@use '../themes/default/roles' as *;
+
+.news-sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+
+  &__progress {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  &__step {
+    flex: 1;
+    min-width: 0;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--go-surface);
+
+    &--done {
+      background: var(--go-action);
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__image {
+    width: 100%;
+    height: 208px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: var(--go-canvas);
+    object-fit: contain;
+  }
+
+  &__title {
+    @include go-type-title;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0 12px;
+  }
+
+  &__club {
+    @include go-type-caption;
+
+    min-width: 0;
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  &__date {
+    @include go-type-label;
+
+    flex-shrink: 0;
+  }
+
+  &__skeleton {
+    height: 208px;
+  }
+}

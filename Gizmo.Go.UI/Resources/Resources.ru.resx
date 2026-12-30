@@ -512,10 +512,10 @@
     <value>Профиль</value>
   </data>
   <data name="GO_HOME_MAIN_BALANCE" xml:space="preserve">
-    <value>Основной баланс</value>
+    <value>Баланс сети</value>
   </data>
   <data name="GO_HOME_BONUSES" xml:space="preserve">
-    <value>Бонусы</value>
+    <value>Баллы</value>
   </data>
   <data name="GO_HOME_TOP_UP" xml:space="preserve">
     <value>Пополнить</value>
@@ -534,9 +534,6 @@
   </data>
   <data name="GO_HOME_RESERVATION_NOT_CONFIRMED" xml:space="preserve">
     <value>Не подтверждена</value>
-  </data>
-  <data name="GO_HOME_OPEN_RESERVATION" xml:space="preserve">
-    <value>Открыть бронь</value>
   </data>
   <data name="GO_HOME_TODAY" xml:space="preserve">
     <value>Сегодня</value>
@@ -665,16 +662,10 @@
     <value>Бронь больше нельзя отменить</value>
   </data>
   <data name="GO_HOME_NEWS_ALL_CLUBS" xml:space="preserve">
-    <value>Все клубы</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS" xml:space="preserve">
-    <value>Все новости</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS_TEXT" xml:space="preserve">
-    <value>Открыть полный список новостей</value>
+    <value>Вся сеть</value>
   </data>
   <data name="GO_HOME_QUICK_CLUBS_MAP" xml:space="preserve">
-    <value>Клубы на карте</value>
+    <value>На карте</value>
   </data>
   <data name="GO_HOME_QUICK_RESERVATIONS" xml:space="preserve">
     <value>Мои брони</value>
@@ -692,10 +683,7 @@
     <value>Закрыто</value>
   </data>
   <data name="GO_HOME_CLUB_AROUND_THE_CLOCK" xml:space="preserve">
-    <value>Круглосуточно • 24/7</value>
-  </data>
-  <data name="GO_HOME_CLUB_BOOK" xml:space="preserve">
-    <value>Забронировать</value>
+    <value>Круглосуточно</value>
   </data>
   <data name="GO_HOME_NO_CLUBS" xml:space="preserve">
     <value>Клубы не найдены</value>
@@ -704,13 +692,10 @@
     <value>Все города</value>
   </data>
   <data name="GO_NEWS_PAGE_TITLE" xml:space="preserve">
-    <value>Новости</value>
+    <value>Новости клуба</value>
   </data>
   <data name="GO_NEWS_NOT_FOUND" xml:space="preserve">
     <value>Новость не найдена.</value>
-  </data>
-  <data name="GO_NEWS_EMPTY" xml:space="preserve">
-    <value>Новостей пока нет.</value>
   </data>
   <data name="GO_LADDER_INFO_TITLE" xml:space="preserve">
     <value>Как работает Ladder</value>
@@ -856,23 +841,11 @@
   <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
     <value>Следующее фото</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>Нет данных</value>
-  </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
-    <value>Клуб</value>
-  </data>
-  <data name="GO_CLUB_ADDRESS" xml:space="preserve">
-    <value>Адрес</value>
+    <value>О клубе</value>
   </data>
   <data name="GO_CLUB_HOURS" xml:space="preserve">
     <value>Режим работы</value>
-  </data>
-  <data name="GO_CLUB_CONTACTS" xml:space="preserve">
-    <value>Контакты</value>
-  </data>
-  <data name="GO_CLUB_PRICES" xml:space="preserve">
-    <value>Цены</value>
   </data>
   <data name="GO_CLUB_RULES" xml:space="preserve">
     <value>Правила</value>
@@ -880,17 +853,11 @@
   <data name="GO_CLUB_PRICE_LIST" xml:space="preserve">
     <value>Прайс-лист</value>
   </data>
-  <data name="GO_CLUB_MORE" xml:space="preserve">
-    <value>Подробнее</value>
-  </data>
   <data name="GO_CLUB_RULES_CLUB" xml:space="preserve">
     <value>Правила клуба</value>
   </data>
   <data name="GO_CLUB_RULES_BOOKING" xml:space="preserve">
     <value>Правила бронирования</value>
-  </data>
-  <data name="GO_CLUB_TAP_TO_CALL" xml:space="preserve">
-    <value>Нажмите, чтобы позвонить</value>
   </data>
   <data name="GO_CLUB_CLOSED" xml:space="preserve">
     <value>Закрыто</value>
@@ -901,23 +868,8 @@
   <data name="GO_CLUB_NOT_FOUND" xml:space="preserve">
     <value>Клуб не найден</value>
   </data>
-  <data name="GO_CLUB_TODAY" xml:space="preserve">
-    <value>Сегодня — {0}</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS_COUNT" xml:space="preserve">
-    <value>{0} ПК свободно</value>
-  </data>
   <data name="GO_CLUB_PRICE_FROM_HOUR" xml:space="preserve">
     <value>от {0}/ч</value>
-  </data>
-  <data name="GO_CLUB_PRICE_FROM" xml:space="preserve">
-    <value>от</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR" xml:space="preserve">
-    <value>/час</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR_SHORT" xml:space="preserve">
-    <value>/ч</value>
   </data>
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Бронирование</value>
@@ -1364,16 +1316,13 @@
     <value>Клубы на карте</value>
   </data>
   <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
-    <value>Название клуба или адрес</value>
-  </data>
-  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
-    <value>Найдено: {0}</value>
+    <value>Название или адрес</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
     <value>Клубы не найдены</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
-    <value>Попробуйте изменить запрос или выбрать другой город.</value>
+    <value>По запросу «{0}» ничего не найдено. Попробуйте изменить запрос.</value>
   </data>
   <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
     <value>Не удалось загрузить карту</value>
@@ -1398,12 +1347,6 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} км</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
-    <value>Всего устройств</value>
-  </data>
-  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
-    <value>Свободно устройств</value>
   </data>
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Загрузка правил…</value>
@@ -1593,5 +1536,77 @@
   </data>
   <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
     <value>Чтобы войти в приложение, укажите адрес электронной почты.</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_ONE" xml:space="preserve">
+    <value>{0} клуб</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_FEW" xml:space="preserve">
+    <value>{0} клуба</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_MANY" xml:space="preserve">
+    <value>{0} клубов</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ALL" xml:space="preserve">
+    <value>Все {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SINGLE_TITLE" xml:space="preserve">
+    <value>Клуб на карте</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_CLEAR" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="GO_CLUBS_MAP_UPDATING" xml:space="preserve">
+    <value>Обновляем результаты…</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_CITY_TEXT" xml:space="preserve">
+    <value>По запросу «{0}» в выбранном городе нет совпадений. Проверьте другие города.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_ALL_CITIES" xml:space="preserve">
+    <value>Искать во всех городах</value>
+  </data>
+  <data name="GO_CLUB_CALL" xml:space="preserve">
+    <value>Позвонить</value>
+  </data>
+  <data name="GO_CLUB_CALL_TITLE" xml:space="preserve">
+    <value>Позвонить в клуб?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE" xml:space="preserve">
+    <value>Маршрут</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_TITLE" xml:space="preserve">
+    <value>Открыть Google Карты?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_BUTTON" xml:space="preserve">
+    <value>Открыть в Google Картах</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_TITLE" xml:space="preserve">
+    <value>Открыть Яндекс Карты?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_BUTTON" xml:space="preserve">
+    <value>Открыть в Яндекс Картах</value>
+  </data>
+  <data name="GO_CLUB_GALLERY_OPEN" xml:space="preserve">
+    <value>Все фото</value>
+  </data>
+  <data name="GO_HOME_CITY_TITLE" xml:space="preserve">
+    <value>Город</value>
+  </data>
+  <data name="GO_NEWS_PREVIOUS" xml:space="preserve">
+    <value>Предыдущая новость</value>
+  </data>
+  <data name="GO_NEWS_NEXT" xml:space="preserve">
+    <value>Следующая новость</value>
+  </data>
+  <data name="GO_RULES_SECTION_TIME" xml:space="preserve">
+    <value>Время и места</value>
+  </data>
+  <data name="GO_RULES_SECTION_PAYMENT" xml:space="preserve">
+    <value>Оплата</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
+    <value>Отмена брони</value>
+  </data>
+  <data name="GO_SHEET_RESIZE" xml:space="preserve">
+    <value>Изменить высоту панели</value>
   </data>
 </root>

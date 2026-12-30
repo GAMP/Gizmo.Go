@@ -1,0 +1,57 @@
+@use '../themes/default/roles' as *;
+
+// Stays at the bottom of the screen over the scrolling content.
+.balance-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: auto;
+  padding: 8px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--go-canvas);
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 14px;
+    background: var(--go-surface);
+  }
+
+  &__account {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &--points {
+      padding-inline-start: 12px;
+      border-inline-start: 1px solid var(--go-outline);
+    }
+  }
+
+  &__label {
+    @include go-type-small;
+
+    color: var(--go-text-secondary);
+    white-space: nowrap;
+  }
+
+  &__value {
+    @include go-type(21px, 24px, 600);
+
+    overflow-wrap: anywhere;
+  }
+
+  &__account--points &__value {
+    @include go-type-heading;
+
+    color: var(--go-points);
+  }
+
+  &__action {
+    flex-shrink: 0;
+    min-width: 116px;
+    margin-inline-start: auto;
+  }
+}

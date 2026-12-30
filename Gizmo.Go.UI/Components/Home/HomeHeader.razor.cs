@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Home
 {
     /// <summary>
-    /// Home header: logo, ladder level chip (hidden without a level) and the profile button.
+    /// Home header: logo and the profile button with the ladder level number (hidden without a level).
     /// </summary>
     public partial class HomeHeader : ComponentBase
     {
@@ -20,9 +20,6 @@ namespace Gizmo.Go.UI.Components.Home
 
         [Parameter]
         public string? ProfilePictureDataUrl { get; set; }
-
-        [Parameter]
-        public EventCallback OnLevelClick { get; set; }
 
         [Parameter]
         public EventCallback OnProfileClick { get; set; }

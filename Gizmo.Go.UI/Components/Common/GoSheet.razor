@@ -1,5 +1,5 @@
 <div class="go-sheet">
-    <div class="go-sheet__container"
+    <div class="go-sheet__container @(_isExpanded ? "go-sheet__container--expanded" : "")"
          role="dialog"
          aria-modal="true"
          aria-labelledby="@_titleId"
@@ -15,7 +15,11 @@
                 </svg>
             </button>
         }
-        <div class="go-sheet__panel">
+        <div class="go-sheet__panel @(HasHandle ? "go-sheet__panel--resizable" : "") @(IsFixedHeight ? "go-sheet__panel--fixed" : "")">
+            @if (HasHandle)
+            {
+                <GoSheetHandle IsExpanded="_isExpanded" OnExpand="Expand" OnCollapse="CollapseAsync" />
+            }
             <h2 class="go-sheet__title" id="@_titleId">@Title</h2>
             <div class="go-sheet__body">@ChildContent</div>
             @if (Actions is not null)

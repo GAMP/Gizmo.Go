@@ -10,6 +10,8 @@ namespace Gizmo.Go.UI.Components.Common
     {
         private readonly string _titleId = $"go-sheet-{Guid.NewGuid():N}";
 
+        private bool _isExpanded;
+
         [Inject]
         private ILocalizationService LocalizationService { get; set; } = null!;
 
@@ -24,9 +26,31 @@ namespace Gizmo.Go.UI.Components.Common
         public RenderFragment? Actions { get; set; }
 
         /// <summary>
+        /// Gets or sets whether the sheet has a handle: it opens the sheet to the full height and closes it with a swipe.
+        /// </summary>
+        [Parameter]
+        public bool HasHandle { get; set; }
+
+        /// <summary>
+        /// Gets or sets whether the height does not follow the content (a sheet that pages through its content).
+        /// </summary>
+        [Parameter]
+        public bool IsFixedHeight { get; set; }
+
+        /// <summary>
         /// Gets or sets the close action; without it there is no close button.
         /// </summary>
         [Parameter]
         public EventCallback OnClose { get; set; }
+
+        private void Expand() => _isExpanded = true;
+
+        private async Task CollapseAsync()
+        {
+            if (_isExpanded)
+                _isExpanded = false;
+            else
+                await OnClose.InvokeAsync();
+        }
     }
 }

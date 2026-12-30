@@ -1,3 +1,4 @@
+using System.Globalization;
 using Gizmo.Go.Core.Models.Branch;
 using Gizmo.Go.UI.Helpers;
 using Gizmo.Go.UI.View.Services.Pages;
@@ -18,6 +19,13 @@ namespace Gizmo.Go.UI.Pages
         [Inject]
         private ILocalizationService LocalizationService { get; set; } = null!;
 
+        /// <summary>
+        /// Gets or sets the id of the news opened over the page (a tapped notification). The query value is a string: an
+        /// invalid value opens nothing instead of failing the page.
+        /// </summary>
+        [SupplyParameterFromQuery(Name = "news")]
+        public string? NewsId { get; set; }
+
         protected override void OnInitialized()
         {
             this.SubscribeChange(HomeViewState);
@@ -30,14 +38,20 @@ namespace Gizmo.Go.UI.Pages
             await base.OnInitializedAsync();
         }
 
+        protected override async Task OnParametersSetAsync()
+        {
+            if (int.TryParse(NewsId, NumberStyles.None, CultureInfo.InvariantCulture, out var newsId))
+                await HomeViewService.OpenRequestedNewsAsync(newsId);
+
+            await base.OnParametersSetAsync();
+        }
+
         public void Dispose()
         {
             this.UnsubscribeChange(HomeViewState);
         }
 
-        private void OnNewsClick(int id) => HomeViewService.OpenNews(id);
-
-        // the distance badge shows only when the position of the device is known and the club has a point
+        // the distance shows only when the position of the device is known and the club has a point
         private string? GetDistanceText(Branch club) =>
             HomeViewState.UserPosition is { } position && GeoHelper.HasPoint(club)
                 ? GeoHelper.FormatDistance(LocalizationService, GeoHelper.DistanceKm(position, club))

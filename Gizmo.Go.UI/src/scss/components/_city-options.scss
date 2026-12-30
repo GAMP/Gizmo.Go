@@ -1,0 +1,30 @@
+@use '../themes/default/roles' as *;
+
+.city-options .go-radio {
+  gap: 12px;
+  min-height: 48px;
+
+  &__text {
+    @include go-type-body;
+  }
+
+  &__input:checked {
+    + .go-radio__text {
+      color: var(--go-text);
+    }
+
+    // a check mark instead of the dot
+    &::after {
+      inset: auto;
+      top: 4px;
+      left: 8px;
+      width: 6px;
+      height: 11px;
+      border: solid var(--go-on-primary);
+      border-width: 0 2px 2px 0;
+      border-radius: 0;
+      background: transparent;
+      transform: rotate(45deg);
+    }
+  }
+}

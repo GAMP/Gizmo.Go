@@ -11,8 +11,6 @@ public static class NavigationHelper
     public const string LoginPage = "/login";
     public const string HomePage = "/home";
     public const string ProfileRoute = "/profile";
-    public const string NewsRoute = "/news";
-    public const string NewsDetailsRoute = "/news/{id:int}";
     public const string ReservationsRoute = "/reservations";
     public const string QrLoginRoute = "/qr-login";
     public const string ClubsMapRoute = "/clubs/map";
@@ -37,9 +35,13 @@ public static class NavigationHelper
     /// <summary>Gets whether the current history entry was opened by an in-app navigation (<see cref="InAppNavigation"/>).</summary>
     public static bool IsInAppEntry(string? historyEntryState) => historyEntryState == InAppHistoryState;
 
-    public static string GetNewsDetailsRoute(int id) => $"{NewsRoute}/{id}";
+    /// <summary>Gets the Home route that opens the news sheet on the news.</summary>
+    public static string GetNewsRoute(int id) => $"{HomePage}?news={id}";
 
     public static string GetClubRoute(int id) => $"/clubs/{id}";
+
+    /// <summary>Gets the club route with the gallery open.</summary>
+    public static string GetClubGalleryRoute(int id) => $"/clubs/{id}?gallery=true";
 
     /// <summary>Gets the clubs map route; with a club id the map opens with that club selected.</summary>
     public static string GetClubsMapRoute(int? clubId = null) => clubId is { } id ? $"{ClubsMapRoute}?id={id}" : ClubsMapRoute;

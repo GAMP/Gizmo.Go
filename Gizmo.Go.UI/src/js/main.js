@@ -91,26 +91,7 @@ window.gizmoGoLifecycle = {
     }
 };
 
-const boundGalleryTracks = new WeakSet();
-
-function currentGalleryPhoto(track) {
-    return Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
-}
-
-function updateGalleryControls(track) {
-    if (!track.clientWidth || !track.parentElement) return;
-
-    const gallery = track.parentElement;
-    const index = currentGalleryPhoto(track);
-    const previous = gallery.querySelector('[data-gallery-step="-1"]');
-    const next = gallery.querySelector('[data-gallery-step="1"]');
-
-    if (previous) previous.disabled = index === 0;
-    if (next) next.disabled = index === track.children.length - 1;
-    gallery.querySelectorAll('.club-page__gallery-dot').forEach((dot, dotIndex) => {
-        dot.classList.toggle('is-current', dotIndex === index);
-    });
-}
+const boundHeadings = new WeakSet();
 
 window.gizmoGoScroll = {
     // Scrolls a horizontal track back to its start (the news carousel when a new first news arrives).
@@ -118,23 +99,19 @@ window.gizmoGoScroll = {
         if (!element) return;
         element.scrollTo({ left: 0, behavior: 'smooth' });
     },
-    bindGallery: function (track) {
-        if (!track) return;
+    // Marks the page while its heading is scrolled away: the header shows the heading text then.
+    bindHeading: function (heading) {
+        if (!heading || boundHeadings.has(heading)) return;
 
-        if (!boundGalleryTracks.has(track)) {
-            boundGalleryTracks.add(track);
-            track.addEventListener('scroll', () => updateGalleryControls(track), { passive: true });
-        }
+        const page = heading.closest('.go-page');
+        if (!page) return;
 
-        updateGalleryControls(track);
-    },
-    moveGallery: function (track, step) {
-        if (!track?.clientWidth) return;
-
-        const index = currentGalleryPhoto(track) + step;
-        track.scrollTo({
-            left: index * track.clientWidth,
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-        });
+        boundHeadings.add(heading);
+        new IntersectionObserver(
+            entries => {
+                // a heading that was replaced (the page was loaded again) says nothing about the new one
+                if (heading.isConnected) page.classList.toggle('is-heading-scrolled', !entries[entries.length - 1].isIntersecting);
+            },
+            { rootMargin: '-60px 0px 0px 0px' }).observe(heading);
     }
 };

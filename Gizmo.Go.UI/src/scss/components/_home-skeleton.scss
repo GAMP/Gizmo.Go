@@ -14,17 +14,25 @@
   }
 
   &--reservation {
-    height: 152px;
+    height: 92px;
   }
 
   &--news {
-    flex: 0 0 220px;
-    height: 156px;
-    scroll-snap-align: start;
+    flex: 0 0 143px;
+    height: 88px;
   }
 
   &--club {
-    height: 164px;
+    height: 156px;
+  }
+
+  .go-page & {
+    background: var(--go-surface);
+  }
+
+  .balance-bar & {
+    height: 24px;
+    background: var(--go-control);
   }
 }
 

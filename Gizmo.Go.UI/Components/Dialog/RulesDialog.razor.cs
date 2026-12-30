@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Dialog
 {
     /// <summary>
-    /// Displays rules from the booking options.
+    /// Booking rules: a sheet built from the booking options.
     /// </summary>
     public partial class RulesDialog : ComponentBase, IDisposable
     {

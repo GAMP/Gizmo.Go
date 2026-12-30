@@ -85,30 +85,36 @@ namespace Gizmo.Go.UI.View.Services.Pages
         public Task EnsureLoadedAsync() => _loadCts is null ? LoadAsync() : Task.CompletedTask;
 
         /// <summary>
-        /// Shows the clubs of the city (null shows all clubs); the clubs are filtered on the device, nothing is loaded.
+        /// Opens the city choice; the clubs are filtered on the device, nothing is loaded.
         /// </summary>
-        public void SelectCity(string? city)
+        public async Task ChooseCityAsync()
         {
-            ViewState.SelectedCity = city;
-            RaiseViewStateChanged();
+            try
+            {
+                var dialog = await _dialogService.ShowCitySheetAsync(ViewState.Cities, ViewState.SelectedCity);
+
+                if (dialog.Result != AddComponentResultCode.Opened)
+                    return;
+
+                var result = await dialog.WaitForResultAsync();
+
+                // a close without a choice keeps the city
+                if (dialog.Result != AddComponentResultCode.Ok || result is null)
+                    return;
+
+                ViewState.SelectedCity = result.City;
+                RaiseViewStateChanged();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot show the city sheet.");
+            }
         }
 
         /// <summary>
         /// Reloads the clubs.
         /// </summary>
         public Task ReloadClubsAsync() => LoadClubsAsync(GetLoadToken());
-
-        public async Task OpenLadderInfoAsync()
-        {
-            try
-            {
-                await _dialogService.ShowLadderInfoDialogAsync();
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Cannot show the ladder info dialog.");
-            }
-        }
 
         /// <summary>
         /// Opens the top up sheet; the sheet refreshes the shared balance after a completed top up.
@@ -137,8 +143,6 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         public void OpenProfile() => _navigationService.NavigateTo(NavigationHelper.ProfileRoute, NavigationHelper.InAppNavigation);
 
-        public void OpenAllNews() => _navigationService.NavigateTo(NavigationHelper.NewsRoute, NavigationHelper.InAppNavigation);
-
         public void OpenReservations() => _navigationService.NavigateTo(NavigationHelper.ReservationsRoute, NavigationHelper.InAppNavigation);
 
         public void OpenQrLogin() => _navigationService.NavigateTo(NavigationHelper.QrLoginRoute, NavigationHelper.InAppNavigation);
@@ -155,7 +159,43 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         public void OpenClub(int id) => _navigationService.NavigateTo(NavigationHelper.GetClubRoute(id), NavigationHelper.InAppNavigation);
 
-        public void OpenNews(int id) => _navigationService.NavigateTo(NavigationHelper.GetNewsDetailsRoute(id), NavigationHelper.InAppNavigation);
+        /// <summary>
+        /// Opens the booking of the club.
+        /// </summary>
+        public void OpenBooking(int id) => _navigationService.NavigateTo(NavigationHelper.GetBookingRoute(id), NavigationHelper.InAppNavigation);
+
+        /// <summary>
+        /// Opens the news sheet on the news; the sheet pages through all the news.
+        /// </summary>
+        public async Task OpenNewsAsync(int id)
+        {
+            try
+            {
+                await _dialogService.ShowNewsSheetAsync(id,
+                    ViewState.News.Value?.FirstOrDefault(item => item.Id == id),
+                    ct => _newsService.GetListAsync(null, ct));
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot show the news sheet.");
+            }
+        }
+
+        /// <summary>
+        /// Opens the news of the query. The query is dropped from the url: a reload does not open the news again and the
+        /// next notification about the same news does.
+        /// </summary>
+        public Task OpenRequestedNewsAsync(int id)
+        {
+            // an unauthenticated user is redirected by the page
+            if (_authService.State != AuthState.Authenticated)
+                return Task.CompletedTask;
+
+            _navigationService.NavigateTo(NavigationHelper.HomePage,
+                new NavigationOptions { ReplaceHistoryEntry = true, HistoryEntryState = NavigationHelper.InAppHistoryState });
+
+            return OpenNewsAsync(id);
+        }
 
         protected override Task OnInitializing(CancellationToken ct)
         {

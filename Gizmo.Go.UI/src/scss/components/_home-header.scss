@@ -1,102 +1,68 @@
-@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
 
-// Home header: logo, ladder level chip, profile avatar.
 .home-header {
-  @include flex-between;
-  gap: 12px;
-  padding: 16px 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  min-height: 64px;
+  padding: 8px 16px;
 
-  &__logo {
-    flex-shrink: 0;
-    width: 32px;
+  &__logo img {
+    display: block;
+    width: auto;
+    max-width: 160px;
     height: 32px;
-    box-sizing: border-box;
-    border: 1px solid $color-home-dialog-border;
-    border-radius: 8px;
-    background: linear-gradient(135deg, $color-home-bg-end 0%, $color-home-bg-mid 100%);
-    overflow: hidden;
-
-    // the club logo keeps its proportions in the 32px row
-    &--image {
-      width: auto;
-      max-width: 160px;
-      border: none;
-      border-radius: 0;
-      background: transparent;
-    }
-
-    img {
-      display: block;
-      height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-    }
-  }
-
-  &__actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  &__level {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    height: 40px;
-    padding: 4px 12px;
-    box-sizing: border-box;
-    border: 1px solid $color-home-card-border;
-    border-radius: $radius-full;
-    background: $color-home-card;
-    color: $color-text-on-primary;
-    font-family: 'Noto Sans', $font-family-base;
-    font-size: 11px;
-    font-weight: $font-weight-bold;
-    cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  &__level-emblem {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
     object-fit: contain;
   }
 
-  &__level-ordinal {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
+  &__profile {
+    @include go-focus-ring;
 
-  &__level-name {
-    @include text-truncate;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
   }
 
   &__avatar {
-    @include flex-center;
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    box-sizing: border-box;
-    border: 2px solid $color-welcome-accent-mid;
-    border-radius: $radius-full;
-    background: $color-home-card;
-    color: $color-text-on-primary;
-    cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--go-surface);
+    color: var(--go-text-secondary);
+    box-shadow: 0 0 0 2px var(--go-avatar-ring);
 
     img {
-      display: block;
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       object-fit: cover;
     }
+  }
+
+  &__level {
+    @include go-type-small(500);
+
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 3px;
+    border: 2px solid var(--go-canvas);
+    border-radius: 11px;
+    background: var(--go-primary);
+    color: var(--go-on-primary);
+    text-align: center;
   }
 }

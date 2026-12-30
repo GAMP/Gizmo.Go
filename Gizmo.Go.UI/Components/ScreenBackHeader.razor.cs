@@ -17,15 +17,9 @@ namespace Gizmo.Go.UI.Components
         public EventCallback OnBack { get; set; }
 
         /// <summary>
-        /// Gets or sets whether the title is centered (profile) instead of following the button (news).
+        /// Gets or sets whether the title is centered (profile) instead of following the button.
         /// </summary>
         [Parameter]
         public bool IsCentered { get; set; }
-
-        /// <summary>
-        /// Gets or sets whether the bar lies over an image (news details): no title, a darker button.
-        /// </summary>
-        [Parameter]
-        public bool IsOverlay { get; set; }
     }
 }

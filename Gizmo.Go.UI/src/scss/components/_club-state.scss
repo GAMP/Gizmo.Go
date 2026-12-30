@@ -1,0 +1,15 @@
+@use '../themes/default/roles' as *;
+
+.club-state {
+  @include go-type-caption;
+
+  flex-shrink: 0;
+
+  &--open {
+    color: var(--go-success);
+  }
+
+  &--closed {
+    color: var(--go-points);
+  }
+}

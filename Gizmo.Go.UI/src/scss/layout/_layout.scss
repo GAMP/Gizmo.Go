@@ -60,11 +60,3 @@
   gap: $spacing-md;
   padding: 0 $spacing-md $spacing-xl;
 }
-
-// News screens: a deeper blue base
-.page-shell--news {
-  background-color: $color-news-bg-end;
-  background-image:
-    radial-gradient(120% 60% at 100% 0%, $color-home-bg-glow 0%, transparent 50%),
-    linear-gradient(180deg, $color-news-bg-start 0%, $color-news-bg-end 100%);
-}

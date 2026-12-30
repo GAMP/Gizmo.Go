@@ -512,10 +512,10 @@
     <value>الملف الشخصي</value>
   </data>
   <data name="GO_HOME_MAIN_BALANCE" xml:space="preserve">
-    <value>الرصيد الرئيسي</value>
+    <value>رصيد الشبكة</value>
   </data>
   <data name="GO_HOME_BONUSES" xml:space="preserve">
-    <value>المكافآت</value>
+    <value>النقاط</value>
   </data>
   <data name="GO_HOME_TOP_UP" xml:space="preserve">
     <value>شحن الرصيد</value>
@@ -534,9 +534,6 @@
   </data>
   <data name="GO_HOME_RESERVATION_NOT_CONFIRMED" xml:space="preserve">
     <value>غير مؤكدة</value>
-  </data>
-  <data name="GO_HOME_OPEN_RESERVATION" xml:space="preserve">
-    <value>فتح الحجز</value>
   </data>
   <data name="GO_HOME_TODAY" xml:space="preserve">
     <value>اليوم</value>
@@ -665,16 +662,10 @@
     <value>لم يعد بالإمكان إلغاء الحجز</value>
   </data>
   <data name="GO_HOME_NEWS_ALL_CLUBS" xml:space="preserve">
-    <value>جميع الأندية</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS" xml:space="preserve">
-    <value>جميع الأخبار</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS_TEXT" xml:space="preserve">
-    <value>افتح القائمة الكاملة للأخبار</value>
+    <value>الشبكة بأكملها</value>
   </data>
   <data name="GO_HOME_QUICK_CLUBS_MAP" xml:space="preserve">
-    <value>الأندية على الخريطة</value>
+    <value>على الخريطة</value>
   </data>
   <data name="GO_HOME_QUICK_RESERVATIONS" xml:space="preserve">
     <value>حجوزاتي</value>
@@ -692,10 +683,7 @@
     <value>مغلق</value>
   </data>
   <data name="GO_HOME_CLUB_AROUND_THE_CLOCK" xml:space="preserve">
-    <value>على مدار الساعة • 24/7</value>
-  </data>
-  <data name="GO_HOME_CLUB_BOOK" xml:space="preserve">
-    <value>احجز</value>
+    <value>على مدار الساعة</value>
   </data>
   <data name="GO_HOME_NO_CLUBS" xml:space="preserve">
     <value>لم يتم العثور على أندية</value>
@@ -704,13 +692,10 @@
     <value>جميع المدن</value>
   </data>
   <data name="GO_NEWS_PAGE_TITLE" xml:space="preserve">
-    <value>الأخبار</value>
+    <value>أخبار النادي</value>
   </data>
   <data name="GO_NEWS_NOT_FOUND" xml:space="preserve">
     <value>لم يتم العثور على الخبر.</value>
-  </data>
-  <data name="GO_NEWS_EMPTY" xml:space="preserve">
-    <value>لا توجد أخبار بعد.</value>
   </data>
   <data name="GO_LADDER_INFO_TITLE" xml:space="preserve">
     <value>كيف يعمل Ladder</value>
@@ -856,23 +841,11 @@
   <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
     <value>الصورة التالية</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>لا توجد بيانات</value>
-  </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
-    <value>النادي</value>
-  </data>
-  <data name="GO_CLUB_ADDRESS" xml:space="preserve">
-    <value>العنوان</value>
+    <value>عن النادي</value>
   </data>
   <data name="GO_CLUB_HOURS" xml:space="preserve">
     <value>ساعات العمل</value>
-  </data>
-  <data name="GO_CLUB_CONTACTS" xml:space="preserve">
-    <value>جهات الاتصال</value>
-  </data>
-  <data name="GO_CLUB_PRICES" xml:space="preserve">
-    <value>الأسعار</value>
   </data>
   <data name="GO_CLUB_RULES" xml:space="preserve">
     <value>القواعد</value>
@@ -880,17 +853,11 @@
   <data name="GO_CLUB_PRICE_LIST" xml:space="preserve">
     <value>قائمة الأسعار</value>
   </data>
-  <data name="GO_CLUB_MORE" xml:space="preserve">
-    <value>المزيد</value>
-  </data>
   <data name="GO_CLUB_RULES_CLUB" xml:space="preserve">
     <value>قواعد النادي</value>
   </data>
   <data name="GO_CLUB_RULES_BOOKING" xml:space="preserve">
     <value>قواعد الحجز</value>
-  </data>
-  <data name="GO_CLUB_TAP_TO_CALL" xml:space="preserve">
-    <value>اضغط للاتصال</value>
   </data>
   <data name="GO_CLUB_CLOSED" xml:space="preserve">
     <value>مغلق</value>
@@ -901,23 +868,8 @@
   <data name="GO_CLUB_NOT_FOUND" xml:space="preserve">
     <value>النادي غير موجود</value>
   </data>
-  <data name="GO_CLUB_TODAY" xml:space="preserve">
-    <value>اليوم — {0}</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS_COUNT" xml:space="preserve">
-    <value>{0} جهاز متاح</value>
-  </data>
   <data name="GO_CLUB_PRICE_FROM_HOUR" xml:space="preserve">
     <value>من {0}/ساعة</value>
-  </data>
-  <data name="GO_CLUB_PRICE_FROM" xml:space="preserve">
-    <value>من</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR" xml:space="preserve">
-    <value>/ساعة</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR_SHORT" xml:space="preserve">
-    <value>/ساعة</value>
   </data>
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>الحجز</value>
@@ -1364,16 +1316,13 @@
     <value>الأندية على الخريطة</value>
   </data>
   <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
-    <value>اسم النادي أو العنوان</value>
-  </data>
-  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
-    <value>تم العثور على: {0}</value>
+    <value>الاسم أو العنوان</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
     <value>لم يتم العثور على أندية</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
-    <value>حاول تغيير البحث أو اختيار مدينة أخرى.</value>
+    <value>لا توجد نتائج مطابقة لـ «{0}». حاول تغيير البحث.</value>
   </data>
   <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
     <value>تعذر تحميل الخريطة</value>
@@ -1398,12 +1347,6 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} كم</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
-    <value>إجمالي الأجهزة</value>
-  </data>
-  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
-    <value>الأجهزة المتاحة</value>
   </data>
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>جارٍ تحميل القواعد…</value>
@@ -1593,5 +1536,77 @@
   </data>
   <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
     <value>للدخول إلى التطبيق، أدخل بريدك الإلكتروني.</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_ONE" xml:space="preserve">
+    <value>{0} نادٍ</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_FEW" xml:space="preserve">
+    <value>{0} أندية</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_MANY" xml:space="preserve">
+    <value>{0} ناديًا</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ALL" xml:space="preserve">
+    <value>الكل: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SINGLE_TITLE" xml:space="preserve">
+    <value>النادي على الخريطة</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_CLEAR" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="GO_CLUBS_MAP_UPDATING" xml:space="preserve">
+    <value>جارٍ تحديث النتائج…</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_CITY_TEXT" xml:space="preserve">
+    <value>لا توجد نتائج مطابقة لـ «{0}» في المدينة المحددة. تحقق من المدن الأخرى.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_ALL_CITIES" xml:space="preserve">
+    <value>البحث في كل المدن</value>
+  </data>
+  <data name="GO_CLUB_CALL" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="GO_CLUB_CALL_TITLE" xml:space="preserve">
+    <value>هل تريد الاتصال بالنادي؟</value>
+  </data>
+  <data name="GO_CLUB_ROUTE" xml:space="preserve">
+    <value>المسار</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_TITLE" xml:space="preserve">
+    <value>هل تريد فتح خرائط Google؟</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_BUTTON" xml:space="preserve">
+    <value>فتح في خرائط Google</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_TITLE" xml:space="preserve">
+    <value>هل تريد فتح خرائط Yandex؟</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_BUTTON" xml:space="preserve">
+    <value>فتح في خرائط Yandex</value>
+  </data>
+  <data name="GO_CLUB_GALLERY_OPEN" xml:space="preserve">
+    <value>كل الصور</value>
+  </data>
+  <data name="GO_HOME_CITY_TITLE" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="GO_NEWS_PREVIOUS" xml:space="preserve">
+    <value>الخبر السابق</value>
+  </data>
+  <data name="GO_NEWS_NEXT" xml:space="preserve">
+    <value>الخبر التالي</value>
+  </data>
+  <data name="GO_RULES_SECTION_TIME" xml:space="preserve">
+    <value>الوقت والمقاعد</value>
+  </data>
+  <data name="GO_RULES_SECTION_PAYMENT" xml:space="preserve">
+    <value>الدفع</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
+    <value>إلغاء الحجز</value>
+  </data>
+  <data name="GO_SHEET_RESIZE" xml:space="preserve">
+    <value>تغيير ارتفاع اللوحة</value>
   </data>
 </root>

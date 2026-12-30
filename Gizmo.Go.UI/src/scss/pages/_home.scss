@@ -1,12 +1,50 @@
-@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
 
-// Home: blocks stacked on the dark shell, 16px apart.
 .page-home {
   &__content {
     display: flex;
     flex-direction: column;
-    gap: $spacing-md;
-    padding: $spacing-sm $spacing-md $spacing-xl;
+    gap: 8px;
+    padding: 0 16px 12px;
+  }
+
+  &__clubs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 8px;
+  }
+
+  &__clubs-title {
+    @include go-type-title;
+
+    flex-shrink: 0;
+  }
+
+  &__city {
+    @include go-type-body;
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 44px;
+    color: var(--go-action);
+    cursor: pointer;
+
+    svg {
+      flex-shrink: 0;
+      color: var(--go-text-secondary);
+    }
+  }
+
+  &__city-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   &__clubs {
@@ -15,32 +53,29 @@
     gap: 12px;
   }
 
-  &__clubs-header {
+  &__group {
+    @include go-type-caption;
+
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    min-width: 0;
+    column-gap: 4px;
+    min-height: 32px;
+    margin-bottom: -8px;
+    color: var(--go-text-secondary);
   }
 
-  &__section-title {
-    flex-shrink: 0;
-    margin: 0;
-    font-family: 'Rubik', $font-family-heading;
-    font-size: 18px;
-    font-weight: $font-weight-bold;
-    line-height: 21px;
-  }
+  &__group-city {
+    @include go-type-label(600);
 
-  &__clubs-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    color: var(--go-text);
   }
 
   &__empty {
-    padding: $spacing-lg $spacing-md;
+    @include go-type-body;
+
+    padding: 24px 0;
+    color: var(--go-text-secondary);
     text-align: center;
-    font-size: 13px;
-    color: $color-home-text-muted;
   }
 }

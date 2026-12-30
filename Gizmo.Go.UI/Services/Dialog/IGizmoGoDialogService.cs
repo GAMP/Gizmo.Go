@@ -1,5 +1,8 @@
 using Gizmo.Client.UI;
+using Gizmo.Go.Core.Models.Agreements;
 using Gizmo.Go.Core.Models.Booking;
+using Gizmo.Go.Core.Models.Branch;
+using Gizmo.Go.Core.Models.News;
 using Gizmo.UI.Services;
 
 namespace Gizmo.Go.UI.Services.Dialog
@@ -29,12 +32,45 @@ namespace Gizmo.Go.UI.Services.Dialog
             CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Shows a rules dialog (club rules, booking rules) with the specified title.
+        /// Shows the booking rules sheet with the specified title.
         /// </summary>
         Task<AddDialogResult<EmptyComponentResult>> ShowRulesDialogAsync(
             string title,
             Func<CancellationToken, Task<BookingOptions>> loadOptions,
             CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Shows the confirmation sheet of an action that leaves the application. The result is
+        /// <see cref="AddComponentResultCode.Ok"/> when confirmed, any other close gives another code.
+        /// </summary>
+        Task<AddDialogResult<EmptyComponentResult>> ShowActionSheetAsync(
+            string title, string text, string confirmText, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Shows the city choice. The result is <see cref="AddComponentResultCode.Ok"/> only when a city (or all cities)
+        /// was chosen.
+        /// </summary>
+        Task<AddDialogResult<CitySheetResult>> ShowCitySheetAsync(
+            IReadOnlyList<string> cities, string? selectedCity, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Shows the news sheet opened on the news.
+        /// </summary>
+        /// <param name="initialNews">The news itself when it is already loaded: it is shown while the list loads.</param>
+        Task<AddDialogResult<EmptyComponentResult>> ShowNewsSheetAsync(
+            int newsId, NewsItem? initialNews, Func<CancellationToken, Task<IReadOnlyList<NewsItem>>> loadNews,
+            CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Shows the working hours of the club, which must have business hours.
+        /// </summary>
+        Task<AddDialogResult<EmptyComponentResult>> ShowScheduleSheetAsync(Branch club, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Shows the texts of the club agreements.
+        /// </summary>
+        Task<AddDialogResult<EmptyComponentResult>> ShowClubRulesSheetAsync(
+            Func<CancellationToken, Task<IReadOnlyList<UserAgreement>>> loadAgreements, CancellationToken cancellationToken = default);
 
         Task<AddDialogResult<EmptyComponentResult>> ShowAboutTextDialogAsync(
             string title, string text, CancellationToken cancellationToken = default);

@@ -20,7 +20,7 @@ namespace Gizmo.Go.UI.Helpers
         /// <summary>
         /// Gets the business hours as "HH:mm{separator}HH:mm"; null when the branch has no business hours.
         /// </summary>
-        internal static string? FormatHours(Branch branch, string separator = " - ") =>
+        internal static string? FormatHours(Branch branch, string separator = "–") =>
             branch.BusinessDayStart is { } start && branch.BusinessDayEnd is { } end
                 ? $"{start.ToString("HH:mm", CultureInfo.InvariantCulture)}{separator}{end.ToString("HH:mm", CultureInfo.InvariantCulture)}"
                 : null;

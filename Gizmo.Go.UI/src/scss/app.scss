@@ -26,7 +26,6 @@
 // -- Pages --
 @use 'pages/login';
 @use 'pages/home';
-@use 'pages/news';
 @use 'pages/club';
 @use 'pages/clubs-map';
 @use 'pages/booking';
@@ -42,15 +41,18 @@
 
 // -- Components --
 @use 'components/app-loading';
-@use 'components/balance-cards';
+@use 'components/balance-bar';
 @use 'components/booking-confirm';
 @use 'components/booking-dialog';
 @use 'components/booking-hosts';
 @use 'components/booking-session';
 @use 'components/channel-icon';
-@use 'components/city-select';
+@use 'components/city-options';
 @use 'components/club-card';
 @use 'components/club-map';
+@use 'components/club-photo';
+@use 'components/club-state';
+@use 'components/club-week';
 @use 'components/confirm-dialog';
 @use 'components/date-input';
 @use 'components/dialog';
@@ -64,18 +66,20 @@
 @use 'components/go-header';
 @use 'components/go-list';
 @use 'components/go-page';
+@use 'components/go-pager';
 @use 'components/go-segments';
 @use 'components/go-sheet';
+@use 'components/go-sheet-handle';
 @use 'components/home-header';
 @use 'components/home-skeleton';
 @use 'components/ladder-info-dialog';
 @use 'components/news-card';
+@use 'components/news-sheet';
 @use 'components/payment-dialog';
 @use 'components/phone-input';
 @use 'components/quick-actions';
 @use 'components/reservation-card';
 @use 'components/reservation-list-card';
-@use 'components/rules-dialog';
 @use 'components/screen-back-header';
 @use 'components/toast-notification';
 @use 'components/top-up-form';

@@ -2,17 +2,19 @@
 // The provider SDK is loaded at runtime with the key of the club on the first map show; nothing is bundled.
 
 const SINGLE_POINT_ZOOM = 15;
-const FIT_PADDING = 48;
+// room for a marker with its label and for the buttons over the map
+const FIT_PADDING_X = 64;
+const FIT_PADDING_Y = 88;
+// below the first zoom the cities stand for their clubs, from the second one every club has its label
+const CLUBS_ZOOM = 10;
+const LABELS_ZOOM = 12;
 const MOVE_DURATION_MS = 300;
 
-const MARKER_ICON = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="'
-    + 'M8.5 15.48V13.98H3.5C3.08667 13.98 2.73333 13.8333 2.44 13.54C2.14667 13.2467 2 12.8933 2 12.48V4.48001C2 4.06668 '
-    + '2.14667 3.71334 2.44 3.42001C2.73333 3.12668 3.08667 2.98001 3.5 2.98001H16.5C16.9133 2.98001 17.2667 3.12668 17.56 '
-    + '3.42001C17.8533 3.71334 18 4.06668 18 4.48001V12.48C18 12.8933 17.8533 13.2467 17.56 13.54C17.2667 13.8333 16.9133 '
-    + '13.98 16.5 13.98H11.5V15.48H12.25C12.4633 15.48 12.64 15.55 12.78 15.69C12.92 15.83 12.9933 16.0067 13 16.22C13.0067 '
-    + '16.4333 12.9333 16.6133 12.78 16.76C12.6267 16.9067 12.45 16.98 12.25 16.98H7.76C7.54667 16.98 7.36667 16.91 7.22 '
-    + '16.77C7.07333 16.63 7 16.45 7 16.23C7 16.01 7.07333 15.8333 7.22 15.7C7.36667 15.5667 7.54333 15.4933 7.75 15.48H8.5Z'
-    + 'M3.5 12.48H16.5V4.48001H3.5V12.48Z"/></svg>';
+const SVG_START = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const MARKER_ICON = SVG_START + '<path d="M4.5 4h15A1.5 1.5 0 0 1 21 5.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-10A1.5 1.5 0 0 1 4.5 4z'
+    + 'M9.5 17v4M14.5 17v4M7 21h10"/></svg>';
+const CITY_ICON = SVG_START + '<path d="M12 2.8a8 8 0 0 0-8 8c0 4.2 3 7.2 6.7 10.5a2 2 0 0 0 2.6 0C17 18 20 15 20 10.8a8 8 0 0 0-8-8z'
+    + 'M12 8a2.8 2.8 0 1 0 0 5.6A2.8 2.8 0 0 0 12 8z"/></svg>';
 
 // a load that takes longer is reported as failed; the script keeps loading and a retry waits for the same script
 const LOAD_TIMEOUT_MS = 15000;
@@ -65,29 +67,17 @@ function createMarkerElement(data, isSelected, onClick) {
     else if (data.isOpen === false) root.classList.add('club-map-marker--closed');
     if (isSelected) root.classList.add('club-map-marker--selected');
 
-    // the pin: the square with the icon, the stem and the dot at the point
-    const pin = document.createElement('span');
-    pin.className = 'club-map-marker__pin';
+    // the circle with the icon, its centre is the point
+    const circle = document.createElement('span');
+    circle.className = 'club-map-marker__circle';
+    circle.innerHTML = MARKER_ICON;
+    root.appendChild(circle);
 
-    const box = document.createElement('span');
-    box.className = 'club-map-marker__box';
-    box.innerHTML = MARKER_ICON;
-    pin.appendChild(box);
-
-    const stem = document.createElement('span');
-    stem.className = 'club-map-marker__stem';
-    pin.appendChild(stem);
-
-    const dot = document.createElement('span');
-    dot.className = 'club-map-marker__dot';
-    pin.appendChild(dot);
-
-    root.appendChild(pin);
-
-    // the name and the state to the right of the square
+    // the name, the address and the state to the right of the circle
     const text = document.createElement('span');
     text.className = 'club-map-marker__text';
     appendText(text, 'club-map-marker__name', data.name);
+    if (data.address) appendText(text, 'club-map-marker__address', data.address);
     if (data.stateText) appendText(text, 'club-map-marker__state', data.stateText);
     root.appendChild(text);
 
@@ -97,6 +87,42 @@ function createMarkerElement(data, isSelected, onClick) {
     });
 
     return root;
+}
+
+function createCityElement(data, onClick) {
+    const root = document.createElement('div');
+    root.className = 'club-map-city';
+
+    const pill = document.createElement('span');
+    pill.className = 'club-map-city__pill';
+    pill.innerHTML = CITY_ICON;
+    // the only club of a city has no number
+    if (data.count > 1) appendText(pill, 'club-map-city__count', String(data.count));
+    root.appendChild(pill);
+
+    appendText(root, 'club-map-city__name', data.name);
+
+    root.addEventListener('click', function (event) {
+        event.stopPropagation();
+        onClick();
+    });
+
+    return root;
+}
+
+// The zoom decides what the styles show: the cities, the clubs or the clubs with their labels.
+function updateScale(state) {
+    const scale = state.zoom < CLUBS_ZOOM && state.cities.length > 0 ? 'cities'
+        : state.zoom < LABELS_ZOOM ? 'clubs'
+        : 'close';
+
+    if (state.element.dataset.scale !== scale) state.element.dataset.scale = scale;
+}
+
+function setZoom(state, zoom) {
+    if (typeof zoom !== 'number') return;
+    state.zoom = zoom;
+    updateScale(state);
 }
 
 function createUserElement() {
@@ -185,6 +211,7 @@ const googleAdapter = {
         });
 
         state.map.addListener('click', function () { notify(state, 'OnMapClick'); });
+        state.map.addListener('zoom_changed', function () { setZoom(state, state.map.getZoom()); });
     },
 
     addOverlay(state, element, lat, lon) {
@@ -200,7 +227,7 @@ const googleAdapter = {
     fitPoints(state, points) {
         const bounds = new google.maps.LatLngBounds();
         points.forEach(function (point) { bounds.extend({ lat: point.lat, lng: point.lon }); });
-        state.map.fitBounds(bounds, FIT_PADDING);
+        state.map.fitBounds(bounds, { top: FIT_PADDING_Y, right: FIT_PADDING_X, bottom: FIT_PADDING_Y, left: FIT_PADDING_X });
     },
 
     centerOn(state, lat, lon, zoom) {
@@ -251,7 +278,8 @@ const yandexAdapter = {
             layer: 'any',
             onClick: function (object) {
                 if (!object) notify(state, 'OnMapClick');
-            }
+            },
+            onUpdate: function (event) { setZoom(state, event.location.zoom); }
         }));
     },
 
@@ -274,7 +302,7 @@ const yandexAdapter = {
                 bounds: [[Math.min.apply(null, lons), Math.min.apply(null, lats)], [Math.max.apply(null, lons), Math.max.apply(null, lats)]],
                 duration: MOVE_DURATION_MS
             },
-            margin: [FIT_PADDING, FIT_PADDING, FIT_PADDING, FIT_PADDING]
+            margin: [FIT_PADDING_Y, FIT_PADDING_X, FIT_PADDING_Y, FIT_PADDING_X]
         });
     },
 
@@ -418,13 +446,17 @@ window.gizmoGoMap = {
             adapter: adapter,
             map: null,
             dotNetRef: dotNetRef,
+            element: element,
+            zoom: options.zoom,
             markers: new Map(),
+            cities: [],
             selectedId: null,
             user: null
         };
 
         await adapter.create(state, element, options);
         _maps.set(state.id, state);
+        updateScale(state);
 
         const sdk = _sdk[options.provider];
         if (sdk && sdk.authFailed) notify(state, 'OnLoadFailed');
@@ -432,7 +464,7 @@ window.gizmoGoMap = {
         return state.id;
     },
 
-    // Replaces the club markers: [{ id, lat, lon, name, stateText, isOpen }].
+    // Replaces the club markers: [{ id, lat, lon, name, address, stateText, isOpen }].
     setMarkers: function (id, markers) {
         const state = getState(id);
         if (!state) return;
@@ -451,6 +483,18 @@ window.gizmoGoMap = {
         next.forEach(function (data, markerId) {
             if (!state.markers.has(markerId)) addMarker(state, data);
         });
+    },
+
+    // Replaces the city points: [{ lat, lon, name, count }]; a tap is reported with the index of the point.
+    setCities: function (id, cities) {
+        const state = getState(id);
+        if (!state) return;
+
+        state.cities.forEach(function (overlay) { state.adapter.removeOverlay(state, overlay); });
+        state.cities = cities.map(function (data, index) {
+            return state.adapter.addOverlay(state, createCityElement(data, function () { notify(state, 'OnCityClick', index); }), data.lat, data.lon);
+        });
+        updateScale(state);
     },
 
     // Marks the club marker as selected; null clears the selection.
@@ -514,6 +558,7 @@ window.gizmoGoMap = {
 
         try {
             Array.from(state.markers.keys()).forEach(function (markerId) { removeMarker(state, markerId); });
+            state.cities.forEach(function (overlay) { state.adapter.removeOverlay(state, overlay); });
             if (state.user) state.adapter.removeOverlay(state, state.user);
             state.adapter.destroy(state);
         } catch { }

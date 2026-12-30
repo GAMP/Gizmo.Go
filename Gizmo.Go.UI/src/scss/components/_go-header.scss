@@ -30,4 +30,19 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+
+  &__title-scrolled {
+    display: none;
+  }
+
+  .is-heading-scrolled &__title-top {
+    display: none;
+  }
+
+  .is-heading-scrolled &__title-scrolled {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

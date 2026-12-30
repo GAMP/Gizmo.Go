@@ -6,10 +6,10 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Home
 {
     /// <summary>
-    /// Main balance and bonuses cards. A failed or missing balance is shown as a dash. As the client: the balance in the
-    /// currency format of the culture (the server currency options applied at start), the bonuses as a plain number.
+    /// Main balance and points at the bottom of Home. A failed or missing balance is shown as a dash. As the client: the balance in the
+    /// currency format of the culture (the server currency options applied at start), the points as a plain number.
     /// </summary>
-    public partial class BalanceCards : ComponentBase
+    public partial class BalanceBar : ComponentBase
     {
         private const string Unavailable = "—";
 

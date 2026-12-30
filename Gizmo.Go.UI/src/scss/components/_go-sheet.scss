@@ -12,6 +12,14 @@
   justify-content: flex-end;
   padding-top: calc(16px + env(safe-area-inset-top, 0px));
 
+  &__text {
+    @include go-type-body;
+
+    margin: 0;
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
   &__container {
     display: flex;
     flex-direction: column;
@@ -45,6 +53,7 @@
   }
 
   &__panel {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -53,6 +62,15 @@
     border-radius: 20px 20px 0 0;
     background: var(--go-sheet);
     color: var(--go-text);
+
+    // room for the handle over the title
+    &--resizable {
+      padding-top: 20px;
+    }
+
+    &--fixed {
+      height: 80dvh;
+    }
   }
 
   &__title {
@@ -70,6 +88,21 @@
 
     min-height: 0;
     overflow-y: auto;
+  }
+
+  &__panel--fixed &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  // -- Opened to the full height with the handle --
+
+  &__container--expanded,
+  &__container--expanded &__panel,
+  &__container--expanded &__body {
+    flex: 1;
   }
 
   &__actions {

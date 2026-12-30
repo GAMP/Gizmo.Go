@@ -1,0 +1,29 @@
+@use '../themes/default/roles' as *;
+
+.go-sheet-handle {
+  @include go-focus-ring;
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 144px;
+  height: 32px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  cursor: pointer;
+  // the swipe belongs to the handle, not to the page
+  touch-action: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 32px;
+    height: 4px;
+    margin-left: -16px;
+    border-radius: 2px;
+    background: var(--go-text-disabled);
+  }
+}

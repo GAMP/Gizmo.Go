@@ -512,10 +512,10 @@
     <value>Profil</value>
   </data>
   <data name="GO_HOME_MAIN_BALANCE" xml:space="preserve">
-    <value>Ana bakiye</value>
+    <value>Ağ bakiyesi</value>
   </data>
   <data name="GO_HOME_BONUSES" xml:space="preserve">
-    <value>Bonuslar</value>
+    <value>Puanlar</value>
   </data>
   <data name="GO_HOME_TOP_UP" xml:space="preserve">
     <value>Bakiye yükle</value>
@@ -534,9 +534,6 @@
   </data>
   <data name="GO_HOME_RESERVATION_NOT_CONFIRMED" xml:space="preserve">
     <value>Onaylanmadı</value>
-  </data>
-  <data name="GO_HOME_OPEN_RESERVATION" xml:space="preserve">
-    <value>Rezervasyonu aç</value>
   </data>
   <data name="GO_HOME_TODAY" xml:space="preserve">
     <value>Bugün</value>
@@ -665,16 +662,10 @@
     <value>Rezervasyon artık iptal edilemez</value>
   </data>
   <data name="GO_HOME_NEWS_ALL_CLUBS" xml:space="preserve">
-    <value>Tüm kulüpler</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS" xml:space="preserve">
-    <value>Tüm haberler</value>
-  </data>
-  <data name="GO_HOME_ALL_NEWS_TEXT" xml:space="preserve">
-    <value>Haberlerin tam listesini açın</value>
+    <value>Tüm ağ</value>
   </data>
   <data name="GO_HOME_QUICK_CLUBS_MAP" xml:space="preserve">
-    <value>Haritadaki kulüpler</value>
+    <value>Haritada</value>
   </data>
   <data name="GO_HOME_QUICK_RESERVATIONS" xml:space="preserve">
     <value>Rezervasyonlarım</value>
@@ -692,10 +683,7 @@
     <value>Kapalı</value>
   </data>
   <data name="GO_HOME_CLUB_AROUND_THE_CLOCK" xml:space="preserve">
-    <value>Gece gündüz • 24/7</value>
-  </data>
-  <data name="GO_HOME_CLUB_BOOK" xml:space="preserve">
-    <value>Rezervasyon yap</value>
+    <value>24 saat açık</value>
   </data>
   <data name="GO_HOME_NO_CLUBS" xml:space="preserve">
     <value>Kulüp bulunamadı</value>
@@ -704,13 +692,10 @@
     <value>Tüm şehirler</value>
   </data>
   <data name="GO_NEWS_PAGE_TITLE" xml:space="preserve">
-    <value>Haberler</value>
+    <value>Kulüp haberleri</value>
   </data>
   <data name="GO_NEWS_NOT_FOUND" xml:space="preserve">
     <value>Haber bulunamadı.</value>
-  </data>
-  <data name="GO_NEWS_EMPTY" xml:space="preserve">
-    <value>Henüz haber yok.</value>
   </data>
   <data name="GO_LADDER_INFO_TITLE" xml:space="preserve">
     <value>Ladder nasıl çalışır</value>
@@ -856,23 +841,11 @@
   <data name="GO_CLUB_GALLERY_NEXT_PHOTO" xml:space="preserve">
     <value>Sonraki fotoğraf</value>
   </data>
-  <data name="GO_GEN_NO_API_DATA" xml:space="preserve">
-    <value>Veri yok</value>
-  </data>
   <data name="GO_CLUB_PAGE_TITLE" xml:space="preserve">
-    <value>Kulüp</value>
-  </data>
-  <data name="GO_CLUB_ADDRESS" xml:space="preserve">
-    <value>Adres</value>
+    <value>Kulüp hakkında</value>
   </data>
   <data name="GO_CLUB_HOURS" xml:space="preserve">
     <value>Çalışma saatleri</value>
-  </data>
-  <data name="GO_CLUB_CONTACTS" xml:space="preserve">
-    <value>İletişim</value>
-  </data>
-  <data name="GO_CLUB_PRICES" xml:space="preserve">
-    <value>Fiyatlar</value>
   </data>
   <data name="GO_CLUB_RULES" xml:space="preserve">
     <value>Kurallar</value>
@@ -880,17 +853,11 @@
   <data name="GO_CLUB_PRICE_LIST" xml:space="preserve">
     <value>Fiyat listesi</value>
   </data>
-  <data name="GO_CLUB_MORE" xml:space="preserve">
-    <value>Daha fazla</value>
-  </data>
   <data name="GO_CLUB_RULES_CLUB" xml:space="preserve">
     <value>Kulüp kuralları</value>
   </data>
   <data name="GO_CLUB_RULES_BOOKING" xml:space="preserve">
     <value>Rezervasyon kuralları</value>
-  </data>
-  <data name="GO_CLUB_TAP_TO_CALL" xml:space="preserve">
-    <value>Aramak için dokunun</value>
   </data>
   <data name="GO_CLUB_CLOSED" xml:space="preserve">
     <value>Kapalı</value>
@@ -901,23 +868,8 @@
   <data name="GO_CLUB_NOT_FOUND" xml:space="preserve">
     <value>Kulüp bulunamadı</value>
   </data>
-  <data name="GO_CLUB_TODAY" xml:space="preserve">
-    <value>Bugün — {0}</value>
-  </data>
-  <data name="GO_CLUB_FREE_PCS_COUNT" xml:space="preserve">
-    <value>{0} bilgisayar boş</value>
-  </data>
   <data name="GO_CLUB_PRICE_FROM_HOUR" xml:space="preserve">
     <value>{0}/saat'ten</value>
-  </data>
-  <data name="GO_CLUB_PRICE_FROM" xml:space="preserve">
-    <value></value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR" xml:space="preserve">
-    <value>/saat'ten</value>
-  </data>
-  <data name="GO_CLUB_PER_HOUR_SHORT" xml:space="preserve">
-    <value>/saat'ten</value>
   </data>
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Rezervasyon</value>
@@ -1364,16 +1316,13 @@
     <value>Haritadaki kulüpler</value>
   </data>
   <data name="GO_CLUBS_MAP_SEARCH_PLACEHOLDER" xml:space="preserve">
-    <value>Kulüp adı veya adres</value>
-  </data>
-  <data name="GO_CLUBS_MAP_FOUND" xml:space="preserve">
-    <value>Bulunan: {0}</value>
+    <value>Ad veya adres</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TITLE" xml:space="preserve">
     <value>Kulüp bulunamadı</value>
   </data>
   <data name="GO_CLUBS_MAP_NOT_FOUND_TEXT" xml:space="preserve">
-    <value>Aramayı değiştirmeyi veya başka bir şehir seçmeyi deneyin.</value>
+    <value>“{0}” için sonuç yok. Aramayı değiştirmeyi deneyin.</value>
   </data>
   <data name="GO_CLUBS_MAP_LOAD_FAILED" xml:space="preserve">
     <value>Harita yüklenemedi</value>
@@ -1398,12 +1347,6 @@
   </data>
   <data name="GO_GEN_DISTANCE_KM" xml:space="preserve">
     <value>{0} km</value>
-  </data>
-  <data name="GO_CLUB_TOTAL_DEVICES" xml:space="preserve">
-    <value>Toplam cihaz</value>
-  </data>
-  <data name="GO_CLUB_FREE_DEVICES" xml:space="preserve">
-    <value>Boş cihaz</value>
   </data>
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Kurallar yükleniyor…</value>
@@ -1593,5 +1536,77 @@
   </data>
   <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
     <value>Uygulamaya girmek için e-posta adresinizi girin.</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_ONE" xml:space="preserve">
+    <value>{0} kulüp</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_FEW" xml:space="preserve">
+    <value>{0} kulüp</value>
+  </data>
+  <data name="GO_CLUBS_COUNT_MANY" xml:space="preserve">
+    <value>{0} kulüp</value>
+  </data>
+  <data name="GO_CLUBS_MAP_ALL" xml:space="preserve">
+    <value>Tümü: {0}</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SINGLE_TITLE" xml:space="preserve">
+    <value>Haritada kulüp</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_CLEAR" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="GO_CLUBS_MAP_UPDATING" xml:space="preserve">
+    <value>Sonuçlar güncelleniyor…</value>
+  </data>
+  <data name="GO_CLUBS_MAP_NOT_FOUND_CITY_TEXT" xml:space="preserve">
+    <value>Seçilen şehirde “{0}” için sonuç yok. Diğer şehirlere bakın.</value>
+  </data>
+  <data name="GO_CLUBS_MAP_SEARCH_ALL_CITIES" xml:space="preserve">
+    <value>Tüm şehirlerde ara</value>
+  </data>
+  <data name="GO_CLUB_CALL" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="GO_CLUB_CALL_TITLE" xml:space="preserve">
+    <value>Kulüp aransın mı?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE" xml:space="preserve">
+    <value>Yol tarifi</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_TITLE" xml:space="preserve">
+    <value>Google Haritalar açılsın mı?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_GOOGLE_BUTTON" xml:space="preserve">
+    <value>Google Haritalar'da aç</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_TITLE" xml:space="preserve">
+    <value>Yandex Haritalar açılsın mı?</value>
+  </data>
+  <data name="GO_CLUB_ROUTE_YANDEX_BUTTON" xml:space="preserve">
+    <value>Yandex Haritalar'da aç</value>
+  </data>
+  <data name="GO_CLUB_GALLERY_OPEN" xml:space="preserve">
+    <value>Tüm fotoğraflar</value>
+  </data>
+  <data name="GO_HOME_CITY_TITLE" xml:space="preserve">
+    <value>Şehir</value>
+  </data>
+  <data name="GO_NEWS_PREVIOUS" xml:space="preserve">
+    <value>Önceki haber</value>
+  </data>
+  <data name="GO_NEWS_NEXT" xml:space="preserve">
+    <value>Sonraki haber</value>
+  </data>
+  <data name="GO_RULES_SECTION_TIME" xml:space="preserve">
+    <value>Saat ve yerler</value>
+  </data>
+  <data name="GO_RULES_SECTION_PAYMENT" xml:space="preserve">
+    <value>Ödeme</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="GO_SHEET_RESIZE" xml:space="preserve">
+    <value>Panelin yüksekliğini değiştir</value>
   </data>
 </root>

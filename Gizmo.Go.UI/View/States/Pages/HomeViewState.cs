@@ -26,7 +26,7 @@ namespace Gizmo.Go.UI.View.States.Pages
         public string? ProfilePictureDataUrl => _profilePictureService.DataUrl;
 
         /// <summary>
-        /// Gets whether a map provider is configured: the "Clubs on the map" action is shown. False until the options are loaded.
+        /// Gets whether a map provider is configured: the "On the map" action is shown. False until the options are loaded.
         /// </summary>
         public bool IsMapAvailable { get; internal set; }
 
@@ -96,5 +96,14 @@ namespace Gizmo.Go.UI.View.States.Pages
         public IReadOnlyList<Branch> ShownClubs => SelectedCity is not { } city
             ? Clubs.Value ?? []
             : (Clubs.Value ?? []).Where(club => string.Equals(club.City?.Trim(), city, StringComparison.OrdinalIgnoreCase)).ToList();
+
+        /// <summary>
+        /// Gets the shown clubs by city; the clubs without a city are the last group with an empty key.
+        /// </summary>
+        public IReadOnlyList<IGrouping<string, Branch>> ClubGroups => ShownClubs
+            .GroupBy(club => club.City?.Trim() ?? string.Empty, StringComparer.OrdinalIgnoreCase)
+            .OrderBy(group => group.Key.Length == 0)
+            .ThenBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
+            .ToList();
     }
 }

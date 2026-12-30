@@ -1,0 +1,32 @@
+@use '../themes/default/roles' as *;
+
+.go-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__button {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--go-surface);
+    color: var(--go-text);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+  }
+
+  &__count {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+  }
+}

@@ -20,7 +20,7 @@ namespace Gizmo.Go.UI.Components.Home
         public bool IsLoading { get; set; }
 
         /// <summary>
-        /// Gets or sets the callback of "Open reservation".
+        /// Raised when the card is tapped.
         /// </summary>
         [Parameter]
         public EventCallback OnOpen { get; set; }
@@ -33,7 +33,7 @@ namespace Gizmo.Go.UI.Components.Home
 
         private bool ShowClubTimeHint => ReservationDisplayHelper.IsClubTimeHintNeeded(Reservation!);
 
-        // an active reservation keeps the green pill, a waiting one takes the color of its payment
+        // an active reservation keeps the green text, a waiting one takes the color of its payment
         private string StatusModifier => Reservation!.Status == GoReservationStatus.Active ? "" : Reservation.PaymentStatus switch
         {
             GoReservationPaymentStatus.PartiallySatisfied => "reservation-card__status--partial",

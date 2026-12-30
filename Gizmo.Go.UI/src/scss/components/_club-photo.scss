@@ -1,0 +1,117 @@
+// ============================================
+// Club photos: a photo or an icon, the photo with the tap halves, the gallery.
+// ============================================
+@use '../themes/default/roles' as *;
+
+.club-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--go-control);
+  color: var(--go-text-secondary);
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.club-viewer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--go-surface);
+  touch-action: pan-y;
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+
+  &__half {
+    @include go-focus-ring;
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &--next {
+      right: 0;
+      left: auto;
+    }
+  }
+}
+
+.club-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+
+  &__photo {
+    height: min(486px, 60vh);
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  &__pager .go-pager__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 74px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 15px;
+    background: var(--go-surface);
+    color: var(--go-text);
+  }
+
+  &__thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px 6px;
+  }
+
+  &__thumb {
+    @include go-focus-ring;
+
+    position: relative;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--go-surface);
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--current::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--go-action);
+      border-radius: 8px;
+    }
+  }
+}

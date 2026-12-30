@@ -1,11 +1,10 @@
-@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
 
-// Quick actions: two or three tiles of equal width with a tinted icon box.
 .quick-actions {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: $spacing-sm;
+  gap: 8px;
 
   // the set of tiles is not known yet: the row keeps its height and is shown once
   &--pending {
@@ -14,49 +13,26 @@
 }
 
 .quick-action {
+  @include go-focus-ring;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: $spacing-sm;
+  gap: 8px;
   min-width: 0;
-  padding: 12px;
-  border: 1px solid $color-home-card-border;
-  border-radius: 12px;
-  background: $color-home-card;
-  color: $color-home-text-secondary;
-  font-family: 'Noto Sans', $font-family-base;
-  text-align: center;
+  min-height: 76px;
+  padding: 13px 4px;
+  border-radius: 14px;
+  background: var(--go-surface);
+  color: var(--go-action);
   cursor: pointer;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-
-  &__icon {
-    @include flex-center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-
-    &--blue {
-      background: rgba($color-welcome-accent-mid, 0.11);
-      color: $color-welcome-accent-mid;
-    }
-
-    &--violet {
-      background: rgba($color-home-violet, 0.11);
-      color: $color-home-violet;
-    }
-
-    &--white {
-      background: rgba($color-text-on-primary, 0.11);
-      color: $color-text-on-primary;
-    }
-  }
 
   &__label {
+    @include go-type-small;
+
     max-width: 100%;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 14px;
-    @include text-truncate;
+    color: var(--go-text);
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 }

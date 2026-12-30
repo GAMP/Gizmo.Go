@@ -1,8 +1,10 @@
 using Gizmo.Go.Core.Models.Auth;
+using Gizmo.Go.Core.Models.Branch;
 using Gizmo.Go.Core.Models.Notification;
 using Gizmo.Go.Core.Models.Options;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.Core.Services.Notification;
+using Gizmo.Go.UI.Components.Map;
 using Gizmo.Go.UI.Helpers;
 using Gizmo.Go.UI.Services.Common;
 using Gizmo.Go.UI.View.States.Pages;
@@ -16,8 +18,8 @@ using Microsoft.Extensions.Logging;
 namespace Gizmo.Go.UI.View.Services.Pages
 {
     /// <summary>
-    /// "Clubs on the map": the map of the clubs with a point, the city selector, the search over the loaded clubs and the club
-    /// card. A return to the screen reloads the clubs and keeps the selection while the club still exists.
+    /// "Clubs on the map": the map of the clubs with a point, the panel with the search over the loaded clubs and the city
+    /// choice, and the club card. The only club is always selected. A return to the screen reloads the clubs and keeps the selection while the club still exists.
     /// </summary>
     [Register()]
     [Route(NavigationHelper.ClubsMapRoute)]
@@ -29,6 +31,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private readonly IMobileOptionsService _mobileOptionsService;
         private readonly IBranchProvider _branchProvider;
         private readonly IDeviceLocationService _locationService;
+        private readonly IClubContactService _contactService;
         private readonly IGizmoGoNotificationsService _notificationsService;
         private readonly ILocalizationService _localizationService;
         private readonly NavigationService _navigationService;
@@ -47,6 +50,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IMobileOptionsService mobileOptionsService,
             IBranchProvider branchProvider,
             IDeviceLocationService locationService,
+            IClubContactService contactService,
             IGizmoGoNotificationsService notificationsService,
             ILocalizationService localizationService,
             NavigationService navigationService) : base(viewState, logger, serviceProvider)
@@ -55,6 +59,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _mobileOptionsService = mobileOptionsService;
             _branchProvider = branchProvider;
             _locationService = locationService;
+            _contactService = contactService;
             _notificationsService = notificationsService;
             _localizationService = localizationService;
             _navigationService = navigationService;
@@ -84,15 +89,64 @@ namespace Gizmo.Go.UI.View.Services.Pages
         public Task ReloadClubsAsync() => LoadClubsAsync(GetLoadToken());
 
         /// <summary>
-        /// Shows the clubs of the city (null shows all clubs); the card of a club of another city closes.
+        /// Shows the clubs of the city (null shows all clubs); the card of a club of another city closes. A choice in the open
+        /// panel returns to the results.
         /// </summary>
         public void SelectCity(string? city)
         {
             ViewState.SelectedCity = city;
+
+            if (ViewState.Panel == ClubsMapPanel.Cities)
+                ViewState.Panel = ClubsMapPanel.Results;
+
             // the camera fits the clubs of the new city instead of staying on the club of the query
             ViewState.FocusClubId = null;
             ClearSelectionOfHiddenClub();
             RaiseViewStateChanged();
+        }
+
+        /// <summary>
+        /// Opens a city point: the only club of it or all its clubs.
+        /// </summary>
+        public void OpenCityPoint(ClubMapCity point)
+        {
+            if (point.ClubId is { } clubId)
+                FocusClub(clubId);
+            else
+                SelectCity(point.Label);
+        }
+
+        /// <summary>
+        /// Shows all the clubs of all cities on the map.
+        /// </summary>
+        public void ShowAllClubs()
+        {
+            ViewState.SelectedCity = null;
+            ViewState.SelectedClubId = null;
+            ViewState.FocusClubId = null;
+            ViewState.CameraRequest++;
+            RaiseViewStateChanged();
+        }
+
+        public void OpenResults() => SetPanel(ClubsMapPanel.Results);
+
+        public void CollapsePanel() => SetPanel(ClubsMapPanel.Collapsed);
+
+        public void ToggleCities() => SetPanel(ViewState.Panel == ClubsMapPanel.Cities ? ClubsMapPanel.Results : ClubsMapPanel.Cities);
+
+        /// <summary>
+        /// Shows the found club on the map; a club without a point opens its page.
+        /// </summary>
+        public void OpenResult(int clubId)
+        {
+            if (ViewState.Markers.All(marker => marker.Id != clubId))
+            {
+                OpenClub(clubId);
+                return;
+            }
+
+            ViewState.Panel = ClubsMapPanel.Collapsed;
+            FocusClub(clubId);
         }
 
         /// <summary>
@@ -120,7 +174,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         }
 
         /// <summary>
-        /// Clears the search: the map is shown again.
+        /// Clears the search text; the city is kept.
         /// </summary>
         public void ClearSearch()
         {
@@ -148,7 +202,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         /// </summary>
         public void ClearSelection()
         {
-            if (ViewState.SelectedClubId is null)
+            if (ViewState.SelectedClubId is null || ViewState.Clubs.Value is { Count: 1 })
                 return;
 
             ViewState.SelectedClubId = null;
@@ -186,10 +240,24 @@ namespace Gizmo.Go.UI.View.Services.Pages
         public void OpenClub(int id) => _navigationService.NavigateTo(NavigationHelper.GetClubRoute(id), NavigationHelper.InAppNavigation);
 
         /// <summary>
-        /// Leaves the screen; an entry opened directly (without an app history) opens Home.
+        /// Opens the booking of the club.
+        /// </summary>
+        public void OpenBooking(int id) => _navigationService.NavigateTo(NavigationHelper.GetBookingRoute(id), NavigationHelper.InAppNavigation);
+
+        public Task OpenRouteAsync(Branch club) => _contactService.OpenRouteAsync(club, ViewState.MapProvider);
+
+        /// <summary>
+        /// Closes the open panel, otherwise leaves the screen; an entry opened directly (without an app history) opens Home.
         /// </summary>
         /// <param name="historyEntryState">History entry state of the current screen.</param>
-        public Task CloseAsync(string? historyEntryState) => _navigationService.GoBackOrNavigateAsync(historyEntryState, NavigationHelper.HomePage);
+        public Task BackAsync(string? historyEntryState)
+        {
+            if (ViewState.Panel == ClubsMapPanel.Collapsed)
+                return _navigationService.GoBackOrNavigateAsync(historyEntryState, NavigationHelper.HomePage);
+
+            CollapsePanel();
+            return Task.CompletedTask;
+        }
 
         protected override Task OnInitializing(CancellationToken ct)
         {
@@ -207,7 +275,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         protected override Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
         {
-            // an unauthenticated user is redirected to Welcome by the page, the secured calls would only fail
+            // an unauthenticated user is redirected by the page, the secured calls would only fail
             if (_authService.State != AuthState.Authenticated)
                 return Task.CompletedTask;
 
@@ -218,6 +286,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             CancelLoad();
             _searchCts?.Cancel();
+            // a text whose pause was cut off by the navigation is not left pending
+            ViewState.AppliedSearchText = ViewState.SearchText.Trim();
+            ViewState.Panel = ClubsMapPanel.Collapsed;
             return base.OnNavigatedOut(navigationParameters, cancellationToken);
         }
 
@@ -233,6 +304,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.SelectedCity = null;
             ViewState.SearchText = string.Empty;
             ViewState.AppliedSearchText = string.Empty;
+            ViewState.Panel = ClubsMapPanel.Collapsed;
             ViewState.SelectedClubId = null;
             ViewState.FocusClubId = null;
             _requestedClubId = null;
@@ -322,6 +394,13 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             ClearSelectionOfHiddenClub();
             ApplyRequestedClub();
+
+            if (ViewState.Clubs.Value is [var onlyClub])
+            {
+                ViewState.SelectedClubId = onlyClub.Id;
+                ViewState.FocusClubId = onlyClub.Id;
+            }
+
             DebounceViewStateChanged();
         }
 
@@ -346,6 +425,23 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.SelectedClubId = id;
             ViewState.FocusClubId = id;
             _requestedClubId = null;
+        }
+
+        private void SetPanel(ClubsMapPanel panel)
+        {
+            if (ViewState.Panel == panel)
+                return;
+
+            ViewState.Panel = panel;
+            RaiseViewStateChanged();
+        }
+
+        private void FocusClub(int clubId)
+        {
+            ViewState.SelectedClubId = clubId;
+            ViewState.FocusClubId = clubId;
+            ViewState.CameraRequest++;
+            RaiseViewStateChanged();
         }
 
         private void ClearSelectionOfHiddenClub()
