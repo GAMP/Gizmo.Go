@@ -1,7 +1,9 @@
+using Gizmo.Go.Core.Models.Agreements;
 using Gizmo.Go.Core.Models.Booking;
 using Gizmo.Go.Core.Models.Branch;
 using Gizmo.Go.Core.Models.Notification;
 using Gizmo.Go.Core.Models.Payment;
+using Gizmo.Go.Core.Models.Settings;
 using Gizmo.Go.Core.Services;
 using Gizmo.Go.Core.Services.Notification;
 using Gizmo.Go.UI.Helpers;
@@ -18,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace Gizmo.Go.UI.View.Services.Pages
 {
     /// <summary>
-    /// Booking of PCs in a club: session, PC selection and confirmation on one page (<see cref="NavigationHelper.BookingRoute"/>).
+    /// Booking of PCs in a club: rules, session, PC selection and order on one page (<see cref="NavigationHelper.BookingRoute"/>).
     /// The route has a parameter, which the navigation events of the view services do not match, so the page starts the
     /// load with the id from the route and applies the step of the query.
     /// </summary>
@@ -26,12 +28,12 @@ namespace Gizmo.Go.UI.View.Services.Pages
     public sealed class BookingViewService : ViewStateServiceBase<BookingViewState>
     {
         private const int GroupColorCount = 6;
-        private const int OtherTabColumns = 4;
-
-        private static readonly int[] DurationChoices = [60, 120, 180, 240, 300, 360, 480];
+        private const int OtherTabColumns = 6;
 
         private readonly IBookingService _bookingService;
         private readonly IBranchProvider _branchProvider;
+        private readonly IUserAgreementsService _userAgreementsService;
+        private readonly IBookingRulesService _bookingRulesService;
         private readonly IUserBalanceStateService _balanceStateService;
         private readonly IPaymentService _paymentService;
         private readonly IExternalLauncher _externalLauncher;
@@ -44,6 +46,9 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private CancellationTokenSource? _loadCts;
         private int _clubId;
         private string? _historyEntryState;
+        private BookingRulesAcceptance _currentRules = new();
+        private BookingRulesAcceptance _acceptedRules = new();
+        private bool _isClubRulesShown;
 
         public BookingViewService(
             BookingViewState viewState,
@@ -51,6 +56,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
             IServiceProvider serviceProvider,
             IBookingService bookingService,
             IBranchProvider branchProvider,
+            IUserAgreementsService userAgreementsService,
+            IBookingRulesService bookingRulesService,
             IUserBalanceStateService balanceStateService,
             IPaymentService paymentService,
             IExternalLauncher externalLauncher,
@@ -63,6 +70,8 @@ namespace Gizmo.Go.UI.View.Services.Pages
             _jsRuntimeService = jsRuntimeService;
             _bookingService = bookingService;
             _branchProvider = branchProvider;
+            _userAgreementsService = userAgreementsService;
+            _bookingRulesService = bookingRulesService;
             _balanceStateService = balanceStateService;
             _paymentService = paymentService;
             _externalLauncher = externalLauncher;
@@ -89,7 +98,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         private CancellationToken Token => (_loadCts ??= new CancellationTokenSource()).Token;
 
         /// <summary>
-        /// Starts the booking of a club: clears the flow and loads the club and the reservation options.
+        /// Starts the booking of a club: clears the flow and loads the club, its rules and the reservation options.
         /// </summary>
         public async Task LoadAsync(int id)
         {
@@ -102,15 +111,24 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             await Task.WhenAll(
                 ViewState.Club.LoadAsync(ct => _branchProvider.GetDetailsAsync(id, ct), Logger, "booking club", RaiseViewStateChanged, cts.Token),
-                ViewState.Options.LoadAsync(ct => _bookingService.GetOptionsAsync(ct)!, Logger, "booking options", RaiseViewStateChanged, cts.Token));
+                ViewState.Options.LoadAsync(ct => _bookingService.GetOptionsAsync(ct)!, Logger, "booking options", RaiseViewStateChanged, cts.Token),
+                ViewState.Agreements.LoadAsync(ct => _userAgreementsService.GetAsync(ct)!, Logger, "booking club rules", RaiseViewStateChanged, cts.Token));
 
             if (cts.IsCancellationRequested)
                 return;
 
             ViewState.IsNotFound = !ViewState.Club.HasError && ViewState.Club.Value is null;
 
-            if (Club is { } club && ViewState.Options.Value is { } options)
+            if (Club is { } club && ViewState.Options.Value is { } options && ViewState.Agreements.Value is { } agreements)
+            {
                 Initialize(club, options);
+                await InitializeRulesAsync(agreements, options);
+
+                if (cts.IsCancellationRequested)
+                    return;
+
+                ViewState.IsReady = true;
+            }
 
             RaiseViewStateChanged();
         }
@@ -170,10 +188,18 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         /// <summary>
         /// Returns to the previous step (the club page from step 1); a direct entry replaces itself with the previous screen.
+        /// The rules are no history entries: the booking rules return to the club rules when both were shown.
         /// </summary>
         /// <param name="historyEntryState">History entry state of the current screen.</param>
         public Task BackAsync(string? historyEntryState)
         {
+            if (ViewState.Step == 1 && ViewState.RulesStep == BookingRulesStep.Booking && _isClubRulesShown)
+            {
+                ViewState.RulesStep = BookingRulesStep.Club;
+                RaiseViewStateChanged();
+                return Task.CompletedTask;
+            }
+
             var fallback = ViewState.Step <= 1
                 ? NavigationHelper.GetClubRoute(_clubId)
                 : NavigationHelper.GetBookingRoute(_clubId, ViewState.Step - 1);
@@ -182,18 +208,33 @@ namespace Gizmo.Go.UI.View.Services.Pages
         }
 
         /// <summary>
-        /// Leaves the booking for the club page; no reservation is created. The flow entries are left behind in the
-        /// history, so a back step from the club page does not return into the booking.
+        /// Accepts the shown rules and opens the next screen. The acceptance is kept on the device.
         /// </summary>
-        public async Task CloseAsync()
+        public async Task AcceptRulesAsync()
         {
-            var clubId = _clubId;
-            var isStartedInApp = ViewState.IsFlowStartedInApp;
-            var left = await _navigationService.LeaveFlowAsync(_jsRuntimeService, ViewState.FlowEntries);
+            if (ViewState.RulesStep == BookingRulesStep.None)
+                return;
 
-            // stepped back to the club page itself; otherwise (a direct entry) the remaining entry becomes the club page
-            if (!left || !isStartedInApp)
-                _navigationService.NavigateTo(NavigationHelper.GetClubRoute(clubId), new NavigationOptions { ReplaceHistoryEntry = true });
+            var isClub = ViewState.RulesStep == BookingRulesStep.Club;
+
+            _acceptedRules = new BookingRulesAcceptance
+            {
+                ClubRules = isClub ? _currentRules.ClubRules : _acceptedRules.ClubRules,
+                BookingRules = isClub ? _acceptedRules.BookingRules : _currentRules.BookingRules
+            };
+
+            ViewState.RulesStep = isClub ? GetBookingRulesStep() : BookingRulesStep.None;
+            RaiseViewStateChanged();
+
+            try
+            {
+                await _bookingRulesService.AcceptAsync(_clubId, _acceptedRules);
+            }
+            catch (Exception ex)
+            {
+                // the rules are shown again at the next booking
+                Logger.LogError(ex, "Cannot store the accepted booking rules.");
+            }
         }
 
         /// <summary>
@@ -215,17 +256,30 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.Date = date;
 
             // the chosen time may be in the past on another day (today)
-            if (ViewState.StartTime is { } time && Club is { } club && !BookingTimeHelper.IsSlotSelectable(club, date, time))
-            {
-                ViewState.StartTime = null;
-            }
+            if (Club is { } club)
+                RefreshTimeChoice(club);
 
             SessionChanged();
         }
 
+        /// <summary>
+        /// Selects the hour of the start; the minutes stay when the hour has them.
+        /// </summary>
+        public void SelectHour(int hour)
+        {
+            var slots = ViewState.Slots.Where(slot => slot.Hour == hour).ToList();
+
+            if (slots.Count == 0)
+                return;
+
+            // the minutes stay when the new hour has them
+            var sameMinutes = new TimeOnly(hour, ViewState.StartTime?.Minute ?? 0);
+            SelectStartTime(slots.Contains(sameMinutes) ? sameMinutes : slots[0]);
+        }
+
         public void SelectStartTime(TimeOnly time)
         {
-            if (ViewState.IsBusy)
+            if (ViewState.IsBusy || ViewState.StartTime == time || !ViewState.Slots.Contains(time))
                 return;
 
             ViewState.StartTime = time;
@@ -234,7 +288,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         public void SelectDuration(int minutes)
         {
-            if (ViewState.IsBusy)
+            if (ViewState.IsBusy || ViewState.Duration == minutes)
                 return;
 
             ViewState.Duration = minutes;
@@ -249,6 +303,12 @@ namespace Gizmo.Go.UI.View.Services.Pages
         {
             if (ViewState.IsBusy || !ViewState.HasSession)
                 return;
+
+            if (IsStartPassed())
+            {
+                await HandleTimePassedAsync();
+                return;
+            }
 
             var token = Token;
             ViewState.IsBusy = true;
@@ -297,12 +357,27 @@ namespace Gizmo.Go.UI.View.Services.Pages
         public void SelectTab(int key)
         {
             ViewState.SelectedTabKey = key;
+            ViewState.Zoom = GetFitZoom();
             RaiseViewStateChanged();
         }
 
         public void SetMapView(bool isMap)
         {
             ViewState.IsMapView = isMap;
+            RaiseViewStateChanged();
+        }
+
+        /// <summary>
+        /// Adds the host group to the filter or removes it; the hidden hosts stay selected.
+        /// </summary>
+        public void ToggleGroup(int groupId)
+        {
+            var groups = ViewState.GroupFilter.ToHashSet();
+
+            if (!groups.Remove(groupId))
+                groups.Add(groupId);
+
+            ViewState.GroupFilter = groups;
             RaiseViewStateChanged();
         }
 
@@ -313,15 +388,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         /// <summary>
         /// Fits the map of the selected tab to the screen width.
         /// </summary>
-        public void ZoomFit()
-        {
-            var columns = ViewState.Tabs.FirstOrDefault(tab => tab.Key == ViewState.SelectedTabKey)?.Hosts
-                .Select(host => host.Column + 1)
-                .DefaultIfEmpty(1)
-                .Max() ?? 1;
-
-            SetZoom(MapZoom.GetFit(columns));
-        }
+        public void ZoomFit() => SetZoom(GetFitZoom());
 
         public void ToggleHost(int hostId)
         {
@@ -341,39 +408,23 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             ViewState.SelectedHostIds = selected;
             ViewState.Offer = null;
-
-            // the next selection opens the panel expanded again
-            if (selected.Count == 0)
-                ViewState.IsSummaryExpanded = true;
-
-            RaiseViewStateChanged();
-        }
-
-        public void ClearHosts()
-        {
-            if (ViewState.IsBusy)
-                return;
-
-            ViewState.SelectedHostIds = [];
-            ViewState.IsSummaryExpanded = true;
-            ViewState.Offer = null;
-            RaiseViewStateChanged();
-        }
-
-        public void ToggleSummary()
-        {
-            ViewState.IsSummaryExpanded = !ViewState.IsSummaryExpanded;
             RaiseViewStateChanged();
         }
 
         /// <summary>
-        /// Creates the offer for the selected hosts and opens the confirmation. A host that is no longer free or has no
+        /// Creates the offer for the selected hosts and opens the order. A host that is no longer free or has no
         /// price shows the "host already taken" sheet.
         /// </summary>
         public async Task ContinueAsync()
         {
             if (ViewState.IsBusy || ViewState.SelectedHostIds.Count == 0 || !TryGetStartUtc(out var startUtc))
                 return;
+
+            if (IsStartPassed())
+            {
+                await HandleTimePassedAsync();
+                return;
+            }
 
             var token = Token;
             ViewState.IsBusy = true;
@@ -420,15 +471,14 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         public void SelectAmountKind(BookingAmountKind kind)
         {
+            if (ViewState.IsBusy)
+                return;
+
             ViewState.AmountKind = kind;
 
             // an online payment pays only the whole amount: the minimum is paid from the balance
             if (ViewState.PaymentMethod == BookingPaymentMethodKind.Pay && !ViewState.IsFullAmount)
                 ViewState.PaymentMethod = BookingPaymentMethodKind.Balance;
-
-            // the missing amount depends on the chosen amount
-            if (ViewState.PaymentMethod == BookingPaymentMethodKind.TopUp && !ViewState.IsTopUpAmountChosen && ViewState.PaymentOptions.Value is { } options)
-                SuggestTopUpAmount(options);
 
             RaiseViewStateChanged();
         }
@@ -438,101 +488,11 @@ namespace Gizmo.Go.UI.View.Services.Pages
             if (ViewState.IsBusy || ViewState.PaymentMethod == kind)
                 return;
 
-            if ((kind == BookingPaymentMethodKind.TopUp && !ViewState.IsTopUpAvailable)
-                || (kind == BookingPaymentMethodKind.Pay && (!ViewState.IsOnlinePayAvailable || !ViewState.IsFullAmount)))
-            {
+            if (kind == BookingPaymentMethodKind.Pay && (ViewState.PayMethodId is null || !ViewState.IsFullAmount))
                 return;
-            }
 
             ViewState.PaymentMethod = kind;
-
-            if (kind == BookingPaymentMethodKind.TopUp)
-                PrepareTopUp(ViewState.PaymentOptions.Value!);
-            else if (kind == BookingPaymentMethodKind.Pay)
-                ViewState.PayMethodId ??= ViewState.PaymentOptions.Value!.Methods[0].Id;
-
             RaiseViewStateChanged();
-        }
-
-        public void SelectTopUpPreset(decimal amount)
-        {
-            ViewState.TopUpAmount = amount;
-            ViewState.IsTopUpCustom = false;
-            ViewState.IsTopUpAmountChosen = true;
-            ViewState.TopUpAmountError = TopUpAmountError.None;
-            RaiseViewStateChanged();
-        }
-
-        public void SelectTopUpCustom()
-        {
-            ViewState.IsTopUpCustom = true;
-            ViewState.IsTopUpAmountChosen = true;
-            ViewState.TopUpAmount = TopUpAmountHelper.TryParse(ViewState.TopUpCustomText, out var amount) ? amount : null;
-            ViewState.TopUpAmountError = TopUpAmountError.None;
-            RaiseViewStateChanged();
-        }
-
-        public void SetTopUpCustomText(string text)
-        {
-            ViewState.TopUpCustomText = text;
-            ViewState.IsTopUpCustom = true;
-            ViewState.IsTopUpAmountChosen = true;
-            ViewState.TopUpAmount = TopUpAmountHelper.TryParse(text, out var amount) ? amount : null;
-            ViewState.TopUpAmountError = TopUpAmountError.None;
-            RaiseViewStateChanged();
-        }
-
-        /// <summary>
-        /// Tops up the balance online in the payment sheet; a completed top up that covers the amount makes the balance
-        /// the payment method, and the user books from it.
-        /// </summary>
-        public async Task TopUpAsync()
-        {
-            if (ViewState.IsBusy || ViewState.PaymentOptions.Value is not { } options)
-                return;
-
-            var error = TopUpAmountHelper.Validate(options, ViewState.TopUpAmount, ViewState.IsTopUpCustom);
-
-            if (error != TopUpAmountError.None || ViewState.TopUpMethodId is not { } methodId)
-            {
-                ViewState.TopUpAmountError = error;
-                RaiseViewStateChanged();
-                return;
-            }
-
-            ViewState.IsBusy = true;
-            RaiseViewStateChanged();
-
-            IDisposable? placeholder = null;
-
-            try
-            {
-                // the window for the payment page is opened in the click, so the browser does not block it
-                placeholder = await OpenPlaceholderAsync();
-                var result = await _dialogService.ShowPaymentDialogAsync(PaymentRequest.TopUpStart(ViewState.TopUpAmount!.Value, methodId, placeholder));
-                placeholder = null;
-
-                if (result.Outcome == PaymentDialogOutcome.Completed)
-                {
-                    // the sheet has already refreshed the shared balance
-                    if (ViewState.MissingAmount == 0 && ViewState.Balance.Value is not null)
-                        ViewState.PaymentMethod = BookingPaymentMethodKind.Balance;
-                    else if (!ViewState.IsTopUpAmountChosen)
-                        SuggestTopUpAmount(options);
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Cannot top up the balance.");
-                await _notificationsService.ShowAsync(_localizationService.GetString(nameof(Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED)), GoNotificationType.Error);
-            }
-            finally
-            {
-                ViewState.IsBusy = false;
-                RaiseViewStateChanged();
-            }
-
-            await CloseUnusedAsync(placeholder);
         }
 
         public Task RetryBalanceAsync() => _balanceStateService.RefreshAsync();
@@ -555,9 +515,78 @@ namespace Gizmo.Go.UI.View.Services.Pages
         }
 
         /// <summary>
-        /// Books the offer: pays exactly the chosen amount from the deposit and creates the reservation.
+        /// Books the offer: pays exactly the chosen amount and creates the reservation. A missing amount of the balance is
+        /// topped up first.
         /// </summary>
         public async Task BookAsync()
+        {
+            if (ViewState.IsBusy || ViewState.Offer is null || !ViewState.CanBook)
+                return;
+
+            if (IsStartPassed())
+            {
+                await HandleTimePassedAsync();
+                return;
+            }
+
+            if (ViewState.IsTopUpNeeded)
+            {
+                var token = Token;
+
+                if (!await TopUpMissingAsync() || token.IsCancellationRequested)
+                    return;
+
+                // the payment takes a while
+                if (IsStartPassed())
+                {
+                    await HandleTimePassedAsync();
+                    return;
+                }
+            }
+
+            await BookOfferAsync();
+        }
+
+        // tops up the missing amount in the payment sheet; true when the balance covers the payment
+        private async Task<bool> TopUpMissingAsync()
+        {
+            if (ViewState.TopUpAmount is not { } amount || ViewState.PayMethodId is not { } methodId)
+                return false;
+
+            ViewState.IsBusy = true;
+            ViewState.HasActionError = false;
+            RaiseViewStateChanged();
+
+            IDisposable? placeholder = null;
+            var isCovered = false;
+
+            try
+            {
+                // the window for the payment page is opened in the click, so the browser does not block it
+                placeholder = await OpenPlaceholderAsync();
+                var result = await _dialogService.ShowPaymentDialogAsync(PaymentRequest.TopUpStart(amount, methodId, placeholder));
+                placeholder = null;
+
+                // the sheet has already refreshed the shared balance
+                isCovered = result.Outcome == PaymentDialogOutcome.Completed && ViewState.Balance.Value is not null && ViewState.MissingAmount == 0;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot top up the balance.");
+                await _notificationsService.ShowAsync(_localizationService.GetString(nameof(Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED)), GoNotificationType.Error);
+            }
+            finally
+            {
+                ViewState.IsBusy = false;
+                RaiseViewStateChanged();
+            }
+
+            await CloseUnusedAsync(placeholder);
+
+            return isCovered;
+        }
+
+        private async Task BookOfferAsync()
         {
             if (ViewState.IsBusy || ViewState.Offer is not { } offer || ViewState.PaymentAmount is not { } amount || !ViewState.CanBook)
                 return;
@@ -580,16 +609,20 @@ namespace Gizmo.Go.UI.View.Services.Pages
             {
                 result = await _bookingService.BookAsync(offer.OfferId, amount, methodId, token);
 
-                switch (result.Code)
+                // the offer lives on the server for a limited time: a new one with the same price is booked at once
+                if (result.Code == BookingResultCode.OfferExpired && !IsStartPassed())
                 {
-                    case BookingResultCode.InsufficientDeposit:
-                        await _balanceStateService.RefreshAsync();
-                        break;
+                    renewed = await RenewOfferAsync(offer, token);
 
-                    case BookingResultCode.OfferExpired:
-                        renewed = await RenewOfferAsync(offer, token);
-                        break;
+                    if (renewed is { Code: BookingOfferResultCode.Success, Offer: { } next } && next.Total == offer.Total && ViewState.PaymentAmount == amount)
+                    {
+                        offer = next;
+                        result = await _bookingService.BookAsync(offer.OfferId, amount, methodId, token);
+                    }
                 }
+
+                if (result.Code == BookingResultCode.InsufficientDeposit)
+                    await _balanceStateService.RefreshAsync();
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
@@ -638,6 +671,10 @@ namespace Gizmo.Go.UI.View.Services.Pages
                     await HandleHostsUnavailableAsync(result.UnavailableHostIds);
                     break;
 
+                case BookingResultCode.OfferExpired when IsStartPassed():
+                    await HandleTimePassedAsync();
+                    break;
+
                 // the selection cannot be offered again
                 case BookingResultCode.OfferExpired when renewed is { Code: not BookingOfferResultCode.Success }:
                     await HandleHostsUnavailableAsync(renewed.UnavailableHostIds);
@@ -647,12 +684,82 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
         private void Initialize(Branch club, BookingOptions options)
         {
-            ViewState.Durations = DurationChoices
-                .Where(minutes => (options.MinimumTime is not { } minimum || minutes >= minimum)
-                                  && (options.MaximumTime is not { } maximum || minutes <= maximum))
-                .ToList();
+            ViewState.Durations = BookingTimeHelper.GetDurations(options);
+            ViewState.Duration = BookingTimeHelper.GetDefaultDuration(ViewState.Durations);
+            RefreshTimeChoice(club);
+        }
 
-            ViewState.Date = BookingTimeHelper.GetFirstSelectableDay(club) ?? BookingTimeHelper.GetClubToday(club);
+        // finds which rules the user has not accepted yet on this device
+        private async Task InitializeRulesAsync(IReadOnlyList<UserAgreement> agreements, BookingOptions options)
+        {
+            _currentRules = _bookingRulesService.GetCurrent(agreements, options);
+            _acceptedRules = await _bookingRulesService.GetAcceptedAsync(_clubId);
+            _isClubRulesShown = _currentRules.ClubRules is { } clubRules && clubRules != _acceptedRules.ClubRules;
+
+            ViewState.RulesStep = _isClubRulesShown ? BookingRulesStep.Club : GetBookingRulesStep();
+        }
+
+        private BookingRulesStep GetBookingRulesStep() =>
+            _currentRules.BookingRules == _acceptedRules.BookingRules ? BookingRulesStep.None : BookingRulesStep.Booking;
+
+        // the days and start times that can still be chosen; a start time that is gone is replaced by the nearest one
+        private void RefreshTimeChoice(Branch club)
+        {
+            ViewState.Days = BookingTimeHelper.GetDays(club);
+
+            if (ViewState.Date is not { } date || !ViewState.Days.Contains(date))
+                ViewState.Date = ViewState.Days.Cast<DateOnly?>().FirstOrDefault();
+
+            ViewState.Slots = ViewState.Date is { } day ? BookingTimeHelper.GetSlots(club, day) : [];
+            ViewState.StartTime = BookingTimeHelper.GetNearestSlot(ViewState.Slots, ViewState.StartTime ?? TimeOnly.MinValue);
+        }
+
+        private bool IsStartPassed() => TryGetStartUtc(out var startUtc) && startUtc <= DateTime.UtcNow;
+
+        // the server refuses a session in the past: the user chooses the time and the hosts again
+        private async Task HandleTimePassedAsync()
+        {
+            try
+            {
+                var dialog = await _dialogService.ShowActionSheetAsync(
+                    _localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_TIME_PASSED_TITLE)),
+                    _localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_TIME_PASSED_TEXT)),
+                    _localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_TIME_PASSED_BUTTON)),
+                    hasCancel: false);
+
+                if (dialog.Result == AddComponentResultCode.Opened)
+                    await dialog.WaitForResultAsync();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Cannot show the booking time passed sheet.");
+            }
+
+            await ReturnToSessionAsync();
+        }
+
+        // clears the selection and opens the session step
+        private async Task ReturnToSessionAsync()
+        {
+            ViewState.ResetSelection();
+            ViewState.HasActionError = false;
+
+            if (Club is { } club)
+                RefreshTimeChoice(club);
+
+            RaiseViewStateChanged();
+
+            // back through the history: from step 3 the step 2 entry has no data any more and steps back itself
+            if (ViewState.Step > 1)
+                await _navigationService.GoBackOrNavigateAsync(_historyEntryState, NavigationHelper.GetBookingRoute(_clubId));
+        }
+
+        // the whole hall is seen at once, small halls are not enlarged
+        private int GetFitZoom()
+        {
+            var columns = ViewState.Tabs.FirstOrDefault(tab => tab.Key == ViewState.SelectedTabKey)?.Hosts.Max(host => host.Column + 1) ?? 1;
+
+            return MapZoom.GetFit(columns);
         }
 
         // changing the session invalidates everything the PC selection loaded for the previous one
@@ -721,13 +828,15 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.Tabs = BuildTabs(halls);
             ViewState.SelectedHostIds = ViewState.SelectedHostIds.Where(free.Contains).ToList();
             ViewState.Offer = null;
-            ViewState.HasAvailability = true;
-
-            if (ViewState.Tabs.All(tab => tab.Key != ViewState.SelectedTabKey))
+            if (!ViewState.HasAvailability || ViewState.Tabs.All(tab => tab.Key != ViewState.SelectedTabKey))
             {
                 ViewState.SelectedTabKey = (ViewState.Tabs.FirstOrDefault(tab => tab.Hosts.Any(host => free.Contains(host.Host.Id)))
                                             ?? ViewState.Tabs.FirstOrDefault())?.Key ?? 0;
+                ViewState.IsMapView = ViewState.Tabs.Count > 0;
+                ViewState.Zoom = GetFitZoom();
             }
+
+            ViewState.HasAvailability = true;
 
             return true;
         }
@@ -762,16 +871,13 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
             var others = halls.Hosts.Where(host => !placed.Contains(host.Id)).OrderBy(host => host.Number).ToList();
 
-            if (others.Count > 0)
+            // without a hall there is nothing to place the hosts on: the club has only the list
+            if (others.Count > 0 && tabs.Count > 0)
             {
-                var isOnlyTab = tabs.Count == 0;
-
                 tabs.Add(new BookingTab
                 {
-                    Key = isOnlyTab ? BookingTab.AllKey : BookingTab.OtherKey,
-                    Name = _localizationService.GetString(isOnlyTab
-                        ? nameof(Autogenerated.Resources.GO_BOOKING_TAB_ALL)
-                        : nameof(Autogenerated.Resources.GO_BOOKING_TAB_OTHER)),
+                    Key = BookingTab.OtherKey,
+                    Name = _localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_TAB_OTHER)),
                     Hosts = others
                         .Select((host, index) => new BookingTabHost { Host = host, Row = index / OtherTabColumns, Column = index % OtherTabColumns })
                         .ToList()
@@ -814,27 +920,21 @@ namespace Gizmo.Go.UI.View.Services.Pages
             return result;
         }
 
+        // the wheels stay on the screen, the sheet only tells to choose another time
         private async Task ShowNoOptionsAsync()
         {
             try
             {
-                var dialog = await _dialogService.ShowBookingNoOptionsDialogAsync();
-                if (dialog.Result != AddComponentResultCode.Opened)
-                    return;
-
-                // the time grid stays on the screen, "choose another time" only closes the dialog
-                var result = await dialog.WaitForResultAsync();
-                if (dialog.Result != AddComponentResultCode.Ok || result?.LeaveBooking != true)
-                    return;
+                await _dialogService.ShowActionSheetAsync(
+                    _localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_NO_OPTIONS_TITLE)),
+                    $"{_localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_NO_OPTIONS_TEXT))} {_localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_NO_OPTIONS_HINT))}",
+                    _localizationService.GetString(nameof(Autogenerated.Resources.GO_BOOKING_CHOOSE_OTHER_TIME)),
+                    hasCancel: false);
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "Cannot show the booking no options dialog.");
-                return;
+                Logger.LogError(ex, "Cannot show the booking no options sheet.");
             }
-
-            // "close" leaves the booking for Home, as a finished booking does
-            await FinishFlowAsync(null);
         }
 
         // the hosts are marked busy; the sheet leads back to the PC selection (fresh availability) or to the session
@@ -847,7 +947,11 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 ViewState.SelectedHostIds = ViewState.SelectedHostIds.Where(id => !taken.Contains(id)).ToList();
                 RaiseViewStateChanged();
 
-                var dialog = await _dialogService.ShowBookingHostTakenDialogAsync(BuildTakenItems(taken));
+                // the map opens on the hall of the taken host
+                if (ViewState.Tabs.FirstOrDefault(tab => tab.Hosts.Any(host => taken.Contains(host.Host.Id))) is { } takenTab && takenTab.Key != ViewState.SelectedTabKey)
+                    SelectTab(takenTab.Key);
+
+                var dialog = await _dialogService.ShowBookingHostTakenDialogAsync(BuildTakenItems(taken), ViewState.SelectedHostIds.Count > 0);
                 var changeTime = false;
 
                 if (dialog.Result == AddComponentResultCode.Opened)
@@ -860,11 +964,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
 
                 if (changeTime)
                 {
-                    ViewState.ResetSelection();
-                    RaiseViewStateChanged();
-
-                    // back through the history: from step 3 the step 2 entry has no data any more and steps back itself
-                    await _navigationService.GoBackOrNavigateAsync(_historyEntryState, NavigationHelper.GetBookingRoute(_clubId));
+                    await ReturnToSessionAsync();
                     return;
                 }
 
@@ -917,21 +1017,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             return halls.Hosts
                 .Where(host => hostIds.Contains(host.Id))
                 .OrderBy(host => host.Number)
-                .Select(host =>
-                {
-                    var groupName = halls.HostGroups.FirstOrDefault(group => group.Id == host.HostGroupId)?.Name ?? string.Empty;
-                    var rate = ViewState.Prices.TryGetValue(host.HostGroupId, out var price)
-                        ? BookingTimeHelper.FormatRate(price.HourlyRate, _localizationService)
-                        : string.Empty;
-
-                    return new BookingHostTakenItem
-                    {
-                        Number = host.Number,
-                        Name = host.Name,
-                        Details = string.Join(" · ", new[] { groupName, rate }.Where(text => text.Length > 0)),
-                        GroupColor = ViewState.GetGroupColor(host.HostGroupId)
-                    };
-                })
+                .Select(host => new BookingHostTakenItem { Number = host.Number, GroupName = ViewState.GetGroupName(host.HostGroupId) })
                 .ToList();
         }
 
@@ -940,41 +1026,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
             await ViewState.PaymentOptions.LoadAsync(ct => _paymentService.GetOptionsAsync(ct)!, Logger, "booking payment options", RaiseViewStateChanged, token);
 
             if (ViewState.PaymentOptions.Value is { Methods.Count: > 0 } options)
-            {
                 ViewState.PayMethodId = options.Methods[0].Id;
-                ViewState.TopUpMethodId = options.Methods[0].Id;
-            }
-        }
-
-        // the top up form shows the amount that covers the missing amount and a method
-        private void PrepareTopUp(PaymentOptions options)
-        {
-            if (ViewState.TopUpMethodId is not { } methodId || options.Methods.All(method => method.Id != methodId))
-                ViewState.TopUpMethodId = options.Methods[0].Id;
-
-            if (!ViewState.IsTopUpAmountChosen)
-                SuggestTopUpAmount(options);
-
-            ViewState.TopUpAmountError = TopUpAmountError.None;
-        }
-
-        private void SuggestTopUpAmount(PaymentOptions options)
-        {
-            var missing = ViewState.MissingAmount;
-            decimal? suggested = missing > 0 ? TopUpAmountHelper.GetSuggested(options, missing) : options.Presets.Cast<decimal?>().FirstOrDefault();
-
-            if (suggested is not { } amount)
-            {
-                ViewState.TopUpAmount = null;
-                ViewState.IsTopUpCustom = true;
-                ViewState.TopUpCustomText = string.Empty;
-                return;
-            }
-
-            var isPreset = options.Presets.Contains(amount);
-            ViewState.TopUpAmount = amount;
-            ViewState.IsTopUpCustom = !isPreset;
-            ViewState.TopUpCustomText = isPreset ? string.Empty : amount.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture);
         }
 
         // the sheet follows the online payment of the new reservation; a payment that was not completed leaves the reservation not paid
@@ -1088,7 +1140,6 @@ namespace Gizmo.Go.UI.View.Services.Pages
             CancelLoad();
             ViewState.Reset();
         }
-
     }
 
     /// <summary>
@@ -1105,17 +1156,17 @@ namespace Gizmo.Go.UI.View.Services.Pages
         /// <summary>Gets the maximum zoom.</summary>
         public const int Max = 200;
 
-        // width of the map grid on a phone (the map without its paddings) and of a tile with its gap at 100 %, in px
-        private const int AreaWidth = 263;
-        private const int CellWidth = 66;
+        // width of the map on a narrow phone (without its paddings) and of a seat with its gap at 100 %, in px
+        private const int AreaWidth = 328;
+        private const int CellWidth = 54;
 
         /// <summary>
-        /// Gets the biggest zoom at which a map of <paramref name="columns"/> columns fits the area width.
+        /// Gets the zoom at which a map of <paramref name="columns"/> columns fits the area width, 100 % at most.
         /// </summary>
         public static int GetFit(int columns)
         {
             var zoom = AreaWidth * 100 / (Math.Max(columns, 1) * CellWidth);
-            return Math.Clamp(zoom / Step * Step, Min, Max);
+            return Math.Clamp(zoom / Step * Step, Min, 100);
         }
     }
 }

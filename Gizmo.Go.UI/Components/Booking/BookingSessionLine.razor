@@ -1,0 +1,7 @@
+<div class="booking-line">
+    <span class="booking-line__club">@State.Club.Value?.Branch.Name</span>
+    @if (State.SessionStart is { } start && State.SessionEnd is { } end)
+    {
+        <span class="booking-line__time">@Format(start) → @Format(end)</span>
+    }
+</div>

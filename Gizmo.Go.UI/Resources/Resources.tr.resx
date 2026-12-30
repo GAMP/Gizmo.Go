@@ -874,47 +874,17 @@
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Rezervasyon</value>
   </data>
-  <data name="GO_BOOKING_STEP_SESSION" xml:space="preserve">
-    <value>Seans</value>
-  </data>
-  <data name="GO_BOOKING_STEP_HOSTS" xml:space="preserve">
-    <value>PC seçimi</value>
-  </data>
-  <data name="GO_BOOKING_STEP_CONFIRM" xml:space="preserve">
-    <value>Onay</value>
-  </data>
-  <data name="GO_BOOKING_PCS_CHIP" xml:space="preserve">
-    <value>{0} PC</value>
-  </data>
   <data name="GO_BOOKING_DATE" xml:space="preserve">
     <value>Tarih</value>
   </data>
-  <data name="GO_BOOKING_TODAY_SHORT" xml:space="preserve">
-    <value>Bugün</value>
-  </data>
-  <data name="GO_BOOKING_TOMORROW_SHORT" xml:space="preserve">
-    <value>Yarın</value>
-  </data>
   <data name="GO_BOOKING_START_TIME" xml:space="preserve">
-    <value>Seans başlangıcı</value>
-  </data>
-  <data name="GO_BOOKING_PART_MORNING" xml:space="preserve">
-    <value>Sabah</value>
-  </data>
-  <data name="GO_BOOKING_PART_DAY" xml:space="preserve">
-    <value>Gündüz</value>
-  </data>
-  <data name="GO_BOOKING_PART_EVENING" xml:space="preserve">
-    <value>Akşam</value>
+    <value>Başlangıç</value>
   </data>
   <data name="GO_BOOKING_DURATION" xml:space="preserve">
     <value>Süre</value>
   </data>
   <data name="GO_BOOKING_SELECT_PC" xml:space="preserve">
-    <value>PC seç</value>
-  </data>
-  <data name="GO_BOOKING_NO_OPTIONS_CAPTION" xml:space="preserve">
-    <value>Müsaitlik kontrol edildi</value>
+    <value>Yer seç</value>
   </data>
   <data name="GO_BOOKING_NO_OPTIONS_TITLE" xml:space="preserve">
     <value>Uygun seçenek yok</value>
@@ -927,9 +897,6 @@
   </data>
   <data name="GO_BOOKING_CHOOSE_OTHER_TIME" xml:space="preserve">
     <value>Başka saat seç</value>
-  </data>
-  <data name="GO_BOOKING_TAB_ALL" xml:space="preserve">
-    <value>Tüm PC'ler</value>
   </data>
   <data name="GO_BOOKING_TAB_OTHER" xml:space="preserve">
     <value>Diğer PC'ler</value>
@@ -949,9 +916,6 @@
   <data name="GO_BOOKING_LEGEND_BUSY" xml:space="preserve">
     <value>Dolu</value>
   </data>
-  <data name="GO_BOOKING_LEGEND_COLOR" xml:space="preserve">
-    <value>renk = grup</value>
-  </data>
   <data name="GO_BOOKING_RATE_PER_HOUR" xml:space="preserve">
     <value>{0}/sa</value>
   </data>
@@ -964,128 +928,68 @@
   <data name="GO_BOOKING_ZOOM_FIT" xml:space="preserve">
     <value>Ekrana sığdır</value>
   </data>
-  <data name="GO_BOOKING_HINT_MAP" xml:space="preserve">
-    <value>Haritadan bir PC seçin</value>
-  </data>
-  <data name="GO_BOOKING_HINT_LIST" xml:space="preserve">
-    <value>Listeden bir PC seçin</value>
-  </data>
-  <data name="GO_BOOKING_SELECTED_COUNT" xml:space="preserve">
-    <value>{0} PC seçildi</value>
-  </data>
-  <data name="GO_BOOKING_CLEAR_ALL" xml:space="preserve">
-    <value>Tümünü kaldır</value>
-  </data>
   <data name="GO_BOOKING_REMOVE" xml:space="preserve">
     <value>Kaldır</value>
   </data>
   <data name="GO_BOOKING_TO_CONFIRM" xml:space="preserve">
-    <value>Onaya geç</value>
+    <value>Siparişe geç</value>
   </data>
   <data name="GO_BOOKING_PC_NUMBER" xml:space="preserve">
     <value>PC {0}</value>
   </data>
-  <data name="GO_BOOKING_CONFIRM_TITLE" xml:space="preserve">
-    <value>Onay</value>
-  </data>
-  <data name="GO_BOOKING_CONFIRM_TEXT" xml:space="preserve">
-    <value>Rezervasyon ayrıntılarını kontrol edin</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_CLUB" xml:space="preserve">
-    <value>Kulüp</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_DATE" xml:space="preserve">
-    <value>Tarih</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_TIME" xml:space="preserve">
-    <value>Saat</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_SESSION" xml:space="preserve">
-    <value>Seans</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_PCS" xml:space="preserve">
-    <value>PC'ler</value>
-  </data>
-  <data name="GO_BOOKING_PCS_COUNT" xml:space="preserve">
-    <value>{0} adet</value>
-  </data>
   <data name="GO_BOOKING_COST_TITLE" xml:space="preserve">
-    <value>Maliyet dökümü</value>
+    <value>Sipariş içeriği</value>
   </data>
   <data name="GO_BOOKING_FEE" xml:space="preserve">
     <value>Hizmet bedeli</value>
   </data>
   <data name="GO_BOOKING_FEE_PERCENT" xml:space="preserve">
-    <value>Hizmet bedeli (%{0})</value>
+    <value>Hizmet bedeli · %{0}</value>
   </data>
   <data name="GO_BOOKING_TOTAL" xml:space="preserve">
-    <value>Toplam</value>
-  </data>
-  <data name="GO_BOOKING_MINIMUM_NOTE" xml:space="preserve">
-    <value>Rezervasyonu onaylamak için minimum ödeme {0}. Kalan tutar yerinde ödenir.</value>
+    <value>Sipariş toplamı</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_TITLE" xml:space="preserve">
-    <value>Ödeme tutarı</value>
+    <value>Ne zaman ödenecek</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM" xml:space="preserve">
-    <value>Minimumu öde</value>
+    <value>Bir kısmını öde</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM_SUB" xml:space="preserve">
-    <value>Rezervasyon onaylanır. Kalan {0} yerinde ödenir</value>
+    <value>{0} şimdi · {1} sonra</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL" xml:space="preserve">
     <value>Tamamını öde</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL_SUB" xml:space="preserve">
-    <value>Yerinde ödeme yapmadan gelin</value>
+    <value>Tutarın tamamı şimdi</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE" xml:space="preserve">
     <value>Ödemesiz rezervasyon</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE_SUB" xml:space="preserve">
-    <value>Yerinde ödeme</value>
-  </data>
-  <data name="GO_BOOKING_WARNING" xml:space="preserve">
-    <value>Ödeme onaylanana kadar yer garanti edilmez. Müsaitlik «Rezervasyon yap» düğmesine bastığınızda kontrol edilir.</value>
+    <value>Kulüpte ödeme</value>
   </data>
   <data name="GO_BOOKING_METHOD_TITLE" xml:space="preserve">
     <value>Ödeme yöntemi</value>
   </data>
   <data name="GO_BOOKING_METHOD_BALANCE" xml:space="preserve">
-    <value>Kulüp bakiyesinden</value>
+    <value>Bakiyeden</value>
   </data>
   <data name="GO_BOOKING_BALANCE_ENOUGH" xml:space="preserve">
-    <value>{0} · yeterli</value>
+    <value>{0} · {1} kalacak</value>
   </data>
   <data name="GO_BOOKING_BALANCE_SHORT" xml:space="preserve">
-    <value>{0} · {1} eksik</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP" xml:space="preserve">
-    <value>Yükle ve öde</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP_SUB" xml:space="preserve">
-    <value>Ödemek için bakiye yükleyin</value>
+    <value>{0} eksik</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY" xml:space="preserve">
     <value>Öde</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY_SUB" xml:space="preserve">
-    <value>Ödeme seçenekleri</value>
-  </data>
-  <data name="GO_BOOKING_FOOTER_INFO" xml:space="preserve">
-    <value>{0} PC · {1}</value>
+    <value>Harici ödeme hizmeti</value>
   </data>
   <data name="GO_BOOKING_BOOK" xml:space="preserve">
     <value>Rezervasyon yap</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TITLE" xml:space="preserve">
-    <value>Seçilen host zaten dolu</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TEXT" xml:space="preserve">
-    <value>Siz rezervasyon yaparken başka bir kullanıcı bu host'u aldı. Lütfen geri dönüp başka bir saat veya host seçin.</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_HOSTS" xml:space="preserve">
-    <value>Kullanılamayan host</value>
   </data>
   <data name="GO_BOOKING_TAKEN_RETURN" xml:space="preserve">
     <value>Seçime dön</value>
@@ -1107,12 +1011,6 @@
   </data>
   <data name="GO_BOOKING_SUCCESS_HOME" xml:space="preserve">
     <value>Ana sayfa</value>
-  </data>
-  <data name="GO_BOOKING_FOR_DURATION" xml:space="preserve">
-    <value>{0} için</value>
-  </data>
-  <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
-    <value>boş: {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
     <value>Tutarı girin</value>
@@ -1186,17 +1084,8 @@
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>Tekrar dene</value>
   </data>
-  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
-    <value>{0} eksik — bir tutar seçin</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
-    <value>{0} yükle</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
-    <value>Yükle</value>
-  </data>
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
-    <value>Asgari ödeme — yalnızca bakiyeden</value>
+    <value>Kısmi ödeme yalnızca bakiyeden</value>
   </data>
   <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
     <value>Rezervasyon oluşturuldu. Rezervasyonlarım bölümünden ödeyin.</value>
@@ -1351,20 +1240,8 @@
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Kurallar yükleniyor…</value>
   </data>
-  <data name="GO_RULES_MINUTES" xml:space="preserve">
-    <value>{0} dk</value>
-  </data>
-  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
-    <value>Sınır yok</value>
-  </data>
   <data name="GO_RULES_PERCENT" xml:space="preserve">
     <value>%{0:0.##}</value>
-  </data>
-  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
-    <value>En kısa süre: {0}</value>
-  </data>
-  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
-    <value>En uzun süre: {0}</value>
   </data>
   <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
     <value>Rezervasyon başına yalnızca bir bilgisayar.</value>
@@ -1374,12 +1251,6 @@
   </data>
   <data name="GO_RULES_FEE" xml:space="preserve">
     <value>Rezervasyon ücreti: {0}</value>
-  </data>
-  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
-    <value>Asgari ödeme: %{0:0.##}</value>
-  </data>
-  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
-    <value>Para iadesi alabilmek için rezervasyonu başlangıç saatinden {0} dakikadan daha önce iptal edin.</value>
   </data>
   <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
     <value>Para iadesi alabilmek için rezervasyonu başlamadan önce iptal edin.</value>
@@ -1604,9 +1475,123 @@
     <value>Ödeme</value>
   </data>
   <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
-    <value>İptal</value>
+    <value>Ödenmiş rezervasyonun iptali</value>
   </data>
   <data name="GO_SHEET_RESIZE" xml:space="preserve">
     <value>Panelin yüksekliğini değiştir</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_CLUB_RULES" xml:space="preserve">
+    <value>Kulüp kurallarını kabul ediyorum</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_RULES" xml:space="preserve">
+    <value>Rezervasyon kurallarını kabul ediyorum</value>
+  </data>
+  <data name="GO_RULES_DURATION_RANGE" xml:space="preserve">
+    <value>{0} ile {1} arası.</value>
+  </data>
+  <data name="GO_RULES_DURATION_FROM" xml:space="preserve">
+    <value>En az {0}.</value>
+  </data>
+  <data name="GO_RULES_DURATION_TO" xml:space="preserve">
+    <value>En fazla {0}.</value>
+  </data>
+  <data name="GO_RULES_LOCAL_TIME" xml:space="preserve">
+    <value>Saatler kulübün yerel saatidir.</value>
+  </data>
+  <data name="GO_RULES_NO_CHANGES" xml:space="preserve">
+    <value>Rezervasyon değiştirilemez.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_FULL" xml:space="preserve">
+    <value>Rezervasyonun tamamı ödenir.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_PARTIAL" xml:space="preserve">
+    <value>Kısmi ödemede tutarın {0} kadarını ödersiniz. Kalanı uygulamada veya kulüpte ödenebilir.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_OPTIONAL" xml:space="preserve">
+    <value>Hemen tamamını ödeyebilir veya ödeme yapmadan rezervasyon yapıp kulüpte ödeyebilirsiniz.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE" xml:space="preserve">
+    <value>İade için rezervasyonu başlangıcından {0} süreden daha önce iptal edin.</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL_UNPAID" xml:space="preserve">
+    <value>Ön ödemesiz iptal</value>
+  </data>
+  <data name="GO_RULES_CANCEL_UNPAID" xml:space="preserve">
+    <value>Seans başlamadan önce rezervasyon ücretsiz iptal edilebilir.</value>
+  </data>
+  <data name="GO_BOOKING_SESSION_TITLE" xml:space="preserve">
+    <value>Tarih ve saat</value>
+  </data>
+  <data name="GO_BOOKING_HOSTS_TITLE" xml:space="preserve">
+    <value>Yer seçimi</value>
+  </data>
+  <data name="GO_BOOKING_HOURS" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="GO_BOOKING_MINUTES" xml:space="preserve">
+    <value>Dakika</value>
+  </data>
+  <data name="GO_BOOKING_END" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="GO_BOOKING_CHECKING" xml:space="preserve">
+    <value>Yerler kontrol ediliyor…</value>
+  </data>
+  <data name="GO_BOOKING_IN_PROGRESS" xml:space="preserve">
+    <value>Rezervasyon yapılıyor…</value>
+  </data>
+  <data name="GO_BOOKING_BALANCE_VALUE" xml:space="preserve">
+    <value>Bakiye: {0}</value>
+  </data>
+  <data name="GO_BOOKING_PAY_NOW" xml:space="preserve">
+    <value>Şimdi ödenecek</value>
+  </data>
+  <data name="GO_BOOKING_PAY_LATER" xml:space="preserve">
+    <value>Sonra ödenecek</value>
+  </data>
+  <data name="GO_BOOKING_PAY_REST" xml:space="preserve">
+    <value>Kalan ödeme</value>
+  </data>
+  <data name="GO_BOOKING_WHOLE_ORDER" xml:space="preserve">
+    <value>Siparişin tamamı</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_NOTE" xml:space="preserve">
+    <value>Bakiyeye {0} yükleyin. Ardından rezervasyon için bakiyeden {1} düşülecek.</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_UNAVAILABLE" xml:space="preserve">
+    <value>Bakiye yetersiz ve eksik tutar çevrimiçi yüklenemiyor. Bakiyeyi kulüpte yükleyin.</value>
+  </data>
+  <data name="GO_BOOKING_GO_TO_PAYMENT" xml:space="preserve">
+    <value>Ödemeye geç</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_AND_BOOK" xml:space="preserve">
+    <value>Yükle ve rezerve et</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TITLE" xml:space="preserve">
+    <value>Yer artık dolu</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TEXT" xml:space="preserve">
+    <value>Başka bir yer seçin. Seans saati korundu.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TITLE" xml:space="preserve">
+    <value>Bazı yerler artık dolu</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TEXT" xml:space="preserve">
+    <value>Diğer yerler ve seans saati korundu.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TITLE" xml:space="preserve">
+    <value>Seçilen yerler artık dolu</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TEXT" xml:space="preserve">
+    <value>Başka yerler seçin. Seans saati korundu.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TITLE" xml:space="preserve">
+    <value>Seçilen saat geçti</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TEXT" xml:space="preserve">
+    <value>Yeni bir seans saati seçin. Yerlerin yeniden seçilmesi gerekecek.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
+    <value>Tarih ve saat seç</value>
   </data>
 </root>

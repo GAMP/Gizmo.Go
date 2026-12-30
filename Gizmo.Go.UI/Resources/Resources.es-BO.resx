@@ -874,47 +874,17 @@
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Reserva</value>
   </data>
-  <data name="GO_BOOKING_STEP_SESSION" xml:space="preserve">
-    <value>Sesión</value>
-  </data>
-  <data name="GO_BOOKING_STEP_HOSTS" xml:space="preserve">
-    <value>Elegir PC</value>
-  </data>
-  <data name="GO_BOOKING_STEP_CONFIRM" xml:space="preserve">
-    <value>Confirmación</value>
-  </data>
-  <data name="GO_BOOKING_PCS_CHIP" xml:space="preserve">
-    <value>{0} PC</value>
-  </data>
   <data name="GO_BOOKING_DATE" xml:space="preserve">
     <value>Fecha</value>
   </data>
-  <data name="GO_BOOKING_TODAY_SHORT" xml:space="preserve">
-    <value>Hoy</value>
-  </data>
-  <data name="GO_BOOKING_TOMORROW_SHORT" xml:space="preserve">
-    <value>Mañ.</value>
-  </data>
   <data name="GO_BOOKING_START_TIME" xml:space="preserve">
-    <value>Inicio de la sesión</value>
-  </data>
-  <data name="GO_BOOKING_PART_MORNING" xml:space="preserve">
-    <value>Mañana</value>
-  </data>
-  <data name="GO_BOOKING_PART_DAY" xml:space="preserve">
-    <value>Día</value>
-  </data>
-  <data name="GO_BOOKING_PART_EVENING" xml:space="preserve">
-    <value>Tarde</value>
+    <value>Inicio</value>
   </data>
   <data name="GO_BOOKING_DURATION" xml:space="preserve">
     <value>Duración</value>
   </data>
   <data name="GO_BOOKING_SELECT_PC" xml:space="preserve">
-    <value>Elegir PC</value>
-  </data>
-  <data name="GO_BOOKING_NO_OPTIONS_CAPTION" xml:space="preserve">
-    <value>Disponibilidad comprobada</value>
+    <value>Elegir lugares</value>
   </data>
   <data name="GO_BOOKING_NO_OPTIONS_TITLE" xml:space="preserve">
     <value>No hay opciones disponibles</value>
@@ -927,9 +897,6 @@
   </data>
   <data name="GO_BOOKING_CHOOSE_OTHER_TIME" xml:space="preserve">
     <value>Elegir otra hora</value>
-  </data>
-  <data name="GO_BOOKING_TAB_ALL" xml:space="preserve">
-    <value>Todos los PC</value>
   </data>
   <data name="GO_BOOKING_TAB_OTHER" xml:space="preserve">
     <value>Otros PC</value>
@@ -944,13 +911,10 @@
     <value>Libre</value>
   </data>
   <data name="GO_BOOKING_LEGEND_SELECTED" xml:space="preserve">
-    <value>Seleccionado</value>
+    <value>Elegido</value>
   </data>
   <data name="GO_BOOKING_LEGEND_BUSY" xml:space="preserve">
     <value>Ocupado</value>
-  </data>
-  <data name="GO_BOOKING_LEGEND_COLOR" xml:space="preserve">
-    <value>color = grupo</value>
   </data>
   <data name="GO_BOOKING_RATE_PER_HOUR" xml:space="preserve">
     <value>{0}/h</value>
@@ -964,128 +928,68 @@
   <data name="GO_BOOKING_ZOOM_FIT" xml:space="preserve">
     <value>Ajustar a la pantalla</value>
   </data>
-  <data name="GO_BOOKING_HINT_MAP" xml:space="preserve">
-    <value>Elige un PC en el mapa</value>
-  </data>
-  <data name="GO_BOOKING_HINT_LIST" xml:space="preserve">
-    <value>Elige un PC de la lista</value>
-  </data>
-  <data name="GO_BOOKING_SELECTED_COUNT" xml:space="preserve">
-    <value>{0} PC seleccionados</value>
-  </data>
-  <data name="GO_BOOKING_CLEAR_ALL" xml:space="preserve">
-    <value>Quitar todos</value>
-  </data>
   <data name="GO_BOOKING_REMOVE" xml:space="preserve">
     <value>Quitar</value>
   </data>
   <data name="GO_BOOKING_TO_CONFIRM" xml:space="preserve">
-    <value>A la confirmación</value>
+    <value>Ir al pedido</value>
   </data>
   <data name="GO_BOOKING_PC_NUMBER" xml:space="preserve">
     <value>PC {0}</value>
   </data>
-  <data name="GO_BOOKING_CONFIRM_TITLE" xml:space="preserve">
-    <value>Confirmación</value>
-  </data>
-  <data name="GO_BOOKING_CONFIRM_TEXT" xml:space="preserve">
-    <value>Revisa los detalles de la reserva</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_CLUB" xml:space="preserve">
-    <value>Club</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_DATE" xml:space="preserve">
-    <value>Fecha</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_TIME" xml:space="preserve">
-    <value>Hora</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_SESSION" xml:space="preserve">
-    <value>Sesión</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_PCS" xml:space="preserve">
-    <value>PC</value>
-  </data>
-  <data name="GO_BOOKING_PCS_COUNT" xml:space="preserve">
-    <value>{0} uds.</value>
-  </data>
   <data name="GO_BOOKING_COST_TITLE" xml:space="preserve">
-    <value>Desglose del costo</value>
+    <value>Detalle del pedido</value>
   </data>
   <data name="GO_BOOKING_FEE" xml:space="preserve">
     <value>Tarifa de servicio</value>
   </data>
   <data name="GO_BOOKING_FEE_PERCENT" xml:space="preserve">
-    <value>Tarifa de servicio ({0}%)</value>
+    <value>Cargo por servicio · {0}%</value>
   </data>
   <data name="GO_BOOKING_TOTAL" xml:space="preserve">
-    <value>Total</value>
-  </data>
-  <data name="GO_BOOKING_MINIMUM_NOTE" xml:space="preserve">
-    <value>El pago mínimo para confirmar la reserva es {0}. El resto se paga en el local.</value>
+    <value>Total del pedido</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_TITLE" xml:space="preserve">
-    <value>Importe a pagar</value>
+    <value>Cuándo pagar</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM" xml:space="preserve">
-    <value>Pagar el mínimo</value>
+    <value>Pagar una parte</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM_SUB" xml:space="preserve">
-    <value>La reserva se confirma. Los {0} restantes se pagan en el local</value>
+    <value>{0} ahora · {1} después</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL" xml:space="preserve">
     <value>Pagar todo</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL_SUB" xml:space="preserve">
-    <value>Ven sin pagar en el local</value>
+    <value>Todo el monto ahora</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE" xml:space="preserve">
     <value>Reservar sin pago</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE_SUB" xml:space="preserve">
-    <value>Pago en el local</value>
-  </data>
-  <data name="GO_BOOKING_WARNING" xml:space="preserve">
-    <value>El lugar no está garantizado hasta confirmar el pago. La disponibilidad se comprueba al pulsar «Reservar».</value>
+    <value>Pago en el club</value>
   </data>
   <data name="GO_BOOKING_METHOD_TITLE" xml:space="preserve">
     <value>Método de pago</value>
   </data>
   <data name="GO_BOOKING_METHOD_BALANCE" xml:space="preserve">
-    <value>Con el saldo del club</value>
+    <value>Desde el saldo</value>
   </data>
   <data name="GO_BOOKING_BALANCE_ENOUGH" xml:space="preserve">
-    <value>{0} · suficiente</value>
+    <value>{0} · Quedarán {1}</value>
   </data>
   <data name="GO_BOOKING_BALANCE_SHORT" xml:space="preserve">
-    <value>{0} · faltan {1}</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP" xml:space="preserve">
-    <value>Recargar y pagar</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP_SUB" xml:space="preserve">
-    <value>Recarga el saldo para pagar</value>
+    <value>Faltan {0}</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY" xml:space="preserve">
     <value>Pagar</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY_SUB" xml:space="preserve">
-    <value>Opciones de pago</value>
-  </data>
-  <data name="GO_BOOKING_FOOTER_INFO" xml:space="preserve">
-    <value>{0} PC · {1}</value>
+    <value>Servicio de pago externo</value>
   </data>
   <data name="GO_BOOKING_BOOK" xml:space="preserve">
     <value>Reservar</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TITLE" xml:space="preserve">
-    <value>El host seleccionado ya está ocupado</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TEXT" xml:space="preserve">
-    <value>Mientras reservabas, otro usuario ocupó este host. Por favor, vuelve y elige otra hora u otro host.</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_HOSTS" xml:space="preserve">
-    <value>Host no disponible</value>
   </data>
   <data name="GO_BOOKING_TAKEN_RETURN" xml:space="preserve">
     <value>Volver a la selección</value>
@@ -1107,12 +1011,6 @@
   </data>
   <data name="GO_BOOKING_SUCCESS_HOME" xml:space="preserve">
     <value>Inicio</value>
-  </data>
-  <data name="GO_BOOKING_FOR_DURATION" xml:space="preserve">
-    <value>por {0}</value>
-  </data>
-  <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
-    <value>libres: {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
     <value>Ingresa el monto</value>
@@ -1186,17 +1084,8 @@
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>Intentar de nuevo</value>
   </data>
-  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
-    <value>Faltan {0}: elige un monto</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
-    <value>Recargar {0}</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
-    <value>Recargar</value>
-  </data>
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
-    <value>Pago mínimo: solo con el saldo</value>
+    <value>El pago parcial solo desde el saldo</value>
   </data>
   <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
     <value>Reserva creada. Págala en Mis reservas.</value>
@@ -1351,20 +1240,8 @@
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Cargando reglas…</value>
   </data>
-  <data name="GO_RULES_MINUTES" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
-  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
-    <value>Sin límite</value>
-  </data>
   <data name="GO_RULES_PERCENT" xml:space="preserve">
     <value>{0:0.##} %</value>
-  </data>
-  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
-    <value>Duración mínima: {0}</value>
-  </data>
-  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
-    <value>Duración máxima: {0}</value>
   </data>
   <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
     <value>Solo una PC por reserva.</value>
@@ -1374,12 +1251,6 @@
   </data>
   <data name="GO_RULES_FEE" xml:space="preserve">
     <value>Cargo por reserva: {0}</value>
-  </data>
-  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
-    <value>Pago mínimo: {0:0.##} %</value>
-  </data>
-  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
-    <value>Para tener derecho a un reembolso, cancela con más de {0} min de anticipación al inicio de la reserva.</value>
   </data>
   <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
     <value>Para tener derecho a un reembolso, cancela antes de que comience la reserva.</value>
@@ -1604,9 +1475,123 @@
     <value>Pago</value>
   </data>
   <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
-    <value>Cancelación</value>
+    <value>Cancelación de una reserva pagada</value>
   </data>
   <data name="GO_SHEET_RESIZE" xml:space="preserve">
     <value>Cambiar la altura del panel</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_CLUB_RULES" xml:space="preserve">
+    <value>Acepto las reglas del club</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_RULES" xml:space="preserve">
+    <value>Acepto las reglas de reserva</value>
+  </data>
+  <data name="GO_RULES_DURATION_RANGE" xml:space="preserve">
+    <value>De {0} a {1}.</value>
+  </data>
+  <data name="GO_RULES_DURATION_FROM" xml:space="preserve">
+    <value>Mínimo {0}.</value>
+  </data>
+  <data name="GO_RULES_DURATION_TO" xml:space="preserve">
+    <value>Máximo {0}.</value>
+  </data>
+  <data name="GO_RULES_LOCAL_TIME" xml:space="preserve">
+    <value>La hora es la hora local del club.</value>
+  </data>
+  <data name="GO_RULES_NO_CHANGES" xml:space="preserve">
+    <value>La reserva no se puede modificar.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_FULL" xml:space="preserve">
+    <value>La reserva se paga por completo.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_PARTIAL" xml:space="preserve">
+    <value>Con el pago parcial pagas el {0} del costo. El resto se puede pagar en la aplicación o en el club.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_OPTIONAL" xml:space="preserve">
+    <value>Puedes pagar todo de inmediato o reservar sin pago y pagar en el club.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE" xml:space="preserve">
+    <value>Para el reembolso, cancela la reserva más de {0} antes de su inicio.</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL_UNPAID" xml:space="preserve">
+    <value>Cancelación sin pago anticipado</value>
+  </data>
+  <data name="GO_RULES_CANCEL_UNPAID" xml:space="preserve">
+    <value>Antes del inicio de la sesión, la reserva se puede cancelar sin cargo.</value>
+  </data>
+  <data name="GO_BOOKING_SESSION_TITLE" xml:space="preserve">
+    <value>Fecha y hora</value>
+  </data>
+  <data name="GO_BOOKING_HOSTS_TITLE" xml:space="preserve">
+    <value>Elegir lugares</value>
+  </data>
+  <data name="GO_BOOKING_HOURS" xml:space="preserve">
+    <value>Horas</value>
+  </data>
+  <data name="GO_BOOKING_MINUTES" xml:space="preserve">
+    <value>Minutos</value>
+  </data>
+  <data name="GO_BOOKING_END" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="GO_BOOKING_CHECKING" xml:space="preserve">
+    <value>Comprobando los lugares…</value>
+  </data>
+  <data name="GO_BOOKING_IN_PROGRESS" xml:space="preserve">
+    <value>Reservando…</value>
+  </data>
+  <data name="GO_BOOKING_BALANCE_VALUE" xml:space="preserve">
+    <value>Saldo: {0}</value>
+  </data>
+  <data name="GO_BOOKING_PAY_NOW" xml:space="preserve">
+    <value>A pagar ahora</value>
+  </data>
+  <data name="GO_BOOKING_PAY_LATER" xml:space="preserve">
+    <value>A pagar después</value>
+  </data>
+  <data name="GO_BOOKING_PAY_REST" xml:space="preserve">
+    <value>Quedará por pagar</value>
+  </data>
+  <data name="GO_BOOKING_WHOLE_ORDER" xml:space="preserve">
+    <value>Todo el pedido</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_NOTE" xml:space="preserve">
+    <value>Recarga el saldo con {0}. Después descontaremos {1} del saldo por la reserva.</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_UNAVAILABLE" xml:space="preserve">
+    <value>El saldo no alcanza y no se puede recargar en línea con el monto necesario. Recárgalo en el club.</value>
+  </data>
+  <data name="GO_BOOKING_GO_TO_PAYMENT" xml:space="preserve">
+    <value>Ir al pago</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_AND_BOOK" xml:space="preserve">
+    <value>Recargar y reservar</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TITLE" xml:space="preserve">
+    <value>El lugar ya está ocupado</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TEXT" xml:space="preserve">
+    <value>Elige otro lugar. El horario de la sesión se conserva.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TITLE" xml:space="preserve">
+    <value>Algunos lugares ya están ocupados</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TEXT" xml:space="preserve">
+    <value>Los demás lugares y el horario de la sesión se conservan.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TITLE" xml:space="preserve">
+    <value>Los lugares elegidos ya están ocupados</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TEXT" xml:space="preserve">
+    <value>Elige otros lugares. El horario de la sesión se conserva.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TITLE" xml:space="preserve">
+    <value>El horario elegido ya pasó</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TEXT" xml:space="preserve">
+    <value>Elige un nuevo horario. Tendrás que volver a elegir los lugares.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
+    <value>Elegir fecha y hora</value>
   </data>
 </root>

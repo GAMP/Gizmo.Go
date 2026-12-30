@@ -115,3 +115,73 @@ window.gizmoGoScroll = {
             { rootMargin: '-60px 0px 0px 0px' }).observe(heading);
     }
 };
+
+const wheels = new WeakMap();
+
+function getWheelRow(element) {
+    return element.firstElementChild ? element.firstElementChild.offsetHeight : 0;
+}
+
+function getWheelIndex(element) {
+    const row = getWheelRow(element);
+    return row ? Math.max(0, Math.min(element.childElementCount - 1, Math.round(element.scrollTop / row))) : 0;
+}
+
+function markWheelItem(element) {
+    const current = element.children[getWheelIndex(element)];
+    for (const item of element.children) item.toggleAttribute('data-current', item === current);
+}
+
+function bindWheel(element, state) {
+    // the wheel stopped: the item in the middle is the choice
+    const settle = () => {
+        state.isMoving = false;
+        const index = getWheelIndex(element);
+        if (index === state.index) return;
+        state.index = index;
+        state.reference.invokeMethodAsync('SelectAsync', index).catch(() => { /* the page is closed */ });
+    };
+
+    const scrollTo = index => element.scrollTo({ top: index * getWheelRow(element), behavior: 'smooth' });
+
+    element.addEventListener('scroll', () => {
+        clearTimeout(state.timer);
+        markWheelItem(element);
+        // the position set by the page itself is no choice of the user
+        state.isMoving = Math.abs(element.scrollTop - state.index * getWheelRow(element)) >= 1;
+        if (state.isMoving) state.timer = setTimeout(settle, 120);
+    }, { passive: true });
+
+    element.addEventListener('click', event => {
+        const index = Array.prototype.indexOf.call(element.children, event.target);
+        if (index >= 0) scrollTo(index);
+    });
+
+    element.addEventListener('keydown', event => {
+        const last = element.childElementCount - 1;
+        const current = getWheelIndex(element);
+        const target = { ArrowUp: current - 1, ArrowDown: current + 1, Home: 0, End: last }[event.key];
+        if (target === undefined || element.tabIndex < 0) return;
+        event.preventDefault();
+        scrollTo(Math.max(0, Math.min(last, target)));
+    });
+}
+
+window.gizmoGoWheel = {
+    // Puts the selected item in the middle after every render; a wheel the user is moving is left alone.
+    update: function (element, reference, index) {
+        if (!element) return;
+
+        let state = wheels.get(element);
+        if (!state) {
+            state = { index: index, isMoving: false, timer: null, reference: reference };
+            wheels.set(element, state);
+            bindWheel(element, state);
+        }
+
+        state.reference = reference;
+        state.index = index;
+        if (!state.isMoving && getWheelIndex(element) !== index) element.scrollTop = index * getWheelRow(element);
+        markWheelItem(element);
+    }
+};

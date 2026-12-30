@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Booking
 {
     /// <summary>
-    /// Payment method choice: the club balance (deposit) with its enough / not enough state, the top up of the missing amount and the online payment.
+    /// How to pay: from the club balance (a missing amount is topped up at the booking) or online.
     /// </summary>
     public partial class BookingPaymentMethods : ComponentBase
     {

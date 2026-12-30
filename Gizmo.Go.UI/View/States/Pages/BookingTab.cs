@@ -3,12 +3,12 @@ using Gizmo.Go.Core.Models.Booking;
 namespace Gizmo.Go.UI.View.States.Pages
 {
     /// <summary>
-    /// A tab of the PC selection: a hall of the club, the hosts outside the halls or all hosts of a club without halls.
+    /// A tab of the host map: a hall of the club or the hosts outside the halls.
     /// </summary>
     public sealed class BookingTab
     {
         /// <summary>
-        /// Gets the tab key: the hall id, <see cref="OtherKey"/> or <see cref="AllKey"/>.
+        /// Gets the tab key: the hall id or <see cref="OtherKey"/>.
         /// </summary>
         public int Key { get; init; }
 
@@ -26,11 +26,6 @@ namespace Gizmo.Go.UI.View.States.Pages
         /// Key of the tab with the hosts that are in no hall.
         /// </summary>
         public const int OtherKey = 0;
-
-        /// <summary>
-        /// Key of the only tab of a club without halls.
-        /// </summary>
-        public const int AllKey = -1;
     }
 
     /// <summary>
@@ -55,6 +50,27 @@ namespace Gizmo.Go.UI.View.States.Pages
     }
 
     /// <summary>
+    /// Rules the user accepts before the first booking in a club and again when they change.
+    /// </summary>
+    public enum BookingRulesStep
+    {
+        /// <summary>
+        /// Nothing to accept.
+        /// </summary>
+        None,
+
+        /// <summary>
+        /// The rules of the club (its agreements).
+        /// </summary>
+        Club,
+
+        /// <summary>
+        /// The rules of the booking (built from the reservation options).
+        /// </summary>
+        Booking
+    }
+
+    /// <summary>
     /// Which part of the cost the user pays when booking.
     /// </summary>
     public enum BookingAmountKind
@@ -76,14 +92,9 @@ namespace Gizmo.Go.UI.View.States.Pages
     public enum BookingPaymentMethodKind
     {
         /// <summary>
-        /// From the club balance (deposit).
+        /// From the club balance (deposit); a missing amount is topped up first.
         /// </summary>
         Balance,
-
-        /// <summary>
-        /// Top up the missing amount online, then pay from the balance.
-        /// </summary>
-        TopUp,
 
         /// <summary>
         /// Pay the whole amount online at the booking.

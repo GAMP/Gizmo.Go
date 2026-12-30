@@ -874,47 +874,17 @@
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Booking</value>
   </data>
-  <data name="GO_BOOKING_STEP_SESSION" xml:space="preserve">
-    <value>Session</value>
-  </data>
-  <data name="GO_BOOKING_STEP_HOSTS" xml:space="preserve">
-    <value>Vælg pc</value>
-  </data>
-  <data name="GO_BOOKING_STEP_CONFIRM" xml:space="preserve">
-    <value>Bekræftelse</value>
-  </data>
-  <data name="GO_BOOKING_PCS_CHIP" xml:space="preserve">
-    <value>{0} pc'er</value>
-  </data>
   <data name="GO_BOOKING_DATE" xml:space="preserve">
     <value>Dato</value>
   </data>
-  <data name="GO_BOOKING_TODAY_SHORT" xml:space="preserve">
-    <value>I dag</value>
-  </data>
-  <data name="GO_BOOKING_TOMORROW_SHORT" xml:space="preserve">
-    <value>I morg.</value>
-  </data>
   <data name="GO_BOOKING_START_TIME" xml:space="preserve">
-    <value>Sessionsstart</value>
-  </data>
-  <data name="GO_BOOKING_PART_MORNING" xml:space="preserve">
-    <value>Morgen</value>
-  </data>
-  <data name="GO_BOOKING_PART_DAY" xml:space="preserve">
-    <value>Dag</value>
-  </data>
-  <data name="GO_BOOKING_PART_EVENING" xml:space="preserve">
-    <value>Aften</value>
+    <value>Start</value>
   </data>
   <data name="GO_BOOKING_DURATION" xml:space="preserve">
     <value>Varighed</value>
   </data>
   <data name="GO_BOOKING_SELECT_PC" xml:space="preserve">
-    <value>Vælg pc</value>
-  </data>
-  <data name="GO_BOOKING_NO_OPTIONS_CAPTION" xml:space="preserve">
-    <value>Tilgængelighed kontrolleret</value>
+    <value>Vælg pladser</value>
   </data>
   <data name="GO_BOOKING_NO_OPTIONS_TITLE" xml:space="preserve">
     <value>Ingen tilgængelige muligheder</value>
@@ -927,9 +897,6 @@
   </data>
   <data name="GO_BOOKING_CHOOSE_OTHER_TIME" xml:space="preserve">
     <value>Vælg et andet tidspunkt</value>
-  </data>
-  <data name="GO_BOOKING_TAB_ALL" xml:space="preserve">
-    <value>Alle pc'er</value>
   </data>
   <data name="GO_BOOKING_TAB_OTHER" xml:space="preserve">
     <value>Andre pc'er</value>
@@ -949,9 +916,6 @@
   <data name="GO_BOOKING_LEGEND_BUSY" xml:space="preserve">
     <value>Optaget</value>
   </data>
-  <data name="GO_BOOKING_LEGEND_COLOR" xml:space="preserve">
-    <value>farve = gruppe</value>
-  </data>
   <data name="GO_BOOKING_RATE_PER_HOUR" xml:space="preserve">
     <value>{0}/t</value>
   </data>
@@ -964,128 +928,68 @@
   <data name="GO_BOOKING_ZOOM_FIT" xml:space="preserve">
     <value>Tilpas til skærm</value>
   </data>
-  <data name="GO_BOOKING_HINT_MAP" xml:space="preserve">
-    <value>Vælg en pc på kortet</value>
-  </data>
-  <data name="GO_BOOKING_HINT_LIST" xml:space="preserve">
-    <value>Vælg en pc på listen</value>
-  </data>
-  <data name="GO_BOOKING_SELECTED_COUNT" xml:space="preserve">
-    <value>{0} pc'er valgt</value>
-  </data>
-  <data name="GO_BOOKING_CLEAR_ALL" xml:space="preserve">
-    <value>Fjern alle</value>
-  </data>
   <data name="GO_BOOKING_REMOVE" xml:space="preserve">
     <value>Fjern</value>
   </data>
   <data name="GO_BOOKING_TO_CONFIRM" xml:space="preserve">
-    <value>Til bekræftelse</value>
+    <value>Til bestilling</value>
   </data>
   <data name="GO_BOOKING_PC_NUMBER" xml:space="preserve">
     <value>Pc {0}</value>
   </data>
-  <data name="GO_BOOKING_CONFIRM_TITLE" xml:space="preserve">
-    <value>Bekræftelse</value>
-  </data>
-  <data name="GO_BOOKING_CONFIRM_TEXT" xml:space="preserve">
-    <value>Tjek bookingdetaljerne</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_CLUB" xml:space="preserve">
-    <value>Klub</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_DATE" xml:space="preserve">
-    <value>Dato</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_TIME" xml:space="preserve">
-    <value>Tid</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_SESSION" xml:space="preserve">
-    <value>Session</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_PCS" xml:space="preserve">
-    <value>Pc'er</value>
-  </data>
-  <data name="GO_BOOKING_PCS_COUNT" xml:space="preserve">
-    <value>{0} stk.</value>
-  </data>
   <data name="GO_BOOKING_COST_TITLE" xml:space="preserve">
-    <value>Prisfordeling</value>
+    <value>Bestillingens indhold</value>
   </data>
   <data name="GO_BOOKING_FEE" xml:space="preserve">
     <value>Servicegebyr</value>
   </data>
   <data name="GO_BOOKING_FEE_PERCENT" xml:space="preserve">
-    <value>Servicegebyr ({0}%)</value>
+    <value>Servicegebyr · {0}%</value>
   </data>
   <data name="GO_BOOKING_TOTAL" xml:space="preserve">
-    <value>I alt</value>
-  </data>
-  <data name="GO_BOOKING_MINIMUM_NOTE" xml:space="preserve">
-    <value>Minimumsbetalingen for at bekræfte bookingen er {0}. Resten betales på stedet.</value>
+    <value>I alt for bestillingen</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_TITLE" xml:space="preserve">
-    <value>Betalingsbeløb</value>
+    <value>Hvornår vil du betale</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM" xml:space="preserve">
-    <value>Betal minimum</value>
+    <value>Betal en del</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM_SUB" xml:space="preserve">
-    <value>Bookingen bekræftes. Resten, {0}, betales på stedet</value>
+    <value>{0} nu · {1} senere</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL" xml:space="preserve">
     <value>Betal det hele</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL_SUB" xml:space="preserve">
-    <value>Kom uden at betale på stedet</value>
+    <value>Hele beløbet nu</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE" xml:space="preserve">
     <value>Book uden betaling</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE_SUB" xml:space="preserve">
-    <value>Betaling på stedet</value>
-  </data>
-  <data name="GO_BOOKING_WARNING" xml:space="preserve">
-    <value>Pladsen er ikke garanteret, før betalingen er bekræftet. Tilgængeligheden kontrolleres, når du trykker på «Book».</value>
+    <value>Betaling i klubben</value>
   </data>
   <data name="GO_BOOKING_METHOD_TITLE" xml:space="preserve">
     <value>Betalingsmetode</value>
   </data>
   <data name="GO_BOOKING_METHOD_BALANCE" xml:space="preserve">
-    <value>Fra klubbens saldo</value>
+    <value>Fra saldoen</value>
   </data>
   <data name="GO_BOOKING_BALANCE_ENOUGH" xml:space="preserve">
-    <value>{0} · nok</value>
+    <value>{0} · {1} tilbage</value>
   </data>
   <data name="GO_BOOKING_BALANCE_SHORT" xml:space="preserve">
-    <value>{0} · mangler {1}</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP" xml:space="preserve">
-    <value>Fyld op og betal</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP_SUB" xml:space="preserve">
-    <value>Fyld saldoen op for at betale</value>
+    <value>Mangler {0}</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY" xml:space="preserve">
     <value>Betal</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY_SUB" xml:space="preserve">
-    <value>Betalingsmuligheder</value>
-  </data>
-  <data name="GO_BOOKING_FOOTER_INFO" xml:space="preserve">
-    <value>{0} pc'er · {1}</value>
+    <value>Ekstern betalingstjeneste</value>
   </data>
   <data name="GO_BOOKING_BOOK" xml:space="preserve">
     <value>Book</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TITLE" xml:space="preserve">
-    <value>Den valgte host er allerede optaget</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TEXT" xml:space="preserve">
-    <value>Mens du bookede, blev denne host optaget af en anden bruger. Gå venligst tilbage og vælg et andet tidspunkt eller en anden host.</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_HOSTS" xml:space="preserve">
-    <value>Utilgængelig host</value>
   </data>
   <data name="GO_BOOKING_TAKEN_RETURN" xml:space="preserve">
     <value>Tilbage til valg</value>
@@ -1107,12 +1011,6 @@
   </data>
   <data name="GO_BOOKING_SUCCESS_HOME" xml:space="preserve">
     <value>Hjem</value>
-  </data>
-  <data name="GO_BOOKING_FOR_DURATION" xml:space="preserve">
-    <value>for {0}</value>
-  </data>
-  <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
-    <value>ledige: {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
     <value>Indtast beløbet</value>
@@ -1186,17 +1084,8 @@
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>Prøv igen</value>
   </data>
-  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
-    <value>Der mangler {0} — vælg et beløb</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
-    <value>Indbetal {0}</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
-    <value>Indbetal</value>
-  </data>
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
-    <value>Minimumsbetaling — kun fra saldoen</value>
+    <value>Delvis betaling kun fra saldoen</value>
   </data>
   <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
     <value>Reservationen er oprettet. Betal den under Mine reservationer.</value>
@@ -1351,20 +1240,8 @@
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Indlæser regler…</value>
   </data>
-  <data name="GO_RULES_MINUTES" xml:space="preserve">
-    <value>{0} min.</value>
-  </data>
-  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
-    <value>Ingen grænse</value>
-  </data>
   <data name="GO_RULES_PERCENT" xml:space="preserve">
     <value>{0:0.##} %</value>
-  </data>
-  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
-    <value>Minimumsvarighed: {0}</value>
-  </data>
-  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
-    <value>Maksimumsvarighed: {0}</value>
   </data>
   <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
     <value>Kun én pc pr. reservation.</value>
@@ -1374,12 +1251,6 @@
   </data>
   <data name="GO_RULES_FEE" xml:space="preserve">
     <value>Reservationsgebyr: {0}</value>
-  </data>
-  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
-    <value>Minimumsbetaling: {0:0.##} %</value>
-  </data>
-  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
-    <value>For at kunne få en refusion skal du annullere mere end {0} min. før bookingen starter.</value>
   </data>
   <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
     <value>For at kunne få en refusion skal du annullere, før bookingen starter.</value>
@@ -1604,9 +1475,123 @@
     <value>Betaling</value>
   </data>
   <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
-    <value>Annullering</value>
+    <value>Annullering af en betalt reservation</value>
   </data>
   <data name="GO_SHEET_RESIZE" xml:space="preserve">
     <value>Skift panelets højde</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_CLUB_RULES" xml:space="preserve">
+    <value>Jeg accepterer klubbens regler</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_RULES" xml:space="preserve">
+    <value>Jeg accepterer reservationsreglerne</value>
+  </data>
+  <data name="GO_RULES_DURATION_RANGE" xml:space="preserve">
+    <value>Fra {0} til {1}.</value>
+  </data>
+  <data name="GO_RULES_DURATION_FROM" xml:space="preserve">
+    <value>Mindst {0}.</value>
+  </data>
+  <data name="GO_RULES_DURATION_TO" xml:space="preserve">
+    <value>Højst {0}.</value>
+  </data>
+  <data name="GO_RULES_LOCAL_TIME" xml:space="preserve">
+    <value>Tiden er klubbens lokale tid.</value>
+  </data>
+  <data name="GO_RULES_NO_CHANGES" xml:space="preserve">
+    <value>En reservation kan ikke ændres.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_FULL" xml:space="preserve">
+    <value>En reservation betales fuldt ud.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_PARTIAL" xml:space="preserve">
+    <value>Ved delvis betaling betaler du {0} af prisen. Resten kan betales i appen eller i klubben.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_OPTIONAL" xml:space="preserve">
+    <value>Du kan betale det hele med det samme eller reservere uden betaling og betale i klubben.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE" xml:space="preserve">
+    <value>For at få refusion skal du annullere reservationen mere end {0} før start.</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL_UNPAID" xml:space="preserve">
+    <value>Annullering uden forudbetaling</value>
+  </data>
+  <data name="GO_RULES_CANCEL_UNPAID" xml:space="preserve">
+    <value>Før sessionen starter, kan reservationen annulleres gratis.</value>
+  </data>
+  <data name="GO_BOOKING_SESSION_TITLE" xml:space="preserve">
+    <value>Dato og tid</value>
+  </data>
+  <data name="GO_BOOKING_HOSTS_TITLE" xml:space="preserve">
+    <value>Vælg pladser</value>
+  </data>
+  <data name="GO_BOOKING_HOURS" xml:space="preserve">
+    <value>Timer</value>
+  </data>
+  <data name="GO_BOOKING_MINUTES" xml:space="preserve">
+    <value>Minutter</value>
+  </data>
+  <data name="GO_BOOKING_END" xml:space="preserve">
+    <value>Slut</value>
+  </data>
+  <data name="GO_BOOKING_CHECKING" xml:space="preserve">
+    <value>Tjekker pladser…</value>
+  </data>
+  <data name="GO_BOOKING_IN_PROGRESS" xml:space="preserve">
+    <value>Reserverer…</value>
+  </data>
+  <data name="GO_BOOKING_BALANCE_VALUE" xml:space="preserve">
+    <value>Saldo: {0}</value>
+  </data>
+  <data name="GO_BOOKING_PAY_NOW" xml:space="preserve">
+    <value>Betales nu</value>
+  </data>
+  <data name="GO_BOOKING_PAY_LATER" xml:space="preserve">
+    <value>Betales senere</value>
+  </data>
+  <data name="GO_BOOKING_PAY_REST" xml:space="preserve">
+    <value>Resterende beløb</value>
+  </data>
+  <data name="GO_BOOKING_WHOLE_ORDER" xml:space="preserve">
+    <value>Hele bestillingen</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_NOTE" xml:space="preserve">
+    <value>Sæt {0} ind på saldoen. Derefter trækkes {1} fra saldoen for reservationen.</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_UNAVAILABLE" xml:space="preserve">
+    <value>Der er ikke nok på saldoen, og det manglende beløb kan ikke indbetales online. Indbetal i klubben.</value>
+  </data>
+  <data name="GO_BOOKING_GO_TO_PAYMENT" xml:space="preserve">
+    <value>Gå til betaling</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_AND_BOOK" xml:space="preserve">
+    <value>Indbetal og reserver</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TITLE" xml:space="preserve">
+    <value>Pladsen er allerede optaget</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TEXT" xml:space="preserve">
+    <value>Vælg en anden plads. Sessionens tid er gemt.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TITLE" xml:space="preserve">
+    <value>Nogle pladser er allerede optaget</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TEXT" xml:space="preserve">
+    <value>De andre pladser og sessionens tid er gemt.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TITLE" xml:space="preserve">
+    <value>De valgte pladser er allerede optaget</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TEXT" xml:space="preserve">
+    <value>Vælg andre pladser. Sessionens tid er gemt.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TITLE" xml:space="preserve">
+    <value>Det valgte tidspunkt er allerede passeret</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TEXT" xml:space="preserve">
+    <value>Vælg et nyt tidspunkt. Pladserne skal vælges igen.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
+    <value>Vælg dato og tid</value>
   </data>
 </root>

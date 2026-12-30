@@ -42,10 +42,8 @@
 // -- Components --
 @use 'components/app-loading';
 @use 'components/balance-bar';
-@use 'components/booking-confirm';
 @use 'components/booking-dialog';
-@use 'components/booking-hosts';
-@use 'components/booking-session';
+@use 'components/booking-parts';
 @use 'components/channel-icon';
 @use 'components/city-options';
 @use 'components/club-card';
@@ -70,6 +68,7 @@
 @use 'components/go-segments';
 @use 'components/go-sheet';
 @use 'components/go-sheet-handle';
+@use 'components/go-wheel';
 @use 'components/home-header';
 @use 'components/home-skeleton';
 @use 'components/ladder-info-dialog';

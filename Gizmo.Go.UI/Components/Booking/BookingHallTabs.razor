@@ -3,15 +3,14 @@
     {
         var key = tab.Key;
         var isSelected = key == State.SelectedTabKey;
-        var free = tab.Hosts.Count(host => State.FreeHostIds.Contains(host.Host.Id));
 
         <button type="button"
+                @key="key"
                 role="tab"
-                class="booking-tab @(isSelected ? "booking-tab--selected" : "")"
-                aria-selected="@isSelected.ToString().ToLowerInvariant()"
+                class="booking-tabs__item"
+                aria-selected="@(isSelected ? "true" : "false")"
                 @onclick="() => Service.SelectTab(key)">
-            <span class="booking-tab__name">@tab.Name</span>
-            <span class="booking-tab__count">@free</span>
+            <span class="booking-tabs__name @(isSelected ? "booking-tabs__name--selected" : "")">@tab.Name</span>
         </button>
     }
 </div>

@@ -1,0 +1,278 @@
+// ============================================
+// Parts shared by the booking screens: club, session, footer, options, a host square.
+// ============================================
+@use '../themes/default/roles' as *;
+
+// colour of a host group: its position in the palette
+@for $index from 0 through 5 {
+  .booking-group-color--#{$index} {
+    --booking-group-color: var(--go-group-#{$index + 1});
+  }
+}
+
+.booking-dot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--booking-group-color);
+}
+
+// the scrolling part of a booking screen
+.booking-scroll {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 16px;
+  overflow-y: auto;
+}
+
+.booking-footer {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.booking-club {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+
+  &__photo {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__name {
+    @include go-type-title;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__address {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+  }
+}
+
+.booking-line {
+  @include go-type-caption;
+
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 14px;
+  min-height: 26px;
+  padding: 0 16px;
+
+  &__club {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--go-text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__time {
+    flex-shrink: 0;
+  }
+}
+
+.booking-interval {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  padding-top: 10px;
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 12px;
+
+    &--end {
+      align-items: flex-end;
+    }
+  }
+
+  &__date {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+  }
+
+  &__time {
+    @include go-type-display;
+  }
+
+  // the duration between two lines, on the level of the times
+  &__duration {
+    @include go-type-label(600);
+
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 8px;
+    margin: 24px 0 12px;
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--go-field-border);
+    }
+  }
+}
+
+.booking-seat {
+  @include go-type-label(600);
+  @include go-focus-ring;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border: 1px solid var(--booking-group-color);
+  border-radius: 10px;
+  background: var(--go-surface);
+  color: var(--go-text);
+
+  &--selected {
+    border: 2px solid var(--go-action);
+    background: var(--go-primary);
+    color: var(--go-on-primary);
+  }
+
+  &--busy {
+    border-color: transparent;
+    background: var(--go-seat-busy);
+    color: var(--go-text-disabled);
+    cursor: default;
+  }
+
+  &__mark {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+
+    svg {
+      stroke-width: 2.4;
+    }
+  }
+
+  &--selected &__mark {
+    top: 3px;
+    right: 3px;
+  }
+}
+
+// -- Radio rows with a title and a text under it --
+
+.booking-options {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--go-surface);
+
+  .go-radio {
+    gap: 12px;
+    padding: 7px 12px;
+
+    & + .go-radio {
+      border-top: 1px solid var(--go-field-border);
+    }
+  }
+
+  .go-radio__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  // the choice is marked by the circle only
+  .go-radio__input:checked + .go-radio__text {
+    color: var(--go-text);
+  }
+
+  &__title {
+    padding-right: 32px;
+    overflow-wrap: anywhere;
+  }
+
+  &__sub {
+    @include go-type-caption;
+
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    padding-right: 32px;
+    color: var(--go-text-secondary);
+
+    &--error {
+      color: var(--go-error);
+    }
+  }
+
+  &__missing {
+    color: var(--go-error);
+  }
+
+  &__retry {
+    @include go-type-label(600);
+    @include go-focus-ring;
+
+    color: var(--go-action);
+  }
+
+  &__icon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    color: var(--go-text-secondary);
+    transform: translateY(-50%);
+  }
+}
+
+// -- Hosts that are no longer free, in the sheet --
+
+.booking-taken {
+  @include go-type-body;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+
+  &__host {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__seat {
+    flex-shrink: 0;
+    width: 52px;
+    height: 44px;
+  }
+}

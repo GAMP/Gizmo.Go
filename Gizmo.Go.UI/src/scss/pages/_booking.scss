@@ -1,26 +1,18 @@
-@use 'sass:list';
-@use '../themes/default/theme' as *;
+// ============================================
+// Booking: rules, date and time, PC selection, order. A screen fills the window, its middle part scrolls.
+// ============================================
+@use '../themes/default/roles' as *;
 
-$booking-group-colors: (
-  $color-host-group-1,
-  $color-host-group-2,
-  $color-host-group-3,
-  $color-host-group-4,
-  $color-host-group-5,
-  $color-host-group-6
-);
+// compound selector: _go-page.scss comes later in app.scss
+.go-page.page-booking {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
 
-// Booking flow page: header, progress bar, session chips, common step blocks and the sticky action bars.
 .page-booking {
-  // .page-shell hides the horizontal overflow, which makes it the scroll container of the sticky bars;
-  // clip keeps the overflow hidden without that, so the bars stick to the bottom of the scrolling app content
-  overflow-x: clip;
-
   &__state {
-    display: flex;
-    flex-direction: column;
-    gap: $spacing-md;
-    padding: 0 $spacing-md $spacing-xl;
+    padding: 12px 16px;
   }
 
   &__skeleton {
@@ -28,275 +20,574 @@ $booking-group-colors: (
   }
 }
 
-// host group color (position in the palette 0-5): the color of the group and its transparent variants
-@for $index from 0 through 5 {
-  $color: list.nth($booking-group-colors, $index + 1);
+// -- Map / list switch in the header --
 
-  .booking-group-color--#{$index} {
-    --booking-group-color: #{$color};
-    --booking-group-soft: #{rgba($color, 0.05)};
-    --booking-group-line: #{rgba($color, 0.12)};
-    --booking-group-tint: #{rgba($color, 0.16)};
-    --booking-group-fill: #{rgba($color, 0.25)};
-    --booking-group-ring: #{rgba($color, 0.38)};
-    --booking-group-mark: #{rgba($color, 0.45)};
-    --booking-group-text: #{rgba($color, 0.8)};
+.booking-view {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #1c2228;
+
+  &__item {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--go-text-secondary);
+
+    &[aria-selected='true'] {
+      background: var(--go-primary);
+      color: var(--go-on-primary);
+    }
   }
 }
 
-.booking {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+// -- Rules --
+
+// compound selectors: the shared parts come later in app.scss
+.booking-scroll.booking-rules {
+  gap: 16px;
+  padding: 12px 16px;
 }
 
-.booking-header {
+.booking-rules .go-document {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @include go-type-label(600);
+
+    margin: 16px 0 6px;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+
+  .go-document__part + .go-document__part {
+    margin-top: 16px;
+  }
+}
+
+// -- Date and time --
+
+.booking-session {
+  gap: 16px;
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  &__label {
+    @include go-type-label(600);
+
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  &__end {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    margin-top: auto;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--go-surface);
+  }
+
+  &__end-label {
+    @include go-type-label(600);
+  }
+
+  &__end-value {
+    @include go-type-heading;
+
+    text-align: right;
+  }
+}
+
+// -- PC selection --
+
+.booking-tabs,
+.booking-groups {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // the tap area is higher than the visible chip
+  &__item {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 44px;
+    margin-top: 3px;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
+.booking-tabs__name {
+  @include go-type-caption;
+
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--go-chip-dim);
+  color: var(--go-text-secondary);
+  white-space: nowrap;
+
+  &--selected {
+    border-color: var(--go-primary);
+    background: var(--go-accent-muted);
+    color: var(--go-on-accent-muted);
+  }
+}
+
+.booking-groups__chip {
+  @include go-type(13px, 20px, 600);
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  background: var(--go-chip-dim);
+  color: var(--go-text);
+  white-space: nowrap;
+
+  &--chosen {
+    border-color: var(--go-primary);
+    background: var(--go-accent-muted);
+  }
+}
+
+.booking-groups__price {
+  color: var(--go-text-secondary);
+}
+
+.booking-list {
+  gap: 18px;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  &__heading {
+    @include go-type-label(600);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__price {
+    @include go-type(14px, 20px, 600);
+
+    flex-shrink: 0;
+    color: var(--go-text-secondary);
+  }
+
+  &__seats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px 8px;
+  }
+}
+
+.booking-map {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+
+  &__viewport {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  // auto margins center a small hall and let a big one scroll from its first seat
+  &__grid {
+    --booking-zoom: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: calc(22px * var(--booking-zoom));
+    width: max-content;
+    margin: 0 auto;
+    // the last row scrolls above the zoom buttons
+    padding: 32px 0 60px;
+
+    @for $step from 2 through 8 {
+      $zoom: $step * 25;
+
+      &--zoom-#{$zoom} {
+        --booking-zoom: #{$zoom * 0.01};
+      }
+    }
+  }
+
+  &__row {
+    display: flex;
+    gap: calc(6px * var(--booking-zoom));
+    height: calc(46px * var(--booking-zoom));
+
+    &--empty {
+      height: calc(27px * var(--booking-zoom));
+    }
+  }
+
+  &__gap,
+  .booking-seat {
+    flex-shrink: 0;
+    width: calc(48px * var(--booking-zoom));
+  }
+
+  .booking-seat {
+    height: 100%;
+    border-radius: calc(10px * var(--booking-zoom));
+    font-size: calc(16px * var(--booking-zoom));
+    line-height: 1.25;
+
+    &__mark svg {
+      width: calc(12px * var(--booking-zoom));
+      height: calc(12px * var(--booking-zoom));
+    }
+  }
+
+  &__controls {
+    position: absolute;
+    right: 16px;
+    bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    width: 144px;
+    border-radius: 12px;
+    background: var(--go-surface);
+  }
+
+  &__control {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+
+    &:disabled {
+      color: var(--go-text-disabled);
+      cursor: default;
+    }
+  }
+}
+
+.booking-legend {
+  @include go-type-small;
+
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-height: 36px;
+  padding: 6px 16px;
+  color: var(--go-text-secondary);
+
+  // without the selection panel the legend is the last row of the screen
+  &:last-child {
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #89949f;
+    border-radius: 5px;
+    background: var(--go-surface);
+
+    svg {
+      stroke-width: 2.4;
+    }
+
+    &--selected {
+      border-color: transparent;
+      background: var(--go-primary);
+      color: var(--go-on-primary);
+    }
+
+    &--busy {
+      border-color: transparent;
+      background: var(--go-seat-busy);
+    }
+  }
+}
+
+.booking-selection {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px $spacing-md 14px;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 6px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--go-selection-border);
+  background: var(--go-selection);
 
-  // back | centered titles | close (or an empty place of the same width)
-  &__bar {
-    display: grid;
-    grid-template-columns: 36px 1fr 36px;
+  &__hosts {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__host {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    height: 44px;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  &__badge {
+    @include go-type(14px, 20px, 600);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 17px;
+    background: var(--go-surface);
+  }
+
+  &__total {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    margin-bottom: 4px;
+  }
+
+  &__label {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+  }
+
+  &__count {
+    @include go-type(16px, 22px, 600);
+  }
+
+  &__sum {
+    @include go-type-heading;
+
+    margin-left: auto;
+  }
+}
+
+// -- Order --
+
+.booking-order {
+  gap: 8px;
+
+  &__row {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--go-surface);
+    text-align: left;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  &__row-text {
+    @include go-type-label(600);
+
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    @include go-type-label(600);
+
+    flex-shrink: 0;
+  }
+}
+
+.booking-items {
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--go-surface);
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 12px 12px;
+  }
+
+  &__host {
+    display: flex;
     align-items: center;
     gap: 12px;
   }
 
-  &__button {
-    @include flex-center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 1px solid rgba($color-text-on-primary, 0.12);
-    border-radius: $radius-full;
-    background: rgba($color-text-on-primary, 0.07);
-    color: $color-text-on-primary;
-    cursor: pointer;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
-
-    &--close {
-      background: rgba($color-text-on-primary, 0.05);
-      color: rgba($color-text-on-primary, 0.89);
-    }
-  }
-
-  &__titles {
+  &__text {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 0;
-    text-align: center;
-  }
-
-  &__title {
-    max-width: 100%;
-    margin: 0;
-    font-family: 'Rubik', $font-family-heading;
-    font-size: 15px;
-    font-weight: $font-weight-bold;
-    line-height: 22px;
-    @include text-truncate;
-  }
-
-  &__club {
-    max-width: 100%;
-    font-family: 'Noto Sans', $font-family-base;
-    font-size: 10px;
-    line-height: 15px;
-    color: rgba($color-text-on-primary, 0.35);
-    @include text-truncate;
-  }
-}
-
-// three steps joined by lines: done (filled circle with a check), current (tinted circle), next (dim)
-.booking-progress {
-  display: flex;
-  align-items: flex-start;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  &__step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-
-    &:first-child {
-      align-items: flex-start;
-    }
-
-    &:last-child {
-      align-items: flex-end;
-    }
-  }
-
-  // the line between two steps, on the level of the circle centers
-  &__line {
     flex: 1;
-    height: 2px;
-    margin: 11px 6px 0;
-    border-radius: 1px;
-    background: rgba($color-text-on-primary, 0.07);
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
 
-    &--done {
-      background: $color-welcome-accent-mid;
+  &__name {
+    @include go-type-label(600);
+
+    overflow-wrap: anywhere;
+  }
+
+  &__sub {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+  }
+
+  &__price {
+    @include go-type-label;
+
+    flex-shrink: 0;
+  }
+
+  &__line {
+    @include go-type-caption;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--go-field-border);
+    color: var(--go-text-secondary);
+
+    &--total {
+      color: var(--go-text);
+      font-weight: 600;
     }
   }
 
-  &__mark {
-    @include flex-center;
-    width: 24px;
-    height: 24px;
-    box-sizing: border-box;
-    border: 2px solid rgba($color-text-on-primary, 0.1);
-    border-radius: $radius-full;
-    background: rgba($color-text-on-primary, 0.06);
-    font-family: 'Rubik', $font-family-heading;
-    font-size: 9px;
-    font-weight: 800;
-    color: rgba($color-text-on-primary, 0.2);
+  &__value {
+    @include go-type(16px, 22px, 600);
+
+    flex-shrink: 0;
+    color: var(--go-text);
+  }
+}
+
+.booking-total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__line {
+    @include go-type-caption;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--go-text-secondary);
+  }
+
+  &__now {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 36px;
   }
 
   &__label {
-    font-family: 'Noto Sans', $font-family-base;
-    font-size: 9px;
-    line-height: 14px;
-    letter-spacing: 0.18px;
-    white-space: nowrap;
-    color: rgba($color-text-on-primary, 0.25);
+    @include go-type-label(600);
   }
 
-  &__step--current &__mark {
-    border-color: rgba($color-welcome-accent-mid, 0.55);
-    background: rgba($color-welcome-accent-mid, 0.14);
-    color: $color-welcome-accent;
-  }
-
-  &__step--current &__label {
-    font-weight: $font-weight-bold;
-    color: $color-text-on-primary;
-  }
-
-  &__step--done &__mark {
-    border-color: $color-welcome-accent-mid;
-    background: $color-welcome-accent-mid;
-    color: rgba($color-text-on-primary, 0.89);
-  }
-
-  &__step--done &__label {
-    color: $color-welcome-accent-mid;
-  }
-}
-
-.booking-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-// the session (and the number of PCs) of the booking under the progress bar
-.booking-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 12px;
-  box-sizing: border-box;
-  border: 1px solid rgba($color-welcome-accent-mid, 0.22);
-  border-radius: $radius-full;
-  background: rgba($color-welcome-btn-primary, 0.12);
-  font-family: 'Noto Sans', $font-family-base;
-  font-size: 11px;
-  line-height: 12px;
-  letter-spacing: 0.06px;
-  color: $color-welcome-accent;
-}
-
-.booking-step {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 20px;
-  padding: 0 $spacing-md;
-}
-
-// a titled group of a step
-.booking-block {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  // section title: small uppercase spaced caption
-  &__label {
-    margin: 0;
-    font-family: 'Noto Sans', $font-family-base;
-    font-size: 10px;
-    font-weight: $font-weight-bold;
-    line-height: 15px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: rgba($color-text-on-primary, 0.3);
+  &__sum {
+    @include go-type-display;
   }
 
   &__note {
-    margin: 0;
-    font-size: 13px;
-    line-height: 18px;
-    color: $color-home-text-muted;
+    @include go-type-caption;
+
+    margin-top: 6px;
+    color: var(--go-text-secondary);
   }
-}
-
-// primary action of a step
-.booking-action {
-  width: 100%;
-  height: 52px;
-  padding: 0;
-  border: none;
-  border-radius: 12px;
-  background: $color-welcome-btn-primary;
-  color: $color-text-on-primary;
-  font-family: 'Noto Sans', $font-family-base;
-  font-size: 15px;
-  font-weight: $font-weight-medium;
-  letter-spacing: 0.02px;
-  cursor: pointer;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity $transition-fast;
-
-  &:disabled {
-    background: rgba($color-text-on-primary, 0.07);
-    color: rgba($color-text-on-primary, 0.2);
-    cursor: default;
-  }
-}
-
-// sticky bottom bars: the session button, the selection summary and the confirmation footer
-.booking-bar,
-.booking-selection,
-.booking-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  margin: auto (-$spacing-md) 0;
-  padding: $spacing-md $spacing-md calc(#{$spacing-md} + env(safe-area-inset-bottom, 0px));
-  box-sizing: border-box;
-}
-
-// the session button and the selection panel float over the page, which fades under them
-.booking-bar,
-.booking-selection {
-  background: linear-gradient(to top, $color-club-bg-end 70%, rgba($color-club-bg-end, 0));
-}
-
-.booking-selection,
-.booking-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }

@@ -11,30 +11,9 @@ namespace Gizmo.Go.UI.Services.Dialog
         public int Number { get; init; }
 
         /// <summary>
-        /// Gets the host name.
+        /// Gets the host group name.
         /// </summary>
-        public string Name { get; init; } = string.Empty;
-
-        /// <summary>
-        /// Gets the host group name with the hourly rate, e.g. "Standart · 3.50/h".
-        /// </summary>
-        public string Details { get; init; } = string.Empty;
-
-        /// <summary>
-        /// Gets the position of the host group in the group color palette.
-        /// </summary>
-        public int GroupColor { get; init; }
-    }
-
-    /// <summary>
-    /// What the user chose in the "no options" dialog.
-    /// </summary>
-    public sealed class BookingNoOptionsResult
-    {
-        /// <summary>
-        /// Gets or sets whether the user leaves the booking ("Close"); otherwise the user chooses another time.
-        /// </summary>
-        public bool LeaveBooking { get; set; }
+        public string GroupName { get; init; } = string.Empty;
     }
 
     /// <summary>

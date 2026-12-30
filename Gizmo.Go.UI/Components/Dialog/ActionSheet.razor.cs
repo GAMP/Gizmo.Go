@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Dialog
 {
     /// <summary>
-    /// Confirmation sheet of an action that leaves the application (a route, a call).
+    /// Sheet with a text and one action: a confirmation (a route, a call) or a message with the way on.
     /// </summary>
     public partial class ActionSheet : ComponentBase
     {
@@ -19,6 +19,12 @@ namespace Gizmo.Go.UI.Components.Dialog
 
         [Parameter]
         public string ConfirmText { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Gets or sets whether there is a cancel button under the action; the close button is always there.
+        /// </summary>
+        [Parameter]
+        public bool HasCancel { get; set; } = true;
 
         [Parameter]
         public DialogDisplayOptions? DisplayOptions { get; set; }

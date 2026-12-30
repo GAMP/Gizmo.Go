@@ -38,6 +38,12 @@ namespace Gizmo.Go.UI.Components.Common
         public bool IsFixedHeight { get; set; }
 
         /// <summary>
+        /// Gets or sets whether the title reports a problem.
+        /// </summary>
+        [Parameter]
+        public bool IsError { get; set; }
+
+        /// <summary>
         /// Gets or sets the close action; without it there is no close button.
         /// </summary>
         [Parameter]

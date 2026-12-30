@@ -1,0 +1,11 @@
+<div class="booking-interval">
+    <span class="booking-interval__side">
+        <span class="booking-interval__date">@BookingTimeHelper.FormatDayMonth(DateOnly.FromDateTime(Start))</span>
+        <span class="booking-interval__time">@BookingTimeHelper.FormatTime(TimeOnly.FromDateTime(Start))</span>
+    </span>
+    <span class="booking-interval__duration">@BookingTimeHelper.FormatDuration(Duration, LocalizationService)</span>
+    <span class="booking-interval__side booking-interval__side--end">
+        <span class="booking-interval__date">@BookingTimeHelper.FormatDayMonth(DateOnly.FromDateTime(End))</span>
+        <span class="booking-interval__time">@BookingTimeHelper.FormatTime(TimeOnly.FromDateTime(End))</span>
+    </span>
+</div>

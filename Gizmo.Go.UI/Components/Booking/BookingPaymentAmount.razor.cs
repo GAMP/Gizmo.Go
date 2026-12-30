@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Booking
 {
     /// <summary>
-    /// Choice of the amount to pay: the minimum payment (or no payment) and the full total.
+    /// When to pay: the full total now, the minimum payment now, or nothing now.
     /// </summary>
     public partial class BookingPaymentAmount : ComponentBase
     {

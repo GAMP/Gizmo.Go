@@ -42,6 +42,19 @@
   --go-map-marker-open: #1b2a26;
   --go-map-city: #151b21;
 
+  // PC selection
+  --go-seat-busy: #191d21;
+  --go-selection: #171b20;
+  --go-selection-border: #313840;
+  --go-wheel-band: #2a3540;
+  --go-chip-dim: #20262c;
+  --go-group-1: #61bdff;
+  --go-group-2: #b6a1ff;
+  --go-group-3: #ffbf62;
+  --go-group-4: #f395ce;
+  --go-group-5: #64d5b6;
+  --go-group-6: #f7a16e;
+
   // shade over a photo: keeps the text at the top left readable and ends in the canvas colour
   --go-photo-shade:
     linear-gradient(180deg, rgba(16, 19, 22, 0.24) 0%, rgba(16, 19, 22, 0) 34%, rgba(16, 19, 22, 0.26) 60%, rgb(16, 19, 22) 100%),

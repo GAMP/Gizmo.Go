@@ -874,47 +874,17 @@
   <data name="GO_BOOKING_TITLE" xml:space="preserve">
     <value>Κράτηση</value>
   </data>
-  <data name="GO_BOOKING_STEP_SESSION" xml:space="preserve">
-    <value>Συνεδρία</value>
-  </data>
-  <data name="GO_BOOKING_STEP_HOSTS" xml:space="preserve">
-    <value>Επιλογή PC</value>
-  </data>
-  <data name="GO_BOOKING_STEP_CONFIRM" xml:space="preserve">
-    <value>Επιβεβαίωση</value>
-  </data>
-  <data name="GO_BOOKING_PCS_CHIP" xml:space="preserve">
-    <value>{0} PC</value>
-  </data>
   <data name="GO_BOOKING_DATE" xml:space="preserve">
     <value>Ημερομηνία</value>
   </data>
-  <data name="GO_BOOKING_TODAY_SHORT" xml:space="preserve">
-    <value>Σήμ.</value>
-  </data>
-  <data name="GO_BOOKING_TOMORROW_SHORT" xml:space="preserve">
-    <value>Αύριο</value>
-  </data>
   <data name="GO_BOOKING_START_TIME" xml:space="preserve">
-    <value>Έναρξη συνεδρίας</value>
-  </data>
-  <data name="GO_BOOKING_PART_MORNING" xml:space="preserve">
-    <value>Πρωί</value>
-  </data>
-  <data name="GO_BOOKING_PART_DAY" xml:space="preserve">
-    <value>Ημέρα</value>
-  </data>
-  <data name="GO_BOOKING_PART_EVENING" xml:space="preserve">
-    <value>Βράδυ</value>
+    <value>Έναρξη</value>
   </data>
   <data name="GO_BOOKING_DURATION" xml:space="preserve">
     <value>Διάρκεια</value>
   </data>
   <data name="GO_BOOKING_SELECT_PC" xml:space="preserve">
-    <value>Επιλογή PC</value>
-  </data>
-  <data name="GO_BOOKING_NO_OPTIONS_CAPTION" xml:space="preserve">
-    <value>Η διαθεσιμότητα ελέγχθηκε</value>
+    <value>Επιλέξτε θέσεις</value>
   </data>
   <data name="GO_BOOKING_NO_OPTIONS_TITLE" xml:space="preserve">
     <value>Δεν υπάρχουν διαθέσιμες επιλογές</value>
@@ -928,9 +898,6 @@
   <data name="GO_BOOKING_CHOOSE_OTHER_TIME" xml:space="preserve">
     <value>Επιλογή άλλης ώρας</value>
   </data>
-  <data name="GO_BOOKING_TAB_ALL" xml:space="preserve">
-    <value>Όλα τα PC</value>
-  </data>
   <data name="GO_BOOKING_TAB_OTHER" xml:space="preserve">
     <value>Άλλα PC</value>
   </data>
@@ -941,16 +908,13 @@
     <value>Λίστα</value>
   </data>
   <data name="GO_BOOKING_LEGEND_FREE" xml:space="preserve">
-    <value>Ελεύθερος</value>
+    <value>Ελεύθερο</value>
   </data>
   <data name="GO_BOOKING_LEGEND_SELECTED" xml:space="preserve">
-    <value>Επιλεγμένος</value>
+    <value>Επιλεγμένο</value>
   </data>
   <data name="GO_BOOKING_LEGEND_BUSY" xml:space="preserve">
-    <value>Κατειλημμένος</value>
-  </data>
-  <data name="GO_BOOKING_LEGEND_COLOR" xml:space="preserve">
-    <value>χρώμα = ομάδα</value>
+    <value>Κατειλημμένο</value>
   </data>
   <data name="GO_BOOKING_RATE_PER_HOUR" xml:space="preserve">
     <value>{0}/ώρα</value>
@@ -964,128 +928,68 @@
   <data name="GO_BOOKING_ZOOM_FIT" xml:space="preserve">
     <value>Προσαρμογή στην οθόνη</value>
   </data>
-  <data name="GO_BOOKING_HINT_MAP" xml:space="preserve">
-    <value>Επιλέξτε PC στον χάρτη</value>
-  </data>
-  <data name="GO_BOOKING_HINT_LIST" xml:space="preserve">
-    <value>Επιλέξτε PC από τη λίστα</value>
-  </data>
-  <data name="GO_BOOKING_SELECTED_COUNT" xml:space="preserve">
-    <value>Επιλέχθηκαν {0} PC</value>
-  </data>
-  <data name="GO_BOOKING_CLEAR_ALL" xml:space="preserve">
-    <value>Αφαίρεση όλων</value>
-  </data>
   <data name="GO_BOOKING_REMOVE" xml:space="preserve">
     <value>Αφαίρεση</value>
   </data>
   <data name="GO_BOOKING_TO_CONFIRM" xml:space="preserve">
-    <value>Προς επιβεβαίωση</value>
+    <value>Στην παραγγελία</value>
   </data>
   <data name="GO_BOOKING_PC_NUMBER" xml:space="preserve">
     <value>PC {0}</value>
   </data>
-  <data name="GO_BOOKING_CONFIRM_TITLE" xml:space="preserve">
-    <value>Επιβεβαίωση</value>
-  </data>
-  <data name="GO_BOOKING_CONFIRM_TEXT" xml:space="preserve">
-    <value>Ελέγξτε τα στοιχεία της κράτησης</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_CLUB" xml:space="preserve">
-    <value>Κλαμπ</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_DATE" xml:space="preserve">
-    <value>Ημερομηνία</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_TIME" xml:space="preserve">
-    <value>Ώρα</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_SESSION" xml:space="preserve">
-    <value>Συνεδρία</value>
-  </data>
-  <data name="GO_BOOKING_DETAIL_PCS" xml:space="preserve">
-    <value>PC</value>
-  </data>
-  <data name="GO_BOOKING_PCS_COUNT" xml:space="preserve">
-    <value>{0} τμχ.</value>
-  </data>
   <data name="GO_BOOKING_COST_TITLE" xml:space="preserve">
-    <value>Ανάλυση κόστους</value>
+    <value>Περιεχόμενα παραγγελίας</value>
   </data>
   <data name="GO_BOOKING_FEE" xml:space="preserve">
     <value>Χρέωση υπηρεσίας</value>
   </data>
   <data name="GO_BOOKING_FEE_PERCENT" xml:space="preserve">
-    <value>Χρέωση υπηρεσίας ({0}%)</value>
+    <value>Χρέωση υπηρεσίας · {0}%</value>
   </data>
   <data name="GO_BOOKING_TOTAL" xml:space="preserve">
-    <value>Σύνολο</value>
-  </data>
-  <data name="GO_BOOKING_MINIMUM_NOTE" xml:space="preserve">
-    <value>Η ελάχιστη πληρωμή για επιβεβαίωση της κράτησης είναι {0}. Το υπόλοιπο πληρώνεται στον χώρο.</value>
+    <value>Σύνολο παραγγελίας</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_TITLE" xml:space="preserve">
-    <value>Ποσό πληρωμής</value>
+    <value>Πότε θα πληρώσετε</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM" xml:space="preserve">
-    <value>Πληρωμή ελάχιστου</value>
+    <value>Μερική πληρωμή</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_MINIMUM_SUB" xml:space="preserve">
-    <value>Η κράτηση επιβεβαιώνεται. Το υπόλοιπο {0} πληρώνεται στον χώρο</value>
+    <value>{0} τώρα · {1} αργότερα</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL" xml:space="preserve">
     <value>Πλήρης πληρωμή</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_FULL_SUB" xml:space="preserve">
-    <value>Ελάτε χωρίς πληρωμή στον χώρο</value>
+    <value>Όλο το ποσό τώρα</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE" xml:space="preserve">
     <value>Κράτηση χωρίς πληρωμή</value>
   </data>
   <data name="GO_BOOKING_AMOUNT_NONE_SUB" xml:space="preserve">
-    <value>Πληρωμή στον χώρο</value>
-  </data>
-  <data name="GO_BOOKING_WARNING" xml:space="preserve">
-    <value>Η θέση δεν είναι εγγυημένη μέχρι την επιβεβαίωση της πληρωμής. Η διαθεσιμότητα ελέγχεται όταν πατήσετε «Κράτηση».</value>
+    <value>Πληρωμή στο κλαμπ</value>
   </data>
   <data name="GO_BOOKING_METHOD_TITLE" xml:space="preserve">
     <value>Τρόπος πληρωμής</value>
   </data>
   <data name="GO_BOOKING_METHOD_BALANCE" xml:space="preserve">
-    <value>Από το υπόλοιπο του κλαμπ</value>
+    <value>Από το υπόλοιπο</value>
   </data>
   <data name="GO_BOOKING_BALANCE_ENOUGH" xml:space="preserve">
-    <value>{0} · επαρκές</value>
+    <value>{0} · Θα μείνουν {1}</value>
   </data>
   <data name="GO_BOOKING_BALANCE_SHORT" xml:space="preserve">
-    <value>{0} · λείπουν {1}</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP" xml:space="preserve">
-    <value>Αναπλήρωση και πληρωμή</value>
-  </data>
-  <data name="GO_BOOKING_METHOD_TOPUP_SUB" xml:space="preserve">
-    <value>Αναπληρώστε το υπόλοιπο για να πληρώσετε</value>
+    <value>Λείπουν {0}</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY" xml:space="preserve">
     <value>Πληρωμή</value>
   </data>
   <data name="GO_BOOKING_METHOD_PAY_SUB" xml:space="preserve">
-    <value>Επιλογές πληρωμής</value>
-  </data>
-  <data name="GO_BOOKING_FOOTER_INFO" xml:space="preserve">
-    <value>{0} PC · {1}</value>
+    <value>Εξωτερική υπηρεσία πληρωμών</value>
   </data>
   <data name="GO_BOOKING_BOOK" xml:space="preserve">
     <value>Κράτηση</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TITLE" xml:space="preserve">
-    <value>Ο επιλεγμένος host είναι ήδη κατειλημμένος</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_TEXT" xml:space="preserve">
-    <value>Ενώ κάνατε την κράτηση, ένας άλλος χρήστης κατέλαβε αυτόν τον host. Παρακαλούμε επιστρέψτε και επιλέξτε άλλη ώρα ή άλλον host.</value>
-  </data>
-  <data name="GO_BOOKING_TAKEN_HOSTS" xml:space="preserve">
-    <value>Μη διαθέσιμος host</value>
   </data>
   <data name="GO_BOOKING_TAKEN_RETURN" xml:space="preserve">
     <value>Επιστροφή στην επιλογή</value>
@@ -1107,12 +1011,6 @@
   </data>
   <data name="GO_BOOKING_SUCCESS_HOME" xml:space="preserve">
     <value>Αρχική</value>
-  </data>
-  <data name="GO_BOOKING_FOR_DURATION" xml:space="preserve">
-    <value>για {0}</value>
-  </data>
-  <data name="GO_BOOKING_FREE_COUNT" xml:space="preserve">
-    <value>ελεύθερα: {0}</value>
   </data>
   <data name="GO_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
     <value>Εισαγάγετε το ποσό</value>
@@ -1186,17 +1084,8 @@
   <data name="GO_PAYMENT_RETRY" xml:space="preserve">
     <value>Δοκιμάστε ξανά</value>
   </data>
-  <data name="GO_BOOKING_TOPUP_SHORT" xml:space="preserve">
-    <value>Λείπουν {0} — επιλέξτε ποσό</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON" xml:space="preserve">
-    <value>Φόρτιση {0}</value>
-  </data>
-  <data name="GO_BOOKING_TOPUP_BUTTON_SHORT" xml:space="preserve">
-    <value>Φόρτιση</value>
-  </data>
   <data name="GO_BOOKING_METHOD_PAY_FULL_ONLY" xml:space="preserve">
-    <value>Ελάχιστη πληρωμή — μόνο από το υπόλοιπο</value>
+    <value>Μερική πληρωμή μόνο από το υπόλοιπο</value>
   </data>
   <data name="GO_BOOKING_PAYMENT_PENDING" xml:space="preserve">
     <value>Η κράτηση δημιουργήθηκε. Πληρώστε την στις «Οι κρατήσεις μου».</value>
@@ -1351,20 +1240,8 @@
   <data name="GO_RULES_LOADING" xml:space="preserve">
     <value>Φόρτωση κανόνων…</value>
   </data>
-  <data name="GO_RULES_MINUTES" xml:space="preserve">
-    <value>{0} λεπτά</value>
-  </data>
-  <data name="GO_RULES_UNLIMITED" xml:space="preserve">
-    <value>Χωρίς όριο</value>
-  </data>
   <data name="GO_RULES_PERCENT" xml:space="preserve">
     <value>{0:0.##}%</value>
-  </data>
-  <data name="GO_RULES_MIN_DURATION" xml:space="preserve">
-    <value>Ελάχιστη διάρκεια: {0}</value>
-  </data>
-  <data name="GO_RULES_MAX_DURATION" xml:space="preserve">
-    <value>Μέγιστη διάρκεια: {0}</value>
   </data>
   <data name="GO_RULES_SINGLE_PC" xml:space="preserve">
     <value>Μόνο ένας υπολογιστής ανά κράτηση.</value>
@@ -1374,12 +1251,6 @@
   </data>
   <data name="GO_RULES_FEE" xml:space="preserve">
     <value>Χρέωση κράτησης: {0}</value>
-  </data>
-  <data name="GO_RULES_MIN_PAYMENT" xml:space="preserve">
-    <value>Ελάχιστη πληρωμή: {0:0.##}%</value>
-  </data>
-  <data name="GO_RULES_REFUND_DEADLINE_MINUTES" xml:space="preserve">
-    <value>Για να δικαιούστε επιστροφή χρημάτων, ακυρώστε πάνω από {0} λεπτά πριν από την έναρξη της κράτησης.</value>
   </data>
   <data name="GO_RULES_REFUND_DEADLINE_START" xml:space="preserve">
     <value>Για να δικαιούστε επιστροφή χρημάτων, ακυρώστε πριν από την έναρξη της κράτησης.</value>
@@ -1604,9 +1475,123 @@
     <value>Πληρωμή</value>
   </data>
   <data name="GO_RULES_SECTION_CANCEL" xml:space="preserve">
-    <value>Ακύρωση</value>
+    <value>Ακύρωση πληρωμένης κράτησης</value>
   </data>
   <data name="GO_SHEET_RESIZE" xml:space="preserve">
     <value>Αλλαγή ύψους πίνακα</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_CLUB_RULES" xml:space="preserve">
+    <value>Αποδέχομαι τους κανόνες του κλαμπ</value>
+  </data>
+  <data name="GO_BOOKING_ACCEPT_RULES" xml:space="preserve">
+    <value>Αποδέχομαι τους κανόνες κράτησης</value>
+  </data>
+  <data name="GO_RULES_DURATION_RANGE" xml:space="preserve">
+    <value>Από {0} έως {1}.</value>
+  </data>
+  <data name="GO_RULES_DURATION_FROM" xml:space="preserve">
+    <value>Τουλάχιστον {0}.</value>
+  </data>
+  <data name="GO_RULES_DURATION_TO" xml:space="preserve">
+    <value>Το πολύ {0}.</value>
+  </data>
+  <data name="GO_RULES_LOCAL_TIME" xml:space="preserve">
+    <value>Η ώρα είναι η τοπική ώρα του κλαμπ.</value>
+  </data>
+  <data name="GO_RULES_NO_CHANGES" xml:space="preserve">
+    <value>Η κράτηση δεν μπορεί να αλλάξει.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_FULL" xml:space="preserve">
+    <value>Η κράτηση πληρώνεται ολόκληρη.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_PARTIAL" xml:space="preserve">
+    <value>Με μερική πληρωμή καταβάλλετε το {0} του κόστους. Το υπόλοιπο πληρώνεται στην εφαρμογή ή στο κλαμπ.</value>
+  </data>
+  <data name="GO_RULES_PAYMENT_OPTIONAL" xml:space="preserve">
+    <value>Μπορείτε να πληρώσετε αμέσως όλο το ποσό ή να κάνετε κράτηση χωρίς πληρωμή και να πληρώσετε στο κλαμπ.</value>
+  </data>
+  <data name="GO_RULES_REFUND_DEADLINE" xml:space="preserve">
+    <value>Για επιστροφή χρημάτων, ακυρώστε την κράτηση περισσότερο από {0} πριν από την έναρξη.</value>
+  </data>
+  <data name="GO_RULES_SECTION_CANCEL_UNPAID" xml:space="preserve">
+    <value>Ακύρωση χωρίς προπληρωμή</value>
+  </data>
+  <data name="GO_RULES_CANCEL_UNPAID" xml:space="preserve">
+    <value>Πριν από την έναρξη, η κράτηση ακυρώνεται χωρίς χρέωση.</value>
+  </data>
+  <data name="GO_BOOKING_SESSION_TITLE" xml:space="preserve">
+    <value>Ημερομηνία και ώρα</value>
+  </data>
+  <data name="GO_BOOKING_HOSTS_TITLE" xml:space="preserve">
+    <value>Επιλογή θέσεων</value>
+  </data>
+  <data name="GO_BOOKING_HOURS" xml:space="preserve">
+    <value>Ώρες</value>
+  </data>
+  <data name="GO_BOOKING_MINUTES" xml:space="preserve">
+    <value>Λεπτά</value>
+  </data>
+  <data name="GO_BOOKING_END" xml:space="preserve">
+    <value>Λήξη</value>
+  </data>
+  <data name="GO_BOOKING_CHECKING" xml:space="preserve">
+    <value>Έλεγχος θέσεων…</value>
+  </data>
+  <data name="GO_BOOKING_IN_PROGRESS" xml:space="preserve">
+    <value>Γίνεται κράτηση…</value>
+  </data>
+  <data name="GO_BOOKING_BALANCE_VALUE" xml:space="preserve">
+    <value>Υπόλοιπο: {0}</value>
+  </data>
+  <data name="GO_BOOKING_PAY_NOW" xml:space="preserve">
+    <value>Πληρωμή τώρα</value>
+  </data>
+  <data name="GO_BOOKING_PAY_LATER" xml:space="preserve">
+    <value>Πληρωμή αργότερα</value>
+  </data>
+  <data name="GO_BOOKING_PAY_REST" xml:space="preserve">
+    <value>Υπόλοιπο πληρωμής</value>
+  </data>
+  <data name="GO_BOOKING_WHOLE_ORDER" xml:space="preserve">
+    <value>Όλη η παραγγελία</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_NOTE" xml:space="preserve">
+    <value>Προσθέστε {0} στο υπόλοιπο. Στη συνέχεια θα αφαιρεθούν {1} για την κράτηση.</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_UNAVAILABLE" xml:space="preserve">
+    <value>Το υπόλοιπο δεν επαρκεί και δεν μπορεί να συμπληρωθεί ηλεκτρονικά με το ποσό που λείπει. Συμπληρώστε το στο κλαμπ.</value>
+  </data>
+  <data name="GO_BOOKING_GO_TO_PAYMENT" xml:space="preserve">
+    <value>Μετάβαση στην πληρωμή</value>
+  </data>
+  <data name="GO_BOOKING_TOP_UP_AND_BOOK" xml:space="preserve">
+    <value>Προσθήκη χρημάτων και κράτηση</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TITLE" xml:space="preserve">
+    <value>Η θέση είναι ήδη κατειλημμένη</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ONE_TEXT" xml:space="preserve">
+    <value>Επιλέξτε άλλη θέση. Η ώρα διατηρήθηκε.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TITLE" xml:space="preserve">
+    <value>Ορισμένες θέσεις είναι ήδη κατειλημμένες</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_SOME_TEXT" xml:space="preserve">
+    <value>Οι υπόλοιπες θέσεις και η ώρα διατηρήθηκαν.</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TITLE" xml:space="preserve">
+    <value>Οι επιλεγμένες θέσεις είναι ήδη κατειλημμένες</value>
+  </data>
+  <data name="GO_BOOKING_TAKEN_ALL_TEXT" xml:space="preserve">
+    <value>Επιλέξτε άλλες θέσεις. Η ώρα διατηρήθηκε.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TITLE" xml:space="preserve">
+    <value>Η επιλεγμένη ώρα έχει ήδη περάσει</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_TEXT" xml:space="preserve">
+    <value>Επιλέξτε νέα ώρα. Οι θέσεις θα πρέπει να επιλεγούν ξανά.</value>
+  </data>
+  <data name="GO_BOOKING_TIME_PASSED_BUTTON" xml:space="preserve">
+    <value>Επιλογή ημερομηνίας και ώρας</value>
   </data>
 </root>

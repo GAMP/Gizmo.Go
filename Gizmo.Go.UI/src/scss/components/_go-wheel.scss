@@ -1,0 +1,88 @@
+// ============================================
+// Wheel picker: columns with one selected row in the middle. "gizmoGoWheel" marks the row in the middle.
+// ============================================
+@use '../themes/default/roles' as *;
+
+$wheel-row: 46px;
+
+.go-wheel {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: $wheel-row * 3;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--go-surface);
+
+  // the band of the selected row, under all columns
+  &::before {
+    content: '';
+    position: absolute;
+    top: $wheel-row;
+    right: 8px;
+    left: 8px;
+    height: $wheel-row;
+    border-radius: 8px;
+    background: var(--go-wheel-band);
+  }
+
+  &__column {
+    @include go-focus-ring;
+
+    position: relative;
+    height: 100%;
+    padding: $wheel-row 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 8px;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &--text,
+    &--single {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &--number {
+      flex: 0 0 58px;
+    }
+
+    &--disabled {
+      overflow: hidden;
+      pointer-events: none;
+    }
+  }
+
+  &__item {
+    @include go-type-body;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: $wheel-row;
+    overflow: hidden;
+    color: var(--go-text-disabled);
+    white-space: nowrap;
+    cursor: pointer;
+    scroll-snap-align: center;
+
+    &[data-current] {
+      color: var(--go-text);
+    }
+  }
+
+  &__column--text &__item[data-current] {
+    @include go-type-label(600);
+  }
+
+  &__column--number &__item[data-current],
+  &__column--single &__item[data-current] {
+    @include go-type-display;
+  }
+}

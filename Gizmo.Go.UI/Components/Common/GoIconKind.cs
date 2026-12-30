@@ -21,5 +21,12 @@ namespace Gizmo.Go.UI.Components.Common
         Plus,
         Minus,
         MyLocation,
+        Board,
+        List,
+        Lock,
+        Check,
+        ChevronUp,
+        Wallet,
+        OpenExternal,
     }
 }

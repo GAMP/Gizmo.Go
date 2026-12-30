@@ -6,10 +6,9 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Booking
 {
     /// <summary>
-    /// Bottom bar of the PC selection: the number of selected hosts, "Remove all", the total for the session,
-    /// the expandable list of the selected hosts and the "To confirmation" button.
+    /// Selected hosts with their number and sum, the same for the map and the list.
     /// </summary>
-    public partial class BookingSelectionSummary : ComponentBase
+    public partial class BookingSelection : ComponentBase
     {
         [Inject]
         private BookingViewService Service { get; set; } = null!;

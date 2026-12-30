@@ -79,13 +79,14 @@ namespace Gizmo.Go.UI.Services.Dialog
             }, default, cancellationToken);
         }
 
-        public Task<AddDialogResult<EmptyComponentResult>> ShowActionSheetAsync(string title, string text, string confirmText, CancellationToken cancellationToken = default)
+        public Task<AddDialogResult<EmptyComponentResult>> ShowActionSheetAsync(string title, string text, string confirmText, bool hasCancel = true, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>
             {
                 [nameof(ActionSheet.Title)] = title,
                 [nameof(ActionSheet.Text)] = text,
-                [nameof(ActionSheet.ConfirmText)] = confirmText
+                [nameof(ActionSheet.ConfirmText)] = confirmText,
+                [nameof(ActionSheet.HasCancel)] = hasCancel
             };
 
             return ShowDialogAsync<ActionSheet, EmptyComponentResult>(parameters, new DialogDisplayOptions()
@@ -167,20 +168,12 @@ namespace Gizmo.Go.UI.Services.Dialog
             }, default, cancellationToken);
         }
 
-        public Task<AddDialogResult<BookingNoOptionsResult>> ShowBookingNoOptionsDialogAsync(CancellationToken cancellationToken = default)
-        {
-            return ShowDialogAsync<BookingNoOptionsDialog, BookingNoOptionsResult>(new Dictionary<string, object>(), new DialogDisplayOptions()
-            {
-                Closable = true,
-                CloseOnClick = true
-            }, default, cancellationToken);
-        }
-
-        public Task<AddDialogResult<BookingHostTakenResult>> ShowBookingHostTakenDialogAsync(IReadOnlyList<BookingHostTakenItem> hosts, CancellationToken cancellationToken = default)
+        public Task<AddDialogResult<BookingHostTakenResult>> ShowBookingHostTakenDialogAsync(IReadOnlyList<BookingHostTakenItem> hosts, bool hasOtherHosts, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>
             {
-                [nameof(BookingHostTakenDialog.Hosts)] = hosts
+                [nameof(BookingHostTakenDialog.Hosts)] = hosts,
+                [nameof(BookingHostTakenDialog.HasOtherHosts)] = hasOtherHosts
             };
 
             // an overlay click dismisses the sheet: the caller treats it as "back to the selection"

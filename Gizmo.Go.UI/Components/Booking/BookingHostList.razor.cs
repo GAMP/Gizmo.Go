@@ -1,22 +1,21 @@
-using Gizmo.Go.UI.View.Services.Pages;
+using Gizmo.Go.Core.Models.Booking;
 using Gizmo.Go.UI.View.States.Pages;
-using Gizmo.UI.Services;
 using Microsoft.AspNetCore.Components;
 
 namespace Gizmo.Go.UI.Components.Booking
 {
     /// <summary>
-    /// List of the hosts of a tab, a section per host group.
+    /// Hosts of the club by host group, with the price of the session.
     /// </summary>
     public partial class BookingHostList : ComponentBase
     {
-        [Inject]
-        private BookingViewService Service { get; set; } = null!;
-
-        [Inject]
-        private ILocalizationService LocalizationService { get; set; } = null!;
-
         [Parameter, EditorRequired]
         public BookingViewState State { get; set; } = null!;
+
+        /// <summary>
+        /// Gets or sets the host groups to show.
+        /// </summary>
+        [Parameter, EditorRequired]
+        public IReadOnlyList<BookingHostGroup> Groups { get; set; } = [];
     }
 }

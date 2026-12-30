@@ -19,5 +19,10 @@ namespace Gizmo.Go.Core.Models.Settings
         /// Gets or sets whether notifications about published news are shown.
         /// </summary>
         public bool NewsNotifications { get; set; }
+
+        /// <summary>
+        /// Gets or sets the rules accepted before a booking, by user and club; null when nothing was accepted.
+        /// </summary>
+        public Dictionary<string, BookingRulesAcceptance>? BookingRules { get; set; }
     }
 }

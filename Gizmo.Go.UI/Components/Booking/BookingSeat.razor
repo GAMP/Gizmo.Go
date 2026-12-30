@@ -1,0 +1,17 @@
+@{
+    var isFree = State.FreeHostIds.Contains(Host.Id);
+    var isSelected = State.SelectedHostIds.Contains(Host.Id);
+}
+
+<button type="button"
+        class="booking-seat booking-group-color--@State.GetGroupColor(Host.HostGroupId) @(isSelected ? "booking-seat--selected" : "") @(isFree ? "" : "booking-seat--busy")"
+        disabled="@(!isFree)"
+        aria-pressed="@(isSelected ? "true" : "false")"
+        aria-label="@($"{BookingTimeHelper.FormatHost(Host.Number, LocalizationService)}, {State.GetGroupName(Host.HostGroupId)}")"
+        @onclick="() => Service.ToggleHost(Host.Id)">
+    @BookingTimeHelper.FormatNumber(Host.Number)
+    @if (isSelected || !isFree)
+    {
+        <span class="booking-seat__mark"><GoIcon Kind="@(isFree ? GoIconKind.Check : GoIconKind.Lock)" Size="12" /></span>
+    }
+</button>

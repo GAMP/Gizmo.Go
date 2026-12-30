@@ -1,3 +1,4 @@
+using Gizmo.Go.UI.View.Services.Pages;
 using Gizmo.Go.UI.View.States.Pages;
 using Gizmo.UI.Services;
 using Microsoft.AspNetCore.Components;
@@ -5,10 +6,13 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Booking
 {
     /// <summary>
-    /// Cost breakdown of the offer: a row per host, discount, service fee, total and the minimum payment note.
+    /// Club rules or booking rules the user accepts before the session is chosen.
     /// </summary>
-    public partial class BookingCostBreakdown : ComponentBase
+    public partial class BookingRulesPage : ComponentBase
     {
+        [Inject]
+        private BookingViewService Service { get; set; } = null!;
+
         [Inject]
         private ILocalizationService LocalizationService { get; set; } = null!;
 

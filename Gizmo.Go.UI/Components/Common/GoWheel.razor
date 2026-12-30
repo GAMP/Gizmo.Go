@@ -1,0 +1,15 @@
+<div class="go-wheel__column @Class @(IsDisabled ? "go-wheel__column--disabled" : "")"
+     @ref="_element"
+     role="spinbutton"
+     tabindex="@(IsDisabled ? -1 : 0)"
+     aria-label="@Label"
+     aria-valuemin="0"
+     aria-valuemax="@(Items.Count - 1)"
+     aria-valuenow="@SelectedIndex"
+     aria-valuetext="@(SelectedIndex >= 0 && SelectedIndex < Items.Count ? Items[SelectedIndex] : null)"
+     aria-disabled="@(IsDisabled ? "true" : null)">
+    @foreach (var item in Items)
+    {
+        <div class="go-wheel__item" aria-hidden="true">@item</div>
+    }
+</div>

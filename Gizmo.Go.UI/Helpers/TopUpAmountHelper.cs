@@ -57,17 +57,17 @@ public static class TopUpAmountHelper
     }
 
     /// <summary>
-    /// Gets the amount to offer for a missing amount: the first preset that covers it, otherwise the missing amount itself
-    /// (or the largest preset when only presets can be chosen).
+    /// Gets the smallest amount the club allows that covers the missing amount; null when no allowed amount covers it.
     /// </summary>
-    public static decimal GetSuggested(PaymentOptions options, decimal missing)
+    public static decimal? GetCovering(PaymentOptions options, decimal missing)
     {
-        var cover = options.Presets.Where(value => value >= missing).OrderBy(value => value).Cast<decimal?>().FirstOrDefault();
+        IEnumerable<decimal> amounts = options.Presets;
 
-        if (cover is { } covering)
-            return covering;
+        // any amount from the minimum is allowed: the missing amount itself or the minimum above it
+        if (options.IsCustomValueAllowed)
+            amounts = amounts.Append(Math.Max(missing, options.MinimumValue ?? 0)).Where(value => options.Presets.Contains(value) || Validate(options, value, true) == TopUpAmountError.None);
 
-        return options.IsCustomValueAllowed || options.Presets.Count == 0 ? missing : options.Presets.Max();
+        return amounts.Where(value => value >= missing).Order().Cast<decimal?>().FirstOrDefault();
     }
 
     /// <summary>

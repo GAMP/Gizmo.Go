@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components;
 namespace Gizmo.Go.UI.Components.Booking
 {
     /// <summary>
-    /// Tabs of the halls with the number of free hosts of each.
+    /// Halls of the club over the map.
     /// </summary>
     public partial class BookingHallTabs : ComponentBase
     {

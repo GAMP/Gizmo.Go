@@ -40,11 +40,12 @@ namespace Gizmo.Go.UI.Services.Dialog
             CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Shows the confirmation sheet of an action that leaves the application. The result is
+        /// Shows a sheet with a text and one action. The result is
         /// <see cref="AddComponentResultCode.Ok"/> when confirmed, any other close gives another code.
         /// </summary>
         Task<AddDialogResult<EmptyComponentResult>> ShowActionSheetAsync(
-            string title, string text, string confirmText, CancellationToken cancellationToken = default);
+            string title, string text, string confirmText,
+            bool hasCancel = true, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Shows the city choice. The result is <see cref="AddComponentResultCode.Ok"/> only when a city (or all cities)
@@ -76,19 +77,13 @@ namespace Gizmo.Go.UI.Services.Dialog
             string title, string text, CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Shows the "no options" dialog of the booking. "Choose another time" and "Close" give
-        /// <see cref="AddComponentResultCode.Ok"/> with <see cref="BookingNoOptionsResult.LeaveBooking"/> false / true;
-        /// the overlay click gives any other code.
-        /// </summary>
-        Task<AddDialogResult<BookingNoOptionsResult>> ShowBookingNoOptionsDialogAsync(
-            CancellationToken cancellationToken = default);
-
-        /// <summary>
         /// Shows the "host already taken" sheet of the booking with the hosts that are no longer free.
         /// </summary>
         /// <param name="hosts">Hosts that are no longer free.</param>
+        /// <param name="hasOtherHosts">Whether other selected hosts are still free.</param>
         Task<AddDialogResult<BookingHostTakenResult>> ShowBookingHostTakenDialogAsync(
             IReadOnlyList<BookingHostTakenItem> hosts,
+            bool hasOtherHosts,
             CancellationToken cancellationToken = default);
 
         /// <summary>
