@@ -1,137 +1,87 @@
 // ============================================
-// Login page styles.
-//
-// Shared auth shell styles (card, fields, submit, footer)
-// live in layout/_auth-shell.scss (frameless .auth-card--plain, 48px
-// fields); the overrides below are scoped to .page-login (52px buttons).
+// Login page.
 // ============================================
 @use '../themes/default/theme' as *;
-@use 'sass:color';
-
-// ---- Page shell ----
+@use '../themes/default/roles' as *;
 
 .page-login {
-  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  background-color: $color-welcome-bg;
-  color: #ffffff;
-  font-family: 'Noto Sans', $font-family-base;
-  overflow-x: hidden;
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-sizing: border-box;
-
-  // Content starts 118px from the frame top (54px status bar + 48px header row + 16px).
-  // On devices the status bar is the safe-area inset.
-  .auth-body {
-    padding: max(118px, calc(env(safe-area-inset-top, 0px) + 64px)) 16px 32px;
-  }
-
-  .auth-card__title {
-    overflow-wrap: anywhere;
-  }
-
-  .auth-card > form {
-    gap: 24px;
-  }
-
-  .auth-fields {
-    gap: 16px;
-  }
-
-  // ---- Actions ----
-
-  .auth-footer {
-    height: 52px;
-    margin-top: 12px;
-    gap: 4px;
-  }
-
-  .auth-footer__text,
-  .auth-footer__link {
-    font-size: 15px;
-    font-weight: $font-weight-medium;
-    line-height: 22px;
-    letter-spacing: 0.02px;
-  }
-
-  .auth-footer__text {
-    color: #808185;
-  }
+  background: var(--go-canvas);
+  color: var(--go-text);
 }
 
-// ---- Tab switcher ----
+// ---- Photo with the logo and the name of the club ----
 
-.login-tabs {
+.login-photo {
   display: flex;
-  border: 1px solid rgba(#f6fbfd, 0.18);
-  border-radius: 12px;
-  padding: 2px;
-  gap: 0;
-}
+  align-items: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 208px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 0;
+  background: var(--go-photo-shade), url('../img/login-photo.jpg') center / cover no-repeat, var(--go-canvas);
 
-.login-tab {
-  flex: 1;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Noto Sans', $font-family-base;
-  font-size: 15px;
-  font-weight: $font-weight-medium;
-  line-height: 21px;
-  color: rgba(#ffffff, 0.80);
-  background: transparent;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  appearance: none;
-  transition: background $transition-fast;
-  -webkit-tap-highlight-color: transparent;
-
-  &--active {
-    background: #22272b;
+  &__logo {
+    flex-shrink: 0;
+    width: 36px;
+    height: 32px;
+    object-fit: contain;
   }
 
-  &:hover:not(.login-tab--active) {
-    background: rgba(#ffffff, 0.05);
+  &__name {
+    @include go-type-label(600);
+    @include text-truncate;
+
+    min-width: 0;
   }
 }
 
-// EditForm inside the card
-.auth-card > form {
+// ---- Form ----
+
+.login-content {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-}
+  gap: 16px;
+  padding: 16px;
 
-// ---- Forgot password link ----
+  &__title {
+    @include go-type-display;
 
-.login-forgot {
-  font-size: 12px;
-  font-weight: $font-weight-medium;
-  line-height: 18px;
-  color: $color-welcome-accent;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  appearance: none;
-  font-family: 'Noto Sans', $font-family-base;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity $transition-fast;
-
-  &:hover {
-    opacity: 0.8;
+    overflow-wrap: anywhere;
   }
 }
 
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-// ---- Mobile compact adjustments ----
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
 
-@media (max-height: 680px) {
-  .page-login .auth-body {
-    padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 32px));
+.login-register {
+  @include go-type-body;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 5px;
+  min-height: 48px;
+
+  &__link {
+    @include go-type-label(600);
+    @include go-focus-ring;
+
+    min-height: 44px;
+    color: var(--go-action);
   }
 }

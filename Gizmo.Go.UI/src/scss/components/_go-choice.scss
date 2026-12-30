@@ -1,0 +1,101 @@
+// ============================================
+// Checkbox and radio: a native input with its own look.
+// ============================================
+@use '../themes/default/roles' as *;
+
+@mixin choice-input {
+  @include go-focus-ring;
+
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--go-text-disabled);
+  background: transparent;
+  cursor: inherit;
+  appearance: none;
+
+  &:checked {
+    border-color: var(--go-primary);
+    background: var(--go-primary);
+  }
+
+  &:checked::after {
+    content: '';
+    position: absolute;
+  }
+}
+
+.go-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--go-text);
+  cursor: pointer;
+
+  &--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &__input {
+    @include choice-input;
+
+    border-radius: 6px;
+
+    &:checked::after {
+      top: 4px;
+      left: 8px;
+      width: 6px;
+      height: 11px;
+      border: solid var(--go-on-primary);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  &__text {
+    @include go-type-caption;
+
+    min-width: 0;
+  }
+}
+
+.go-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  color: var(--go-text);
+  cursor: pointer;
+
+  &--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &__input {
+    @include choice-input;
+
+    border-radius: 50%;
+
+    &:checked::after {
+      inset: 7px;
+      border-radius: 50%;
+      background: var(--go-on-primary);
+    }
+
+    &:checked + .go-radio__text {
+      color: var(--go-action);
+    }
+  }
+
+  &__text {
+    @include go-type-label(600);
+
+    flex: 1;
+    min-width: 0;
+  }
+}

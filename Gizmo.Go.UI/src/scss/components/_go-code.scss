@@ -1,0 +1,29 @@
+// ============================================
+// Confirmation code: the look of the code cells (OtpDigitGroup) inside .go-code.
+// ============================================
+@use '../themes/default/roles' as *;
+
+.go-code {
+  .confirmation-otp-row {
+    gap: 8px;
+  }
+
+  .confirmation-otp-input {
+    @include go-type-title;
+
+    height: 56px;
+    border: 1px solid var(--go-field-border);
+    border-radius: 12px;
+    background: var(--go-surface);
+    color: var(--go-text);
+    caret-color: var(--go-action);
+
+    &:focus {
+      border-color: var(--go-action);
+    }
+  }
+
+  &--invalid .confirmation-otp-input {
+    border-color: var(--go-error);
+  }
+}

@@ -1,0 +1,30 @@
+@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
+
+.go-segments {
+  display: flex;
+  gap: 4px;
+  min-height: 50px;
+  padding: 3px 4px;
+  border: 1px solid var(--go-field-border);
+  border-radius: 12px;
+
+  &__item {
+    @include go-type-label(600);
+    @include go-focus-ring;
+
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 8px;
+    border-radius: 9px;
+    color: var(--go-text-secondary);
+    overflow-wrap: anywhere;
+    transition: background $transition-fast;
+
+    &--active {
+      background: var(--go-surface);
+      color: var(--go-text);
+    }
+  }
+}

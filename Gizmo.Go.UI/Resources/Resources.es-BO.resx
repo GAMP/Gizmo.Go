@@ -64,6 +64,21 @@
   <data name="GO_LOGIN_PAGE_TITLE" xml:space="preserve">
     <value>Iniciar sesión - Gizmo Go</value>
   </data>
+  <data name="GO_LOGIN_HEADING" xml:space="preserve">
+    <value>Iniciar sesión en tu cuenta</value>
+  </data>
+  <data name="GO_LOGIN_NICKNAME_LABEL" xml:space="preserve">
+    <value>Apodo</value>
+  </data>
+  <data name="GO_LOGIN_NICKNAME_PLACEHOLDER" xml:space="preserve">
+    <value>Introduce tu apodo</value>
+  </data>
+  <data name="GO_LOGIN_ERROR_PHONE_OR_PASSWORD" xml:space="preserve">
+    <value>Número de teléfono o contraseña incorrectos</value>
+  </data>
+  <data name="GO_LOGIN_ERROR_NICKNAME_OR_PASSWORD" xml:space="preserve">
+    <value>Apodo o contraseña incorrectos</value>
+  </data>
   <data name="GO_LOGIN_USERNAME_LABEL" xml:space="preserve">
     <value>Nombre de usuario</value>
   </data>

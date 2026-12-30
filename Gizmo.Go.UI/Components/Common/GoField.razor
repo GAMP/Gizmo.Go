@@ -1,0 +1,11 @@
+<div class="go-field @(HasInvalidBorder ? "go-field--invalid" : "") @(Disabled ? "go-field--disabled" : "")">
+    <div class="go-field__label-row">
+        <label class="go-field__label" for="@For">@Label</label>
+        @Action
+    </div>
+    @ChildContent
+    @if (!string.IsNullOrEmpty(Error))
+    {
+        <div class="go-field__error" id="@GetErrorId(For)" role="alert">@Error</div>
+    }
+</div>

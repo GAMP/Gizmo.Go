@@ -1,0 +1,22 @@
+<button type="@Type"
+        class="go-button @VariantClass @(Size == GoButtonSize.Medium ? "go-button--medium" : "")"
+        disabled="@Disabled"
+        aria-label="@AriaLabel"
+        aria-busy="@(IsLoading ? "true" : null)"
+        aria-disabled="@(IsLoading ? "true" : null)"
+        @onclick="ClickAsync">
+    @if (Icon is not null)
+    {
+        <span class="go-button__icon" aria-hidden="true">@Icon</span>
+    }
+    <span class="go-button__text">
+        @if (IsLoading && !string.IsNullOrEmpty(LoadingText))
+        {
+            @LoadingText
+        }
+        else
+        {
+            @ChildContent
+        }
+    </span>
+</button>

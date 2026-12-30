@@ -1,0 +1,81 @@
+@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
+
+.go-button {
+  @include go-type-label(400);
+  @include go-focus-ring;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  text-align: center;
+  transition: opacity $transition-fast;
+
+  &:active:not(:disabled):not([aria-disabled]) {
+    opacity: 0.78;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &[aria-disabled] {
+    cursor: default;
+  }
+
+  &--medium {
+    min-height: 44px;
+  }
+
+  &--primary {
+    background: var(--go-primary);
+    color: var(--go-on-primary);
+    font-weight: 600;
+  }
+
+  &--control {
+    background: var(--go-control);
+    color: var(--go-text);
+  }
+
+  &--accent-muted {
+    background: var(--go-accent-muted);
+    color: var(--go-on-accent-muted);
+  }
+
+  &--danger {
+    background: var(--go-surface);
+    color: var(--go-danger);
+    font-weight: 600;
+  }
+
+  &--text {
+    background: transparent;
+    color: var(--go-action);
+    font-weight: 600;
+  }
+
+  &:disabled {
+    background: var(--go-surface);
+    color: var(--go-text-disabled);
+  }
+
+  &--text:disabled {
+    background: transparent;
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

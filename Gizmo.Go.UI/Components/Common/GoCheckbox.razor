@@ -1,0 +1,12 @@
+<label class="go-checkbox @(Disabled ? "go-checkbox--disabled" : "")">
+    <input type="checkbox"
+           class="go-checkbox__input"
+           checked="@Value"
+           disabled="@Disabled"
+           aria-label="@AriaLabel"
+           @onchange="OnChangeAsync" />
+    @if (ChildContent is not null)
+    {
+        <span class="go-checkbox__text">@ChildContent</span>
+    }
+</label>

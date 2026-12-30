@@ -1,0 +1,9 @@
+<label class="go-radio @(Disabled ? "go-radio--disabled" : "")">
+    <input type="radio"
+           class="go-radio__input"
+           name="@Name"
+           checked="@Checked"
+           disabled="@Disabled"
+           @onchange="OnSelect" />
+    <span class="go-radio__text">@ChildContent</span>
+</label>

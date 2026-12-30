@@ -1,0 +1,81 @@
+// ============================================
+// Bottom sheet. It covers the dialog host, which draws the dark backdrop.
+// ============================================
+@use '../themes/default/roles' as *;
+
+.go-sheet {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+    min-height: 0;
+    // the strip next to the close button belongs to the page: a tap there reaches the host
+    pointer-events: none;
+  }
+
+  &__close,
+  &__panel {
+    pointer-events: auto;
+  }
+
+  &__close {
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0 16px 12px;
+    border: 1px solid var(--go-outline);
+    border-radius: 50%;
+    background: var(--go-sheet);
+    color: var(--go-text);
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    border-radius: 20px 20px 0 0;
+    background: var(--go-sheet);
+    color: var(--go-text);
+  }
+
+  &__title {
+    @include go-type-title;
+
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
+  &__body {
+    @include go-type-body;
+
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+}

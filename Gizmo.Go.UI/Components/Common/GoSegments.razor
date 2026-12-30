@@ -1,0 +1,15 @@
+@typeparam TValue
+
+<div class="go-segments" role="tablist" aria-label="@AriaLabel">
+    @foreach (var item in Items)
+    {
+        var isActive = IsActive(item);
+        <button type="button"
+                role="tab"
+                class="go-segments__item @(isActive ? "go-segments__item--active" : "")"
+                aria-selected="@(isActive ? "true" : "false")"
+                @onclick="() => SelectAsync(item)">
+            @item.Text
+        </button>
+    }
+</div>

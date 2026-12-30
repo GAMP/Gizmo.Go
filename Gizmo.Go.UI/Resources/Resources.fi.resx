@@ -64,6 +64,21 @@
   <data name="GO_LOGIN_PAGE_TITLE" xml:space="preserve">
     <value>Kirjaudu - Gizmo Go</value>
   </data>
+  <data name="GO_LOGIN_HEADING" xml:space="preserve">
+    <value>Kirjaudu tilillesi</value>
+  </data>
+  <data name="GO_LOGIN_NICKNAME_LABEL" xml:space="preserve">
+    <value>Nimimerkki</value>
+  </data>
+  <data name="GO_LOGIN_NICKNAME_PLACEHOLDER" xml:space="preserve">
+    <value>Syötä nimimerkkisi</value>
+  </data>
+  <data name="GO_LOGIN_ERROR_PHONE_OR_PASSWORD" xml:space="preserve">
+    <value>Väärä puhelinnumero tai salasana</value>
+  </data>
+  <data name="GO_LOGIN_ERROR_NICKNAME_OR_PASSWORD" xml:space="preserve">
+    <value>Väärä nimimerkki tai salasana</value>
+  </data>
   <data name="GO_LOGIN_USERNAME_LABEL" xml:space="preserve">
     <value>Käyttäjätunnus</value>
   </data>

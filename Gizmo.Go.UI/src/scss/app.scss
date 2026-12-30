@@ -10,6 +10,9 @@
 // 3. Update @use references below.
 // ============================================
 
+// -- Colour roles of the go-* styles --
+@use 'themes/default/roles';
+
 // -- Base --
 @use 'base/fonts';
 @use 'base/reset';
@@ -66,6 +69,13 @@
 @use 'components/document-list';
 @use 'components/document-text';
 @use 'components/error-block';
+@use 'components/go-button';
+@use 'components/go-choice';
+@use 'components/go-code';
+@use 'components/go-field';
+@use 'components/go-header';
+@use 'components/go-segments';
+@use 'components/go-sheet';
 @use 'components/home-header';
 @use 'components/home-skeleton';
 @use 'components/info-block';

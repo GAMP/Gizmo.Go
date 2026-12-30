@@ -1,0 +1,207 @@
+// ============================================
+// Field frame. The phone field and the password button keep their own markup (.auth-field__*, .phone-input),
+// here they get the look of the frame they are placed in.
+// ============================================
+@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
+
+.go-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 22px;
+  }
+
+  &__label {
+    @include go-type-caption;
+
+    min-width: 0;
+    color: var(--go-text-secondary);
+  }
+
+  &__error {
+    @include go-type-caption;
+
+    color: var(--go-error);
+    overflow-wrap: anywhere;
+  }
+
+  // link at the right end of the label row; the tap area is higher than the text
+  &__action {
+    @include go-type-caption;
+    @include go-focus-ring;
+
+    position: relative;
+    flex-shrink: 0;
+    color: var(--go-action);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -12px 0;
+    }
+  }
+
+  &__box,
+  .auth-field__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--go-field-border);
+    border-radius: 12px;
+    background: var(--go-field);
+    box-shadow: none;
+    transition: border-color $transition-fast;
+  }
+
+  &__box:focus-within,
+  .auth-field__input-wrap:focus-within {
+    border-color: var(--go-action);
+    box-shadow: none;
+  }
+
+  &--invalid &__box,
+  &--invalid .auth-field__input-wrap {
+    border-color: var(--go-error);
+  }
+
+  &--disabled &__box,
+  &--disabled .auth-field__input-wrap {
+    opacity: 0.55;
+  }
+
+  &__input,
+  .auth-field__input {
+    @include go-type-body;
+
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--go-text);
+    caret-color: var(--go-action);
+
+    &::placeholder {
+      color: var(--go-text-secondary);
+      opacity: 1;
+    }
+
+    &:disabled {
+      opacity: 1;
+      cursor: not-allowed;
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 9999px var(--go-field) inset !important;
+      -webkit-text-fill-color: var(--go-text) !important;
+      caret-color: var(--go-action);
+      transition: background-color 9999s ease-in-out 0s;
+    }
+  }
+
+  // -- Password visibility --
+
+  .auth-field__eye {
+    @include go-focus-ring;
+
+    position: relative;
+    width: 22px;
+    height: 22px;
+    margin-left: 10px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -13px;
+    }
+
+    path {
+      fill: var(--go-text);
+    }
+  }
+
+  // -- Phone --
+
+  .phone-input {
+    padding-left: 0;
+
+    &__country {
+      @include go-type-body;
+
+      position: relative;
+      gap: 4px;
+      width: auto;
+      padding: 0 11px 0 12px;
+      margin-right: 10px;
+      border-right: none;
+      color: var(--go-text);
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: calc(50% - 12px);
+        right: 0;
+        width: 1px;
+        height: 24px;
+        background: var(--go-outline);
+      }
+
+      &:disabled {
+        opacity: 1;
+      }
+    }
+
+    &__flag {
+      font-size: 16px;
+    }
+
+    &__code {
+      @include go-type-body;
+
+      color: var(--go-text);
+    }
+
+    &__chevron {
+      width: 12px;
+      margin: 0 4px 0 10px;
+      color: var(--go-text);
+    }
+
+    &__list {
+      border-color: var(--go-outline);
+      border-radius: 12px;
+      background: var(--go-sheet);
+    }
+
+    &__option {
+      @include go-type-body;
+
+      min-height: 44px;
+      border-radius: 9px;
+      color: var(--go-text);
+
+      &:hover,
+      &:focus-visible {
+        background: var(--go-control);
+      }
+
+      &--selected {
+        background: var(--go-accent-muted);
+      }
+    }
+  }
+}

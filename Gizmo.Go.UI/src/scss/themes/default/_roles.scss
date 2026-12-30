@@ -1,0 +1,70 @@
+// ============================================
+// Colour roles and type scale of the go-* components and screens.
+// A new screen takes its colours only from here.
+// ============================================
+
+:root {
+  // surfaces
+  --go-canvas: #101316;
+  --go-surface: #252a30;
+  --go-sheet: #202429;
+  --go-field: #2e343b;
+  --go-control: #363d45;
+
+  // lines
+  --go-field-border: #353b42;
+  --go-outline: #454e58;
+
+  // text
+  --go-text: #f5f7fa;
+  --go-text-secondary: #c1cbd5;
+  --go-text-disabled: #939da9;
+
+  // actions
+  --go-primary: #0074c9;
+  --go-on-primary: #ffffff;
+  --go-action: #61bdff;
+  --go-accent-muted: #123653;
+  --go-on-accent-muted: #93d1ff;
+
+  // states
+  --go-error: #ff8585;
+  --go-danger: #ff928b;
+  --go-success: #60d29d;
+  --go-points: #ffb13e;
+
+  // shade over a photo: keeps the text at the top left readable and ends in the canvas colour
+  --go-photo-shade:
+    linear-gradient(180deg, rgba(16, 19, 22, 0.24) 0%, rgba(16, 19, 22, 0) 34%, rgba(16, 19, 22, 0.26) 60%, rgb(16, 19, 22) 100%),
+    linear-gradient(108deg, rgba(6, 10, 16, 0.65) 6%, rgba(6, 10, 16, 0) 55%);
+
+  // system font of the device; the flags font only covers the country flags
+  --go-font: 'Twemoji Country Flags', 'Segoe UI Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+// -- Type scale --
+
+@mixin go-type($size, $line-height, $weight) {
+  font-family: var(--go-font);
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: normal;
+}
+
+@mixin go-type-display { @include go-type(24px, 32px, 700); }
+@mixin go-type-title { @include go-type(20px, 26px, 700); }
+@mixin go-type-heading { @include go-type(18px, 24px, 600); }
+@mixin go-type-body { @include go-type(16px, 22px, 400); }
+@mixin go-type-label($weight: 400) { @include go-type(16px, 20px, $weight); }
+@mixin go-type-caption { @include go-type(14px, 20px, 400); }
+@mixin go-type-small($weight: 400) { @include go-type(12px, 18px, $weight); }
+
+// -- Keyboard focus --
+
+@mixin go-focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--go-action);
+    outline-offset: 2px;
+  }
+}
