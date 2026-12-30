@@ -56,9 +56,6 @@ namespace Gizmo.Go.UI.Services.Common
                     LogoUrl = options.LogoUrl,
                     CountryCode = options.CountryCode,
                     WelcomeLabel = options.WelcomeLabel,
-                    WelcomeSloganLine1 = options.WelcomeSloganLine1,
-                    WelcomeSloganLine2 = options.WelcomeSloganLine2,
-                    WelcomeDescription = options.WelcomeDescription,
                 };
 
                 return _cached;

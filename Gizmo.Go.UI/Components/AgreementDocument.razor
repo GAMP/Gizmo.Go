@@ -1,0 +1,10 @@
+<div class="go-page">
+    <GoHeader Title="@Title" OnBack="OnBack" />
+    <div class="go-page__content go-document">
+        @* operator content (trusted HTML) *@
+        @((MarkupString)(Html ?? string.Empty))
+    </div>
+    <div class="go-page__footer">
+        @Actions
+    </div>
+</div>

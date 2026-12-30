@@ -1,6 +1,6 @@
 // ============================================
 // Auth shell — shared styles for all auth pages.
-// Used by: Login, CreateAccount, Confirmation, CreatePassword.
+// Used by: LoginLayout pages in the old look (change password).
 // Page-specific styles live in pages/_*.scss.
 // ============================================
 @use '../themes/default/theme' as *;
@@ -20,72 +20,6 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   box-sizing: border-box;
-}
-
-// ---- Header ----
-
-.auth-header {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 34px 22px 0;
-  height: 84.5px;
-  box-sizing: border-box;
-  flex-shrink: 0;
-
-  &--with-back {
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-
-// ---- Back button (shared across auth pages) ----
-
-.auth-back-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  appearance: none;
-  color: rgba(#ffffff, 0.60);
-  font-family: 'Noto Sans', $font-family-base;
-  font-size: 14px;
-  font-weight: $font-weight-regular;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity $transition-fast;
-
-  &:hover {
-    opacity: 0.8;
-  }
-
-  svg {
-    flex-shrink: 0;
-  }
-
-  &--icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: $radius-full;
-    border: 1px solid rgba(#ffffff, 0.12);
-    background: rgba(#ffffff, 0.07);
-    color: rgba(#ffffff, 0.70);
-    gap: 0;
-    transition: background $transition-fast, border-color $transition-fast;
-
-    &:hover {
-      background: rgba(#ffffff, 0.11);
-      border-color: rgba(#ffffff, 0.2);
-      opacity: 1;
-    }
-  }
 }
 
 // ---- Hero ----
@@ -122,136 +56,10 @@
   }
 }
 
-// ---- Body ----
-
-.auth-body {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 61px 20px 32px;
-  box-sizing: border-box;
-}
-
-// ---- Card ----
-
-.auth-card {
-  background: rgba(#0a0e11, 0.92);
-  border: 1px solid rgba(#f6fbfd, 0.10);
-  border-radius: 20px;
-  padding: 37px 25px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.auth-card__header {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.auth-card__logo {
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  border: 1px solid rgba(#f6fbfd, 0.12);
-  background: #1a2332;
-  margin-bottom: 18px;
-  flex-shrink: 0;
-}
-
-// configured logo image (GizmoGo:RegistrationStub:Logo, later the server Logo option)
-.auth-card__logo--image {
-  overflow: hidden;
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.auth-card__titles {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.auth-card__title {
-  margin: 0;
-  font-family: 'Rubik', $font-family-heading;
-  font-size: 22px;
-  font-weight: $font-weight-bold;
-  color: #ffffff;
-  line-height: 1.2;
-}
-
-.auth-card__subtitle {
-  margin: 0;
-  font-size: 13px;
-  font-weight: $font-weight-regular;
-  color: rgba(#ffffff, 0.40);
-  line-height: 1.5;
-}
-
-// ---- Plain card ----
-// Frameless variant: no frame or background,
-// 64px logo with a gradient, 24px title.
-
-.auth-card--plain {
-  background: none;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  gap: 24px;
-
-  .auth-card__header {
-    gap: 16px;
-  }
-
-  .auth-card__logo {
-    border-radius: 16px;
-    border: 1px solid #2b2d33;
-    background: linear-gradient(135deg, #1a2332 0%, #111820 100%);
-    margin-bottom: 0;
-    box-sizing: border-box;
-  }
-
-  .auth-card__title {
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 29px;
-    letter-spacing: 0.38px;
-  }
-
-  .auth-card__subtitle {
-    line-height: 16px;
-    letter-spacing: -0.08px;
-    color: #808185;
-  }
-}
-
-// ---- Form fields ----
-
-.auth-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
 .auth-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.auth-field__label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .auth-field__label {
@@ -287,19 +95,6 @@
       box-shadow: 0 0 0 3px rgba($color-error, 0.12);
     }
   }
-}
-
-.auth-field__prefix{
-  flex-shrink: 0;
-  color: rgba(#ffffff, 0.55);
-  font-size: 14px;
-  font-family: 'Noto Sans', $font-family-base;
-  padding-right: 6px;
-  border-right: 1px solid rgba(#f6fbfd, 0.15);
-  margin-right: 8px;
-  line-height: 1;
-  user-select: none;
-  pointer-events: none;
 }
 
 .auth-field__input {
@@ -389,15 +184,6 @@
   }
 }
 
-.auth-field__hint {
-  font-size: 11px;
-  margin-top: 2px;
-
-  &--success {
-    color: $color-success-light;
-  }
-}
-
 // ValidationMessage override
 
 .validation-message {
@@ -449,124 +235,9 @@
   }
 }
 
-// ---- Secondary (glass) button ----
-// 52px, radius 12, 5% fill, 6% border, 75% text.
-
-.auth-btn-secondary {
-  width: 100%;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 16px;
-  font-family: 'Noto Sans', $font-family-base;
-  font-size: 15px;
-  font-weight: $font-weight-medium;
-  line-height: 22px;
-  letter-spacing: 0.02px;
-  color: rgba(#ffffff, 0.75);
-  background: rgba(#ffffff, 0.05);
-  border: 1px solid rgba(#f6fbfd, 0.06);
-  border-radius: 12px;
-  cursor: pointer;
-  appearance: none;
-  box-sizing: border-box;
-  transition: background $transition-fast, opacity $transition-fast;
-  -webkit-tap-highlight-color: transparent;
-
-  &:hover { background: rgba(#ffffff, 0.08); }
-  &:active { opacity: 0.85; }
-
-  // icon + text on the left (recovery method list): 12px gap, muted text and icon
-  &--start {
-    justify-content: flex-start;
-    gap: 12px;
-    color: #808185;
-  }
-}
-
-// ---- Footer ----
-
-.auth-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 24px;
-}
-
-.auth-footer__text {
-  font-size: 14px;
-  font-family: 'Noto Sans', $font-family-base;
-  color: rgba(#ffffff, 0.50);
-}
-
-.auth-footer__link {
-  font-size: 14px;
-  font-family: 'Noto Sans', $font-family-base;
-  font-weight: $font-weight-regular;
-  color: #57bcff;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity $transition-fast;
-
-  &:hover {
-    opacity: 0.8;
-  }
-}
-
-// ---- Text button ----
-// Full-width secondary action without a frame, e.g. "Back to sign in", "Try again".
-
-.auth-text-btn {
-  width: 100%;
-  min-height: 44px;
-  font-size: $font-size-sm;
-  font-family: 'Noto Sans', $font-family-base;
-  font-weight: $font-weight-regular;
-  color: rgba($color-text-on-primary, 0.75);
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: color $transition-fast;
-
-  &:hover {
-    color: $color-text-on-primary;
-  }
-}
-
 // ---- Responsive ----
 
 @media (max-height: 680px) {
-  .auth-header {
-    height: 70px;
-    padding-top: 20px;
-  }
-
-  .auth-body {
-    padding-top: 40px;
-  }
-
-  .auth-card {
-    padding: 24px 20px 24px;
-    gap: 16px;
-  }
-
-  .auth-card__logo {
-    margin-bottom: 12px;
-  }
-
-  .auth-card__title {
-    font-size: 20px;
-  }
-
   .auth-hero {
     gap: 6px;
 
@@ -575,12 +246,5 @@
 
       &--lg { font-size: 24px; }
     }
-  }
-
-  .registration-email-body,
-  .registration-email-confirmation-body,
-  .registration-email-add-phone-body {
-    gap: 20px;
-    padding-top: 24px;
   }
 }

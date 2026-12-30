@@ -30,7 +30,8 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             IMobileOptionsService mobileOptionsService,
             IRegistrationSessionService registrationSession,
             IPhoneValidationService phoneValidationService,
-            IAuthOptionsService authOptionsService) : base(viewState, logger, serviceProvider)
+            IAuthOptionsService authOptionsService,
+            IRegistrationCompletionService registrationCompletionService) : base(viewState, logger, serviceProvider)
         {
             _localizationService = localizationService;
             _registrationService = registrationService;
@@ -38,6 +39,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             _registrationSession = registrationSession;
             _phoneValidationService = phoneValidationService;
             _authOptionsService = authOptionsService;
+            _registrationCompletionService = registrationCompletionService;
         }
 
         private readonly ILocalizationService _localizationService;
@@ -46,6 +48,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
         private readonly IRegistrationSessionService _registrationSession;
         private readonly IPhoneValidationService _phoneValidationService;
         private readonly IAuthOptionsService _authOptionsService;
+        private readonly IRegistrationCompletionService _registrationCompletionService;
         private bool _passwordRulesLoaded;
 
         private bool HasAdditionalFields =>
@@ -160,7 +163,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
         private void OnRegistrationSessionCleared(object? sender, EventArgs e) => Clear();
 
         /// <summary>
-        /// Validates the account step (password) and opens the profile step.
+        /// Validates the account step (password) and opens the next one; without other steps creates the account.
         /// </summary>
         public Task ContinueToProfileAsync()
         {
@@ -184,6 +187,9 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                 return Task.CompletedTask;
             }
 
+            if (!ViewState.HasProfileFields)
+                return SubmitAsync();
+
             ViewState.IsAccountStepCompleted = true;
             ViewState.RaiseChanged();
 
@@ -193,13 +199,9 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
 
         public Task NavigateBackAsync()
         {
-            // the session is cleared (agreements, required info), so a new attempt starts from the Index step
-            var route = _registrationSession.Flow == RegistrationFlow.None
-                ? NavigationHelper.WelcomePage
-                : NavigationHelper.RegistrationIndexRoute;
-
+            // the confirmed contact is dropped, so a new attempt starts from the method step
             _registrationSession.Clear();
-            NavigationService.NavigateTo(route);
+            NavigationService.NavigateTo(NavigationHelper.RegistrationIndexRoute);
             return Task.CompletedTask;
         }
 
@@ -218,20 +220,8 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             ViewState.ShowEmail = ShowEmail;
             ViewState.ShowMobilePhone = ShowMobilePhone;
             ViewState.ShowPhone = ShowPhone;
+            ViewState.HasProfileFields = _registrationSession.HasProfileFields;
             ViewState.HasAdditionalFields = HasAdditionalFields;
-
-            ViewState.IsEmailVerified = _registrationSession.Flow == RegistrationFlow.Email;
-
-            ViewState.RaiseChanged();
-        }
-
-        private async Task UpdateVerifiedContactAsync(CancellationToken cancellationToken)
-        {
-            ViewState.VerifiedContact = string.IsNullOrEmpty(_registrationSession.ActualContact)
-                ? string.Empty
-                : ViewState.IsEmailVerified
-                    ? ContactMasking.MaskEmail(_registrationSession.ActualContact)
-                    : ContactMasking.MaskPhone(_registrationSession.ActualContact, await _phoneValidationService.GetCountriesAsync(cancellationToken));
 
             ViewState.RaiseChanged();
         }
@@ -241,7 +231,12 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
 
         public async Task SubmitAsync()
         {
+            if (ViewState.IsLoading)
+                return;
+
             ViewState.IsLoading = true;
+            ViewState.HasError = false;
+            ViewState.ErrorMessage = string.Empty;
             ViewState.RaiseChanged();
 
             Validate();
@@ -319,9 +314,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                         return;
                     }
 
-                    _registrationSession.SetCompletedContact(profile.MobilePhone ?? profile.Email, isEmail: string.IsNullOrEmpty(profile.MobilePhone));
-                    _registrationSession.Clear();
-                    NavigationService.NavigateTo(NavigationHelper.RegistrationSuccessRoute);
+                    await _registrationCompletionService.LoginAsync();
                 }
                 catch (Exception ex)
                 {
@@ -491,14 +484,13 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                 return;
             }
 
-            if (string.IsNullOrEmpty(_registrationSession.Token) && _registrationSession.Flow != RegistrationFlow.None)
+            if (string.IsNullOrEmpty(_registrationSession.Token))
             {
                 NavigationService.NavigateTo(NavigationHelper.RegistrationProvidersRoute);
                 return;
             }
 
             UpdateFieldVisibility();
-            await UpdateVerifiedContactAsync(cancellationToken);
         }
 
         protected override void OnDisposing(bool isDisposing)
@@ -770,12 +762,6 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             }
 
             return AsyncValidatedDetermineResult.DefaultTrue;
-        }
-
-        public void Reset()
-        {
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
         }
     }
 }

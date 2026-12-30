@@ -1,16 +1,16 @@
-<div class="auth-field">
-    <label class="auth-field__label" for="@Id">@Label</label>
-    <div class="auth-field__input-wrap @(IsInvalid ? "auth-field__input-wrap--invalid" : "")">
+<GoField Label="@Label" For="@Id" Error="@Error" Disabled="@Disabled">
+    <div class="go-field__box">
         <input id="@Id"
                type="@InputType"
-               class="auth-field__input"
+               class="go-field__input"
                value="@Value"
                @oninput="OnInputAsync"
                disabled="@Disabled"
                autocomplete="@Autocomplete"
                inputmode="@InputMode"
                maxlength="@MaxLength"
-               placeholder="@Placeholder" />
+               placeholder="@Placeholder"
+               aria-invalid="@(Error is null ? null : "true")"
+               aria-describedby="@(Error is null ? null : GoField.GetErrorId(Id))" />
     </div>
-    <ValidationMessage For="@For" />
-</div>
+</GoField>

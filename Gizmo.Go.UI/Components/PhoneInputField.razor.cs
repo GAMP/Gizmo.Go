@@ -1,5 +1,6 @@
 using System.Globalization;
 using Gizmo.Go.Core.Models.PhoneValidation;
+using Gizmo.UI.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 
@@ -7,6 +8,8 @@ namespace Gizmo.Go.UI.Components
 {
     public partial class PhoneInputField : ComponentBase, IDisposable
     {
+        [Inject] private ILocalizationService LocalizationService { get; set; } = null!;
+
         [Parameter] public IReadOnlyList<PhoneCountry> Countries { get; set; } = Array.Empty<PhoneCountry>();
 
         /// <summary>
@@ -66,6 +69,10 @@ namespace Gizmo.Go.UI.Components
             {
                 _lastRegionCodeParameter = RegionCode;
                 _regionCode = RegionCode ?? "";
+
+                // the page dropped the country (it was opened again): preselect the default one again
+                if (_regionCode.Length == 0)
+                    _defaultApplied = false;
             }
 
             if (!_debouncePending)
@@ -113,11 +120,8 @@ namespace Gizmo.Go.UI.Components
                 Close();
         }
 
-        private async Task OnOptionKeyDown(KeyboardEventArgs e, PhoneCountry country)
-        {
-            if (e.Key is "Enter" or " ")
-                await SelectCountryAsync(country);
-        }
+        private bool IsSelected(PhoneCountry country) =>
+            string.Equals(country.RegionCode, _regionCode, StringComparison.OrdinalIgnoreCase);
 
         private async Task SelectCountryAsync(PhoneCountry country)
         {

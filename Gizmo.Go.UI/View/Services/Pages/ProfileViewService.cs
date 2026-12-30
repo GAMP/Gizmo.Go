@@ -154,7 +154,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 await _authService.LogoutAsync();
 
                 // Welcome replaces the profile entry: a back step does not return to a protected screen
-                _navigationService.NavigateTo(NavigationHelper.WelcomePage, new NavigationOptions { ReplaceHistoryEntry = true });
+                _navigationService.NavigateTo(NavigationHelper.LoginPage, new NavigationOptions { ReplaceHistoryEntry = true });
             }
             catch (Exception ex)
             {
@@ -197,7 +197,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 await _authService.LogoutAsync();
 
                 // Welcome replaces the profile entry: a back step does not return to a protected screen
-                _navigationService.NavigateTo(NavigationHelper.WelcomePage, new NavigationOptions { ReplaceHistoryEntry = true });
+                _navigationService.NavigateTo(NavigationHelper.LoginPage, new NavigationOptions { ReplaceHistoryEntry = true });
             }
             catch (Exception ex)
             {

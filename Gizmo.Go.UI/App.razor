@@ -7,7 +7,7 @@
     <Router AppAssembly="@typeof(App).Assembly" NotFoundPage="typeof(NotFound)">
         <Found Context="routeData">
             @if (_restoringSession && AuthService.State == AuthState.Authenticated
-                && (routeData.PageType == typeof(Welcome) || routeData.PageType == typeof(Login)))
+                && routeData.PageType == typeof(Login))
             {
                 <LayoutView Layout="@typeof(LoginLayout)">
                     <AppLoading />
@@ -17,7 +17,7 @@
             {
                 <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)">
                     <NotAuthorized>
-                        <RedirectToWelcome />
+                        <RedirectToLogin />
                     </NotAuthorized>
                 </AuthorizeRouteView>
                 <FocusOnNavigate RouteData="@routeData" Selector="h1" />

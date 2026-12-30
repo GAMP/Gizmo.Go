@@ -1,50 +1,7 @@
 // ============================================
-// Confirmation (OTP) page styles.
+// Confirmation code cells (OtpDigitGroup): base look, .go-code sets the colors.
 // ============================================
 @use '../../themes/default/theme' as *;
-@use 'sass:color';
-@use '../../layout/auth-shell';
-
-// ---- Page shell ----
-
-.page-confirmation { @include auth-shell.auth-page-shell; }
-
-// ---- Content body (shared ConfirmationCodeForm) ----
-// Content starts 118px from the frame top (back header 84.5px + 33.5px); blocks 24px apart.
-
-.confirmation-body {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 33.5px 16px 32px;
-  box-sizing: border-box;
-
-  .auth-hero {
-    gap: 8px;
-  }
-
-  .auth-hero__title {
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 29px;
-  }
-
-  .auth-hero__subtitle {
-    font-size: 13px;
-    line-height: 18px;
-    color: #808185;
-  }
-}
-
-// ---- Destination highlight in subtitle ----
-
-.confirmation-phone {
-  color: #ffffff;
-  font-weight: $font-weight-medium;
-}
 
 // ---- Code cells ----
 
@@ -77,64 +34,4 @@
   &:focus {
     border-color: rgba($color-welcome-accent, 0.50);
   }
-}
-
-// ---- Resend / change links and hint ----
-
-.confirmation-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.confirmation-resend-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.confirmation-timer {
-  margin: 0;
-  font-size: 13px;
-  font-family: 'Noto Sans', $font-family-base;
-  color: #808185;
-  text-align: center;
-  line-height: 19.5px;
-}
-
-.confirmation-resend-btn,
-.confirmation-change-number-btn {
-  font-size: 13px;
-  font-family: 'Noto Sans', $font-family-base;
-  font-weight: $font-weight-medium;
-  line-height: 19.5px;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity $transition-fast;
-
-  &:hover {
-    opacity: 0.8;
-  }
-}
-
-.confirmation-resend-btn {
-  color: $color-welcome-accent-mid;
-}
-
-.confirmation-change-number-btn {
-  color: #808185;
-}
-
-.confirmation-hint {
-  margin: 0;
-  font-size: 11px;
-  font-family: 'Noto Sans', $font-family-base;
-  color: #55575c;
-  text-align: left;
-  line-height: 16px;
 }

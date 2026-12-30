@@ -1,5 +1,6 @@
 using Gizmo.Go.Core.Models.PasswordRecovery;
 using Gizmo.Go.Core.Services;
+using Gizmo.Go.UI.Components;
 using Gizmo.Go.UI.Helpers;
 using Gizmo.Go.UI.Services.Common;
 using Gizmo.Go.UI.Services.PasswordRecovery;
@@ -20,7 +21,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
     [Route(NavigationHelper.PasswordRecoveryConfirmationRoute)]
     public sealed class PasswordRecoveryConfirmationViewService : ValidatingViewStateServiceBase<PasswordRecoveryConfirmationViewState>
     {
-        private static readonly TimeSpan QrExpiryDelay = TimeSpan.FromMinutes(4);
+        private static readonly TimeSpan DefaultLifetime = TimeSpan.FromMinutes(4);
         private static readonly TimeSpan TokenPollInterval = TimeSpan.FromSeconds(2);
         private static readonly TimeSpan TransientFailureRetryDelay = TimeSpan.FromSeconds(1);
         private const int MaxTransientFailureRetries = 1;
@@ -34,6 +35,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
         private readonly CountdownTimer _timer = new();
         private CancellationTokenSource? _asyncActionCts;
         private bool _isChecking;
+        private bool _isActive;
 
         public PasswordRecoveryConfirmationViewService(
             PasswordRecoveryConfirmationViewState viewState,
@@ -57,6 +59,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
         public void SetConfirmationCode(string value)
         {
             ViewState.ConfirmationCode = value;
+            ViewState.ErrorMessage = null;
             ValidateProperty(() => ViewState.ConfirmationCode);
         }
 
@@ -84,15 +87,85 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
 
         public Task NavigateBackAsync()
         {
-            NavigationService.NavigateTo(NavigationHelper.PasswordRecoveryRoute);
+            NavigateToMethodsOr(NavigationHelper.PasswordRecoveryDestinationRoute);
             return Task.CompletedTask;
         }
 
-        // mobile deviation: "Change number" / "Change email" opens the destination input again
+        // "Choose another method": the other methods of the account, otherwise another way to find it
+        public Task NavigateToAlternativeAsync()
+        {
+            NavigateToMethodsOr(NavigationHelper.PasswordRecoveryKindRoute);
+            return Task.CompletedTask;
+        }
+
+        // "Change number" / "Change email" opens the input again
         public Task NavigateToDestinationAsync()
         {
             NavigationService.NavigateTo(NavigationHelper.PasswordRecoveryDestinationRoute);
             return Task.CompletedTask;
+        }
+
+        private void NavigateToMethodsOr(string route)
+        {
+            if (_session.AvailableMethods.Count > 1)
+            {
+                _session.SetShowAllProviders(true);
+                route = NavigationHelper.PasswordRecoveryRoute;
+            }
+
+            NavigationService.NavigateTo(route);
+        }
+
+        public async Task CallAsync()
+        {
+            ViewState.Status = ConfirmationStatus.Waiting;
+            ViewState.RaiseChanged();
+
+            try
+            {
+                await _externalLauncher.OpenAsync("tel:" + string.Concat(_session.CallPhoneNumber.Where(c => !char.IsWhiteSpace(c))));
+            }
+            catch (Exception ex)
+            {
+                // the user can dial the number of the instruction
+                Logger.LogWarning(ex, "Cannot open the phone app.");
+            }
+        }
+
+        public void ShowInstruction()
+        {
+            ViewState.Status = ConfirmationStatus.Instruction;
+            ViewState.RaiseChanged();
+        }
+
+        /// <summary>
+        /// Starts the failed confirmation again by the same method.
+        /// </summary>
+        public async Task RetryAsync()
+        {
+            if (ViewState.IsLoading || _session.ActiveProvider is not { } provider || _session.IdentifierKind is not { } identifierKind)
+                return;
+
+            ViewState.IsLoading = true;
+            ViewState.RaiseChanged();
+
+            try
+            {
+                var outcome = await PasswordRecoveryStartOutcome.StartAsync(_passwordRecoveryService, _session, _localizationService, provider, identifierKind);
+
+                if (_isActive && outcome is PasswordRecoveryStartOutcome.Result.Started)
+                    await ShowActionAsync(default);
+            }
+            catch (Exception ex)
+            {
+                // the page keeps the failed state
+                Logger.LogError(ex, "Password recovery start error.");
+            }
+            finally
+            {
+                ViewState.IsLoading = false;
+                ViewState.RaiseChanged();
+            }
         }
 
         // mobile deviation: the QR code is replaced by opening the link (or the manual "Open" button)
@@ -117,8 +190,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                 return;
 
             ViewState.IsLoading = true;
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
+            ViewState.ErrorMessage = null;
             ViewState.RaiseChanged();
 
             Validate();
@@ -145,12 +217,10 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                     case PasswordRecoveryConfirmCode.ExpiredToken:
                     case PasswordRecoveryConfirmCode.UsedToken:
                     case PasswordRecoveryConfirmCode.InvalidConfirmationCode:
-                        ViewState.HasError = true;
                         ViewState.ErrorMessage = _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_USER_CONFIRMATION_CONFIRMATION_CODE_IS_INVALID));
                         break;
 
                     default:
-                        ViewState.HasError = true;
                         ViewState.ErrorMessage = _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED));
                         break;
                 }
@@ -158,7 +228,6 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Confirm password recovery code error.");
-                ViewState.HasError = true;
                 ViewState.ErrorMessage = _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED));
             }
             finally
@@ -177,8 +246,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                 return;
 
             ViewState.IsLoading = true;
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
+            ViewState.ErrorMessage = null;
             ViewState.RaiseChanged();
 
             try
@@ -187,7 +255,6 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                 var identifierKind = _session.IdentifierKind;
                 if (provider is null || identifierKind is null)
                 {
-                    ViewState.HasError = true;
                     ViewState.ErrorMessage = _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED));
                     return;
                 }
@@ -206,19 +273,16 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                         r.Destination ?? _session.Destination,
                         r.CodeLength,
                         r.ExpiresInSeconds);
-                    ViewState.CodeLifetimeMinutes = ToMinutes(r.ExpiresInSeconds);
                     _ = StartTimerAsync();
                 }
                 else
                 {
-                    ViewState.HasError = true;
                     ViewState.ErrorMessage = _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED));
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Resend recovery code error.");
-                ViewState.HasError = true;
                 ViewState.ErrorMessage = _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_GEN_AN_ERROR_HAS_OCCURRED));
             }
             finally
@@ -226,29 +290,6 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                 ViewState.IsLoading = false;
                 ViewState.RaiseChanged();
             }
-        }
-
-        public void Reset()
-        {
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
-        }
-
-        public void Clear()
-        {
-            ViewState.ConfirmationCode = string.Empty;
-            ViewState.ConfirmationCodeMessage = string.Empty;
-            ViewState.Digits = [];
-            ViewState.Action = PasswordRecoveryAction.None;
-            ViewState.RedirectUrl = null;
-            ViewState.CallPhoneNumber = null;
-            ViewState.IsQrExpired = false;
-            ViewState.SecondsLeft = 0;
-            ViewState.IsLoading = false;
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
-            ResetValidationState();
-            DebounceViewStateChanged();
         }
 
         protected override async Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
@@ -262,56 +303,11 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                 return;
             }
 
-            ViewState.ConfirmationCode = string.Empty;
-            ViewState.Digits = CreateDigits(_session.CodeLength);
-            ViewState.CodeLifetimeMinutes = ToMinutes(_session.ExpiresInSeconds);
-            ViewState.Action = _session.Action;
-            ViewState.RedirectUrl = _session.RedirectUrl;
-            ViewState.CallPhoneNumber = _session.CallPhoneNumber;
-            ViewState.IsQrExpired = false;
+            _isActive = true;
             ViewState.IsLoading = false;
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
-            ResetValidationState();
+            ViewState.IdentifierKind = _session.IdentifierKind ?? PasswordRecoveryIdentifierKind.Username;
 
-            switch (_session.Action)
-            {
-                case PasswordRecoveryAction.Code:
-                    var channel = _session.ActiveProvider?.Channel ?? PasswordRecoveryChannel.Email;
-                    ViewState.IsEmailChannel = channel == PasswordRecoveryChannel.Email;
-                    // mobile deviation: recovery-specific email text
-                    ViewState.ConfirmationCodeMessage = channel == PasswordRecoveryChannel.Email
-                        ? _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_PASSWORD_RECOVERY_EMAIL_CODE_MESSAGE), _session.Destination)
-                        : _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_PASSWORD_RECOVERY_PLEASE_ENTER_RECOVERY_CODE), await GetPhoneDestinationAsync(cancellationToken));
-                    ViewState.RaiseChanged();
-                    _ = StartTimerAsync();
-                    break;
-
-                case PasswordRecoveryAction.Redirect:
-                    if (string.IsNullOrEmpty(_session.RedirectUrl))
-                    {
-                        Logger.LogWarning("Password recovery redirect result carried no redirect url.");
-                        NavigateBackWithFailure();
-                        break;
-                    }
-
-                    ViewState.ConfirmationCodeMessage = string.Empty;
-                    ViewState.RaiseChanged();
-                    await OpenRedirectAsync(_session.RedirectUrl, cancellationToken);
-                    StartAsyncActionPolling();
-                    StartQrExpiryTimer();
-                    break;
-
-                case PasswordRecoveryAction.Call:
-                    ViewState.ConfirmationCodeMessage = string.Empty;
-                    ViewState.RaiseChanged();
-                    StartAsyncActionPolling();
-                    break;
-
-                default:
-                    NavigationService.NavigateTo(NavigationHelper.PasswordRecoveryRoute);
-                    break;
-            }
+            await ShowActionAsync(cancellationToken);
 
             if (_session.Action is PasswordRecoveryAction.Redirect or PasswordRecoveryAction.Call)
             {
@@ -321,8 +317,62 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             }
         }
 
+        private async Task ShowActionAsync(CancellationToken cancellationToken)
+        {
+            CancelTimer();
+            CancelAsyncActionPolling();
+
+            ViewState.ConfirmationCode = string.Empty;
+            ViewState.Digits = CreateDigits(_session.CodeLength);
+            ViewState.Action = _session.Action;
+            ViewState.RedirectUrl = _session.RedirectUrl;
+            ViewState.CallPhoneNumber = _session.CallPhoneNumber;
+            ViewState.MethodName = _session.ActiveProvider?.Name ?? string.Empty;
+            ViewState.ChannelGuid = _session.ActiveProvider?.ChannelGuid ?? Guid.Empty;
+            ViewState.ErrorMessage = null;
+            ResetValidationState();
+
+            switch (_session.Action)
+            {
+                case PasswordRecoveryAction.Code:
+                    ViewState.IsEmailChannel = (_session.ActiveProvider?.Channel ?? PasswordRecoveryChannel.Email) == PasswordRecoveryChannel.Email;
+                    ViewState.Destination = await GetDestinationAsync(ViewState.IsEmailChannel, cancellationToken);
+                    ViewState.RaiseChanged();
+                    _ = StartTimerAsync();
+                    break;
+
+                case PasswordRecoveryAction.Redirect:
+                    if (string.IsNullOrEmpty(_session.RedirectUrl))
+                    {
+                        Logger.LogWarning("Password recovery redirect result carried no redirect url.");
+                        SetFailed();
+                        break;
+                    }
+
+                    ViewState.Status = ConfirmationStatus.Waiting;
+                    ViewState.RaiseChanged();
+                    await OpenRedirectAsync(_session.RedirectUrl, cancellationToken);
+                    StartAsyncActionPolling();
+                    break;
+
+                case PasswordRecoveryAction.Call:
+                    ViewState.Status = ConfirmationStatus.Instruction;
+                    ViewState.UserPhone = _session.IdentifierKind == PasswordRecoveryIdentifierKind.MobilePhone
+                        ? await FormatEnteredPhoneAsync(cancellationToken)
+                        : null;
+                    ViewState.RaiseChanged();
+                    StartAsyncActionPolling();
+                    break;
+
+                default:
+                    NavigationService.NavigateTo(NavigationHelper.PasswordRecoveryRoute);
+                    break;
+            }
+        }
+
         protected override Task OnNavigatedOut(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
         {
+            _isActive = false;
             _appLifecycleService.Resumed -= OnAppResumed;
             CancelTimer();
             CancelAsyncActionPolling();
@@ -338,17 +388,22 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             }
         }
 
-        // the server masks the phone as "***3232"; when the user entered the number, show the app format
-        // "+7 999 ***-**-32" (recovery by username keeps the server value: the number is unknown here)
-        private async Task<string> GetPhoneDestinationAsync(CancellationToken cancellationToken)
+        // the entered contact is shown in full; recovery by another identifier shows the masked value of the server
+        private async Task<string> GetDestinationAsync(bool isEmail, CancellationToken cancellationToken)
         {
-            if (_session.IdentifierKind != PasswordRecoveryIdentifierKind.MobilePhone || string.IsNullOrEmpty(_session.MatchValue))
+            if (string.IsNullOrEmpty(_session.MatchValue))
                 return _session.Destination;
 
-            return ContactMasking.MaskPhone(_session.MatchValue, await _phoneValidationService.GetCountriesAsync(cancellationToken));
+            return (_session.IdentifierKind, isEmail) switch
+            {
+                (PasswordRecoveryIdentifierKind.Email, true) => _session.MatchValue,
+                (PasswordRecoveryIdentifierKind.MobilePhone, false) => await FormatEnteredPhoneAsync(cancellationToken),
+                _ => _session.Destination
+            };
         }
 
-        private static int ToMinutes(int seconds) => seconds > 0 ? (int)Math.Ceiling(seconds / 60.0) : 0;
+        private async Task<string> FormatEnteredPhoneAsync(CancellationToken cancellationToken) =>
+            PhoneFormatting.Format(_session.MatchValue, await _phoneValidationService.GetCountriesAsync(cancellationToken));
 
         private Task StartTimerAsync()
         {
@@ -368,6 +423,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             CancelAsyncActionPolling();
             _asyncActionCts = new CancellationTokenSource();
             _ = PollTokenConfirmationAsync(_asyncActionCts.Token);
+            _ = ExpireAfterDelayAsync(_asyncActionCts.Token);
         }
 
         private static string[] CreateDigits(int codeLength)
@@ -445,7 +501,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
                     }
 
                     Logger.LogError(ex, "Password recovery token polling failed.");
-                    NavigateBackWithFailure();
+                    SetFailed();
                     return;
                 }
             }
@@ -476,23 +532,12 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             }
         }
 
-        private void StartQrExpiryTimer()
-        {
-            var token = _asyncActionCts?.Token;
-            if (token is null)
-                return;
-
-            _ = ExpireQrAfterDelayAsync(token.Value);
-        }
-
-        private async Task ExpireQrAfterDelayAsync(CancellationToken cancellationToken)
+        private async Task ExpireAfterDelayAsync(CancellationToken cancellationToken)
         {
             try
             {
-                await Task.Delay(QrExpiryDelay, cancellationToken);
-                ViewState.IsQrExpired = true;
-                ViewState.RaiseChanged();
-                CancelAsyncActionPolling();
+                await Task.Delay(_session.ExpiresInSeconds > 0 ? TimeSpan.FromSeconds(_session.ExpiresInSeconds) : DefaultLifetime, cancellationToken);
+                SetFailed();
             }
             catch (OperationCanceledException)
             {
@@ -500,13 +545,11 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             }
         }
 
-        private void NavigateBackWithFailure()
+        private void SetFailed()
         {
-            var channelGuid = _session.ActiveProvider?.ChannelGuid;
-            _session.SetFailedProviderChannelGuid(channelGuid);
-            _session.SetShowAllProviders(true);
             CancelAsyncActionPolling();
-            NavigationService.NavigateTo(NavigationHelper.PasswordRecoveryRoute);
+            ViewState.Status = ConfirmationStatus.Failed;
+            ViewState.RaiseChanged();
         }
 
         private void CancelAsyncActionPolling()

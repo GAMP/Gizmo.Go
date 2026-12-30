@@ -1,5 +1,6 @@
 using Gizmo.Go.Core.Models.Registration;
 using Gizmo.Go.Core.Services;
+using Gizmo.Go.UI.Components;
 using Gizmo.Go.UI.Helpers;
 using Gizmo.Go.UI.Services.Registration;
 using Gizmo.Go.UI.View.States.Pages.Registration;
@@ -16,7 +17,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
     [Route(NavigationHelper.RegistrationRedirectRoute)]
     public sealed class UserRegistrationRedirectViewService : ViewStateServiceBase<UserRegistrationRedirectViewState>
     {
-        private static readonly TimeSpan QrExpiryDelay = TimeSpan.FromMinutes(4);
+        private static readonly TimeSpan ExpiryDelay = TimeSpan.FromMinutes(4);
         private static readonly TimeSpan TokenPollInterval = TimeSpan.FromSeconds(2);
         private static readonly TimeSpan TransientFailureRetryDelay = TimeSpan.FromSeconds(1);
         private const int MaxTransientFailureRetries = 1;
@@ -40,66 +41,69 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
         private readonly IRegistrationSessionService _registrationSession;
         private readonly IExternalLauncher _externalLauncher;
         private readonly IAppLifecycleService _appLifecycleService;
-        private CancellationTokenSource? _qrExpiryCts;
+        private CancellationTokenSource? _expiryCts;
         private bool _isChecking;
+        private bool _isActive;
 
-        public Task NavigateBackAsync()
+        public Task ContinueAsync()
         {
-            CancelQrExpiry();
-            _registrationSession.Clear();
-            NavigationService.NavigateTo(NavigationHelper.RegistrationProvidersRoute);
+            NavigationService.NavigateTo(NavigationHelper.RegistrationBasicFieldsRoute);
             return Task.CompletedTask;
         }
 
-        public Task NavigateToProvidersAsync()
+        public Task RetryAsync() => StartAsync(default);
+
+        // the back button returns to the same methods, "Choose another method" shows all of them
+        public Task NavigateBackAsync() => LeaveAsync(showAllProviders: false);
+
+        public Task NavigateToAlternativeAsync() => LeaveAsync(showAllProviders: true);
+
+        private Task LeaveAsync(bool showAllProviders)
         {
-            CancelQrExpiry();
-            _registrationSession.Clear();
+            CancelExpiry();
+            _registrationSession.ResetStart();
+
+            if (showAllProviders)
+                _registrationSession.SetShowAllProviders(true);
+
             NavigationService.NavigateTo(NavigationHelper.RegistrationProvidersRoute);
             return Task.CompletedTask;
-        }
-
-        public void Reset()
-        {
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
-            ViewState.RaiseChanged();
         }
 
         protected override async Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
         {
-            CancelQrExpiry();
-            ViewState.RedirectUrl = null;
-            ViewState.IsQrExpired = false;
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
-            ViewState.IsLoading = true;
-            ViewState.RaiseChanged();
+            if (_registrationSession.SelectedProvider is not { } provider)
+            {
+                NavigationService.NavigateTo(NavigationHelper.RegistrationIndexRoute);
+                return;
+            }
+
+            _isActive = true;
+            ViewState.MethodName = provider.Name;
+            ViewState.ChannelGuid = provider.ChannelGuid;
 
             _appLifecycleService.Resumed -= OnAppResumed;
             _appLifecycleService.Resumed += OnAppResumed;
             await _appLifecycleService.StartWatchingAsync();
 
-            try
-            {
-                await LoadQrAsync(cancellationToken);
-            }
-            finally
-            {
-                ViewState.IsLoading = false;
-                ViewState.RaiseChanged();
-            }
+            await StartAsync(cancellationToken);
         }
 
         protected override Task OnNavigatedOut(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
         {
+            _isActive = false;
             _appLifecycleService.Resumed -= OnAppResumed;
-            CancelQrExpiry();
+            CancelExpiry();
             return base.OnNavigatedOut(navigationParameters, cancellationToken);
         }
 
-        private async Task LoadQrAsync(CancellationToken cancellationToken)
+        private async Task StartAsync(CancellationToken cancellationToken)
         {
+            CancelExpiry();
+            ViewState.RedirectUrl = null;
+            ViewState.Status = ConfirmationStatus.Waiting;
+            ViewState.RaiseChanged();
+
             var provider = _registrationSession.SelectedProvider;
             var methodId = provider?.MethodId ?? 0;
             var channelGuid = provider?.ChannelGuid ?? Guid.Empty;
@@ -112,6 +116,10 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                     Kind = RegistrationStartKind.Redirect
                 }, cancellationToken);
 
+                // the user has left the page meanwhile
+                if (!_isActive)
+                    return;
+
                 switch (result)
                 {
                     case RegistrationStartResult.RedirectRequired r:
@@ -122,9 +130,10 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                             r.ExpiresInSeconds,
                             RegistrationFlow.Redirect);
                         ViewState.RedirectUrl = r.RedirectUrl;
+                        ViewState.RaiseChanged();
                         await OpenRedirectAsync(r.RedirectUrl, cancellationToken);
-                        StartQrExpiryTimer();
-                        _ = StartTokenPollingAsync(_qrExpiryCts!.Token);
+                        StartExpiryTimer();
+                        _ = StartTokenPollingAsync(_expiryCts!.Token);
                         break;
 
                     default:
@@ -137,6 +146,10 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Redirect registration start error.");
+
+                if (!_isActive)
+                    return;
+
                 _registrationSession.SetFailedProviderChannelGuid(channelGuid);
                 NavigationService.NavigateTo(NavigationHelper.RegistrationProvidersRoute);
             }
@@ -173,7 +186,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
 
         private async void OnAppResumed(object? sender, EventArgs e)
         {
-            var cancellationToken = _qrExpiryCts?.Token;
+            var cancellationToken = _expiryCts?.Token;
             if (cancellationToken is null)
                 return;
 
@@ -226,14 +239,13 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                     }
 
                     Logger.LogError(ex, "Registration token status check failed.");
-                    CancelQrExpiry();
-                    NavigationService.NavigateTo(NavigationHelper.RegistrationErrorRoute);
+                    SetFailed();
                     return;
                 }
             }
         }
 
-        /// <returns>true when the token is resolved and the navigation was performed.</returns>
+        /// <returns>true when the token is resolved.</returns>
         private async Task<bool> CheckTokenConfirmedAsync(CancellationToken cancellationToken)
         {
             if (_isChecking)
@@ -247,14 +259,14 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
 
                 if (result.UserAlreadyExists)
                 {
-                    CancelQrExpiry();
+                    CancelExpiry();
                     NavigationService.NavigateTo(NavigationHelper.LoginPage);
                     return true;
                 }
 
                 if (result.IsConfirmed)
                 {
-                    CancelQrExpiry();
+                    CancelExpiry();
 
                     if (!string.IsNullOrEmpty(result.Phone))
                     {
@@ -265,7 +277,8 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                         _registrationSession.SetContactDetails(confirmedPhone);
                     }
 
-                    NavigationService.NavigateTo(NavigationHelper.RegistrationRedirectSuccessRoute);
+                    ViewState.Status = ConfirmationStatus.Confirmed;
+                    ViewState.RaiseChanged();
                     return true;
                 }
 
@@ -277,22 +290,20 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             }
         }
 
-        private void StartQrExpiryTimer()
+        private void StartExpiryTimer()
         {
-            CancelQrExpiry();
-            _qrExpiryCts = new CancellationTokenSource();
-            var token = _qrExpiryCts.Token;
-            _ = ExpireQrAfterDelayAsync(token);
+            CancelExpiry();
+            _expiryCts = new CancellationTokenSource();
+            var token = _expiryCts.Token;
+            _ = ExpireAfterDelayAsync(token);
         }
 
-        private async Task ExpireQrAfterDelayAsync(CancellationToken cancellationToken)
+        private async Task ExpireAfterDelayAsync(CancellationToken cancellationToken)
         {
             try
             {
-                await Task.Delay(QrExpiryDelay, cancellationToken);
-                ViewState.IsQrExpired = true;
-                ViewState.RaiseChanged();
-                CancelQrExpiry();
+                await Task.Delay(ExpiryDelay, cancellationToken);
+                SetFailed();
             }
             catch (OperationCanceledException)
             {
@@ -300,14 +311,21 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             }
         }
 
-        private void CancelQrExpiry()
+        private void SetFailed()
         {
-            if (_qrExpiryCts is null)
+            CancelExpiry();
+            ViewState.Status = ConfirmationStatus.Failed;
+            ViewState.RaiseChanged();
+        }
+
+        private void CancelExpiry()
+        {
+            if (_expiryCts is null)
                 return;
 
-            _qrExpiryCts.Cancel();
-            _qrExpiryCts.Dispose();
-            _qrExpiryCts = null;
+            _expiryCts.Cancel();
+            _expiryCts.Dispose();
+            _expiryCts = null;
         }
     }
 }

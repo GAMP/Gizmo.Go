@@ -102,11 +102,13 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             }
         }
 
-        // back drops the started recovery and returns to the provider choice
+        // back drops the started recovery and returns to the method choice, or to the input when there is one method
         public Task NavigateBackAsync()
         {
             _session.ResetStart();
-            NavigationService.NavigateTo(NavigationHelper.PasswordRecoveryRoute);
+            NavigationService.NavigateTo(_session.AvailableMethods.Count > 1
+                ? NavigationHelper.PasswordRecoveryRoute
+                : NavigationHelper.PasswordRecoveryDestinationRoute);
             return Task.CompletedTask;
         }
 
@@ -120,12 +122,6 @@ namespace Gizmo.Go.UI.View.Services.Pages.PasswordRecovery
             CheckPasswordRules(ViewState.NewPassword);
             ResetValidationState();
             DebounceViewStateChanged();
-        }
-
-        public void Reset()
-        {
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
         }
 
         // mobile deviation: the password rules come from the server mobile options, loaded on the page entry

@@ -18,8 +18,17 @@ namespace Gizmo.Go.UI.Services.Registration
         public string? Country { get; private set; }
 
         public bool HasConfirmedMobilePhone =>
-            Flow is RegistrationFlow.Sms or RegistrationFlow.Redirect
+            Flow is RegistrationFlow.Sms or RegistrationFlow.Redirect or RegistrationFlow.Call
             && !string.IsNullOrEmpty(ActualContact);
+
+        public bool HasProfileFields => RequiredUserInfo is { } info
+            && (info.FirstName
+                || info.LastName
+                || info.BirthDate
+                || info.Sex
+                || info.Phone
+                || (info.Email && Flow != RegistrationFlow.Email)
+                || (info.Mobile && !HasConfirmedMobilePhone));
 
         public string Username { get; private set; } = string.Empty;
         public string? Password { get; private set; }
@@ -33,15 +42,11 @@ namespace Gizmo.Go.UI.Services.Registration
         public string? PhoneE164 { get; private set; }
 
         public bool ShowAllProviders { get; private set; }
-        public bool AgreementsAccepted { get; private set; }
         public IReadOnlyList<RegistrationAgreementChoice> AgreementChoices { get; private set; } = Array.Empty<RegistrationAgreementChoice>();
 
         public RegistrationProvider? SelectedProvider { get; private set; }
         public RequiredUserInfo? RequiredUserInfo { get; private set; }
         public Guid? FailedProviderChannelGuid { get; private set; }
-
-        public string? CompletedContact { get; private set; }
-        public bool IsCompletedContactEmail { get; private set; }
 
         public void SetStartResult(string token, string destination, int codeLength, int expiresInSeconds, RegistrationFlow flow)
         {
@@ -92,11 +97,6 @@ namespace Gizmo.Go.UI.Services.Registration
             ShowAllProviders = value;
         }
 
-        public void SetAgreementsAccepted(bool value)
-        {
-            AgreementsAccepted = value;
-        }
-
         public void SetAgreementChoices(IEnumerable<RegistrationAgreementChoice> choices)
         {
             AgreementChoices = choices?.ToList() ?? new();
@@ -117,10 +117,16 @@ namespace Gizmo.Go.UI.Services.Registration
             FailedProviderChannelGuid = channelGuid;
         }
 
-        public void SetCompletedContact(string? contact, bool isEmail)
+        public void ResetStart()
         {
-            CompletedContact = string.IsNullOrWhiteSpace(contact) ? null : contact;
-            IsCompletedContactEmail = CompletedContact != null && isEmail;
+            Token = string.Empty;
+            Destination = string.Empty;
+            CodeLength = 0;
+            ExpiresInSeconds = 0;
+            Flow = RegistrationFlow.None;
+            ActualContact = null;
+            Country = null;
+            Changed?.Invoke(this, EventArgs.Empty);
         }
 
         public void Clear()
@@ -143,7 +149,6 @@ namespace Gizmo.Go.UI.Services.Registration
             Phone = null;
             PhoneE164 = null;
             ShowAllProviders = false;
-            AgreementsAccepted = false;
             AgreementChoices = Array.Empty<RegistrationAgreementChoice>();
             SelectedProvider = null;
             RequiredUserInfo = null;

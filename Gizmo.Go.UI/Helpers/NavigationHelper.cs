@@ -6,7 +6,8 @@ namespace Gizmo.Go.UI.Helpers;
 
 public static class NavigationHelper
 {
-    public const string WelcomePage = "/";
+    /// <summary>The app start: the login page answers it too.</summary>
+    public const string StartPage = "/";
     public const string LoginPage = "/login";
     public const string HomePage = "/home";
     public const string ProfileRoute = "/profile";
@@ -53,6 +54,8 @@ public static class NavigationHelper
     public static string GetNearestReservationRoute(int id) => $"{ReservationsRoute}?id={id}&nearest=true";
 
     public static string GetProfilePolicyRoute(int id) => $"{ProfilePoliciesRoute}/{id}";
+
+    public static string GetRegistrationAgreementRoute(int id) => $"/registration-agreement/{id}";
 
 
     /// <summary>
@@ -101,24 +104,19 @@ public static class NavigationHelper
 
     public const string RegistrationIndexRoute = "/registration-index";
     public const string RegistrationProvidersRoute = "/registration-providers";
+    public const string RegistrationAgreementRoute = "/registration-agreement/{id:int}";
     public const string RegistrationPhoneRoute = "/registration-phone";
     public const string RegistrationEmailRoute = "/registration-email";
     public const string RegistrationConfirmationRoute = "/registration-confirmation";
     public const string RegistrationRedirectRoute = "/registration-redirect";
-    public const string RegistrationRedirectSuccessRoute = "/registration-redirect-success";
     public const string RegistrationBasicFieldsRoute = "/registration-basic-fields";
     public const string RegistrationBasicFieldsProfileRoute = "/registration-basic-fields-profile";
     public const string RegistrationAdditionalFieldsRoute = "/registration-additional-fields";
-    public const string RegistrationErrorRoute = "/registration-error";
-    public const string RegistrationSuccessRoute = "/registration-success";
-    public const string RegistrationCallPhoneRoute = "/registration-call-phone";
-    public const string RegistrationCallVerifyRoute = "/registration-call-verify";
-    public const string RegistrationCallSuccessRoute = "/registration-call-success";
+    public const string RegistrationCallRoute = "/registration-call";
 
     public const string PasswordRecoveryRoute = "/password-recovery";
     public const string PasswordRecoveryKindRoute = "/password-recovery-kind";
     public const string PasswordRecoveryDestinationRoute = "/password-recovery-destination";
-    public const string PasswordRecoveryAccountRoute = "/password-recovery-account";
     public const string PasswordRecoveryConfirmationRoute = "/password-recovery-confirmation";
     public const string PasswordRecoverySetNewPasswordRoute = "/password-recovery-set-new-password";
     public const string PasswordRecoverySuccessRoute = "/password-recovery-success";

@@ -4,13 +4,6 @@ namespace Gizmo.Go.UI.Services.Common
 {
     public static class ContactMasking
     {
-        public static string MaskEmail(string email)
-        {
-            var at = email.IndexOf('@');
-            if (at <= 1) return email;
-            return email[0] + "***" + email[at..];
-        }
-
         /// <summary>
         /// Masks a phone as "+7 999 ***-**-42": calling code, the first 3 national digits,
         /// masked middle and the last 2 digits. The calling code is the longest one from <paramref name="countries"/>

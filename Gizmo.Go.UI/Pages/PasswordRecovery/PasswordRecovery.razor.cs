@@ -1,3 +1,5 @@
+using Gizmo.Go.Core.Models.PasswordRecovery;
+using Gizmo.Go.UI.Services.Common;
 using Gizmo.Go.UI.View.Services.Pages.PasswordRecovery;
 using Gizmo.Go.UI.View.States.Pages.PasswordRecovery;
 using Gizmo.UI.Services;
@@ -26,6 +28,9 @@ namespace Gizmo.Go.UI.Pages.PasswordRecovery
         {
             this.UnsubscribeChange(PasswordRecoveryViewState);
         }
+
+        private string GetMethodText(PasswordRecoveryProvider provider) =>
+            MethodNames.Get(LocalizationService, provider.Name, provider.ChannelGuid, PasswordRecoveryViewState.ShownProviders.Select(p => p.ChannelGuid));
 
         private async Task SelectProvider(int methodId) =>
             await PasswordRecoveryViewService.SelectProviderAsync(methodId);

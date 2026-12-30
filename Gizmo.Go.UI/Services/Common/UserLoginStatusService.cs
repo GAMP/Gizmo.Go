@@ -236,7 +236,7 @@ namespace Gizmo.Go.UI.Services.Common
             var current = GetCurrentLocation();
             var path = GetPath(current);
 
-            if (IsSamePath(path, NavigationHelper.WelcomePage)
+            if (IsSamePath(path, NavigationHelper.StartPage)
                 || IsSamePath(path, NavigationHelper.LoginPage)
                 || IsSamePath(path, NavigationHelper.ProfileCompletionRoute))
             {

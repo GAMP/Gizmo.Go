@@ -33,18 +33,6 @@ namespace Gizmo.Go.UI.Services.Dialog
             }, default, cancellationToken);
         }
 
-        public Task<AddDialogResult<UserAgreementResult>> ShowReadOnlyUserAgreementDialogAsync(UserAgreementDialogParameters userAgreementDialogParameters, CancellationToken cancellationToken = default)
-        {
-            var parameters = userAgreementDialogParameters.ToDictionary();
-            parameters["IsReadOnly"] = true;
-
-            return ShowDialogAsync<UserAgreementDialog, UserAgreementResult>(parameters, new DialogDisplayOptions()
-            {
-                Closable = true,
-                CloseOnClick = true
-            }, default, cancellationToken);
-        }
-
         public Task<AddDialogResult<EmptyComponentResult>> ShowConfirmDialogAsync(string title, string text, string confirmText, bool isDanger = false, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>

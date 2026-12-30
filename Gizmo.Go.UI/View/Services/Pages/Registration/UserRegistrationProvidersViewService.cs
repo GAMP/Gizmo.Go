@@ -1,22 +1,22 @@
-using Gizmo.Extensibility;
-using Gizmo.Go.Core.Services;
-using Gizmo.Client.UI;
 using Gizmo.Go.Core.Models.Registration;
+using Gizmo.Go.Core.Services;
 using Gizmo.Go.UI.Helpers;
-using Gizmo.Go.UI.Services.Common;
-using Gizmo.Go.UI.Services.Dialog;
 using Gizmo.Go.UI.Services.Registration;
 using Gizmo.Go.UI.View.States.Pages.Registration;
 using Gizmo.UI.Services;
 using Gizmo.UI.View.Services;
-using Gizmo;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Gizmo.Go.UI.View.Services.Pages.Registration
 {
+    /// <summary>
+    /// First step of the registration: the method and the agreements. The index route starts a new attempt, the
+    /// providers route keeps what the user has chosen. The agreement page works with the same state.
+    /// </summary>
     [Register()]
+    [Route(NavigationHelper.RegistrationIndexRoute)]
     [Route(NavigationHelper.RegistrationProvidersRoute)]
     public sealed class UserRegistrationProvidersViewService : ViewStateServiceBase<UserRegistrationProvidersViewState>
     {
@@ -26,70 +26,74 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             IServiceProvider serviceProvider,
             IUserRegistrationService registrationService,
             IRegistrationSessionService registrationSession,
-            ILocalizationService localizationService,
-            IGizmoGoDialogService dialogService,
-            IAuthOptionsService authOptionsService) : base(viewState, logger, serviceProvider)
+            ILocalizationService localizationService) : base(viewState, logger, serviceProvider)
         {
             _registrationService = registrationService;
             _registrationSession = registrationSession;
             _localizationService = localizationService;
-            _dialogService = dialogService;
-            _authOptionsService = authOptionsService;
         }
-
-        private readonly IAuthOptionsService _authOptionsService;
 
         private readonly IUserRegistrationService _registrationService;
         private readonly IRegistrationSessionService _registrationSession;
         private readonly ILocalizationService _localizationService;
-        private readonly IGizmoGoDialogService _dialogService;
 
-        public Task SelectProviderAsync(int methodId)
+        public void SelectProvider(int methodId)
         {
             var provider = ViewState.Providers.FirstOrDefault(p => p.MethodId == methodId);
             if (provider is null)
-                return Task.CompletedTask;
-
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
-            ViewState.FailedChannelGuid = null;
-            ViewState.RaiseChanged();
-
-            if (provider.CapabilityGuid == IntegrationCapabilities.VerificationRedirect)
-            {
-                _registrationSession.SetSelectedProvider(provider);
-                NavigationService.NavigateTo(NavigationHelper.RegistrationRedirectRoute);
-                return Task.CompletedTask;
-            }
+                return;
 
             _registrationSession.SetSelectedProvider(provider);
 
-            if (provider.ChannelGuid == new Guid(CommunicationChannels.Email))
-                NavigationService.NavigateTo(NavigationHelper.RegistrationEmailRoute);
+            ViewState.SelectedMethodId = methodId;
+            ViewState.ErrorMessage = null;
+            ViewState.RaiseChanged();
+        }
+
+        public void SetAgreementAccepted(int agreementId, bool isAccepted)
+        {
+            var accepted = ViewState.AcceptedAgreementIds.ToHashSet();
+
+            if (isAccepted)
+                accepted.Add(agreementId);
             else
-                NavigationService.NavigateTo(NavigationHelper.RegistrationPhoneRoute);
+                accepted.Remove(agreementId);
+
+            ViewState.AcceptedAgreementIds = accepted;
+            SaveAgreementChoices();
+            ViewState.RaiseChanged();
+        }
+
+        public Task ContinueAsync()
+        {
+            var provider = ViewState.Providers.FirstOrDefault(p => p.MethodId == ViewState.SelectedMethodId);
+            if (provider is null || !ViewState.CanContinue)
+                return Task.CompletedTask;
+
+            _registrationSession.SetSelectedProvider(provider);
+            SaveAgreementChoices();
+
+            NavigationService.NavigateTo(provider.IsRedirect()
+                ? NavigationHelper.RegistrationRedirectRoute
+                : provider.IsEmail()
+                    ? NavigationHelper.RegistrationEmailRoute
+                    : NavigationHelper.RegistrationPhoneRoute);
 
             return Task.CompletedTask;
         }
 
-        /// <summary>
-        /// Shows the agreement text in a read-only dialog. The page state is not touched.
-        /// </summary>
-        public async Task ShowAgreementAsync(RegistrationAgreement agreement)
+        public Task ReloadAsync() => LoadAsync(default);
+
+        public Task NavigateToAgreementAsync(int agreementId)
         {
-            try
-            {
-                await _dialogService.ShowReadOnlyUserAgreementDialogAsync(new UserAgreementDialogParameters()
-                {
-                    Name = agreement.Name ?? string.Empty,
-                    Agreement = agreement.Agreement ?? string.Empty,
-                    IsRejectable = agreement.IsRejectable
-                });
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Failed to show agreement {AgreementId}.", agreement.Id);
-            }
+            NavigationService.NavigateTo(NavigationHelper.GetRegistrationAgreementRoute(agreementId));
+            return Task.CompletedTask;
+        }
+
+        public Task NavigateToProvidersAsync()
+        {
+            NavigationService.NavigateTo(NavigationHelper.RegistrationProvidersRoute);
+            return Task.CompletedTask;
         }
 
         public Task NavigateToLoginAsync()
@@ -100,55 +104,86 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
 
         protected override async Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
         {
-            ViewState.LogoUrl = (await _authOptionsService.GetAsync(cancellationToken))?.LogoUrl;
+            var path = new Uri(NavigationService.GetUri()).AbsolutePath.TrimEnd('/');
 
-            var failedChannelGuid = _registrationSession.FailedProviderChannelGuid;
-            _registrationSession.SetFailedProviderChannelGuid(null);
-
-            if (failedChannelGuid.HasValue)
+            if (path.EndsWith(NavigationHelper.RegistrationIndexRoute, StringComparison.OrdinalIgnoreCase))
             {
-                ViewState.HasError = true;
-                ViewState.ErrorMessage = _localizationService.GetString(nameof(Gizmo.Go.UI.Autogenerated.Resources.GO_REGISTRATION_PROVIDER_REDIRECT_NOT_IMPLEMENTED));
-                ViewState.FailedChannelGuid = failedChannelGuid;
-            }
-            else
-            {
-                ViewState.HasError = false;
-                ViewState.ErrorMessage = string.Empty;
-                ViewState.FailedChannelGuid = null;
+                _registrationSession.Clear();
+                ViewState.IsLoaded = false;
             }
 
-            ViewState.ShowAllProviders = _registrationSession.ShowAllProviders;
-            _registrationSession.SetShowAllProviders(false);
-            ViewState.IsLoading = true;
+            ViewState.ErrorMessage = null;
+            ViewState.RaiseChanged();
+
+            await LoadAsync(cancellationToken);
+        }
+
+        private async Task LoadAsync(CancellationToken cancellationToken)
+        {
+            ViewState.HasLoadError = false;
             ViewState.RaiseChanged();
 
             try
             {
                 var providers = await _registrationService.GetMethodsAsync(cancellationToken);
-                ViewState.Providers = providers;
+                var agreements = await _registrationService.GetAgreementsAsync(cancellationToken);
+                _registrationSession.SetRequiredUserInfo(await _registrationService.GetRequiredUserInfoAsync(cancellationToken));
+
+                ShowProviders(providers);
+
+                ViewState.Agreements = agreements;
+                ViewState.AcceptedAgreementIds = _registrationSession.AgreementChoices
+                    .Where(c => c.AcceptState == GoUserAgreementAcceptState.Accepted && agreements.Any(a => a.Id == c.AgreementId))
+                    .Select(c => c.AgreementId)
+                    .ToHashSet();
+                ViewState.IsLoaded = true;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
             {
-                Logger.LogError(ex, "Failed to load registration providers.");
-                ViewState.HasError = true;
+                Logger.LogError(ex, "Failed to load the registration methods.");
+                ViewState.IsLoaded = false;
+                ViewState.HasLoadError = true;
             }
 
-            try
-            {
-                ViewState.Agreements = await _registrationService.GetAgreementsAsync(cancellationToken);
-            }
-            catch (Exception ex)
-            {
-                // the terms sentence is hidden when no agreement is available
-                Logger.LogError(ex, "Failed to load registration agreements.");
-                ViewState.Agreements = [];
-            }
-            finally
-            {
-                ViewState.IsLoading = false;
-                ViewState.RaiseChanged();
-            }
+            ViewState.RaiseChanged();
         }
+
+        private void ShowProviders(IReadOnlyList<RegistrationProvider> all)
+        {
+            if (_registrationSession.FailedProviderChannelGuid is { } failedChannelGuid)
+            {
+                var failedName = _registrationSession.SelectedProvider is { } selected && selected.ChannelGuid == failedChannelGuid && selected.IsRedirect()
+                    ? selected.Name
+                    : null;
+
+                ViewState.ErrorMessage = failedName is null
+                    ? _localizationService.GetString(nameof(Autogenerated.Resources.GO_REGISTRATION_METHOD_FAILED))
+                    : _localizationService.GetString(nameof(Autogenerated.Resources.GO_REGISTRATION_REDIRECT_METHOD_FAILED), failedName);
+
+                _registrationSession.SetFailedProviderChannelGuid(null);
+                _registrationSession.SetShowAllProviders(true);
+            }
+
+            // the call is offered on the phone page next to the code; without a code method it is a method of its own
+            var visible = all.Any(p => p.IsPhoneCode())
+                ? all.Where(p => !p.IsCall()).ToList()
+                : all;
+
+            var primary = visible.Where(p => p.IsPrimary).ToList();
+
+            ViewState.Providers = _registrationSession.ShowAllProviders || primary.Count == 0 ? visible : primary;
+
+            var selectedMethodId = _registrationSession.SelectedProvider?.MethodId;
+            ViewState.SelectedMethodId = ViewState.Providers.Any(p => p.MethodId == selectedMethodId) ? selectedMethodId : null;
+        }
+
+        private void SaveAgreementChoices() =>
+            _registrationSession.SetAgreementChoices(ViewState.Agreements.Select(a => new RegistrationAgreementChoice
+            {
+                AgreementId = a.Id,
+                AcceptState = ViewState.AcceptedAgreementIds.Contains(a.Id)
+                    ? GoUserAgreementAcceptState.Accepted
+                    : a.IsRejectable ? GoUserAgreementAcceptState.Rejected : GoUserAgreementAcceptState.None
+            }));
     }
 }

@@ -27,8 +27,16 @@ namespace Gizmo.Go.UI.View.States.Pages.Registration
 
         public bool IsLoading { get; internal set; }
 
-        public bool HasError { get; internal set; }
+        /// <summary>
+        /// Gets if the club confirms phones only by a call.
+        /// </summary>
+        public bool IsCallOnly { get; internal set; }
 
-        public string ErrorMessage { get; internal set; } = string.Empty;
+        /// <summary>
+        /// Gets if the call is offered next to the code.
+        /// </summary>
+        public bool IsCallAvailable { get; internal set; }
+
+        public string? ErrorMessage { get; internal set; }
     }
 }

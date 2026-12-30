@@ -1,7 +1,7 @@
 namespace Gizmo.Go.UI.Services.Common
 {
     /// <summary>
-    /// Server options of the auth screens (welcome, login, registration, password recovery).
+    /// Server options of the auth screens (login, registration, password recovery).
     /// </summary>
     public sealed class AuthOptions
     {
@@ -18,12 +18,6 @@ namespace Gizmo.Go.UI.Services.Common
         public string? LogoUrl { get; init; }
 
         public string? WelcomeLabel { get; init; }
-
-        public string? WelcomeSloganLine1 { get; init; }
-
-        public string? WelcomeSloganLine2 { get; init; }
-
-        public string? WelcomeDescription { get; init; }
 
         /// <summary>
         /// Gets the default phone country (ISO 3166-1 alpha-2).

@@ -18,7 +18,7 @@ namespace Gizmo.Go.UI.Components
         [Parameter] public EventCallback<string?> ValueChanged { get; set; }
 
         /// <summary>
-        /// Bound property of the view state: source of the validation message and the invalid state.
+        /// Bound property of the view state: source of the validation message.
         /// </summary>
         [Parameter] public Expression<Func<string?>>? For { get; set; }
         [Parameter] public string InputType { get; set; } = "text";
@@ -28,8 +28,8 @@ namespace Gizmo.Go.UI.Components
         [Parameter] public string? Placeholder { get; set; }
         [Parameter] public bool Disabled { get; set; }
 
-        private bool IsInvalid =>
-            EditContext is not null && For is not null && EditContext.GetValidationMessages(FieldIdentifier.Create(For)).Any();
+        private string? Error =>
+            EditContext is not null && For is not null ? EditContext.GetValidationMessages(FieldIdentifier.Create(For)).FirstOrDefault() : null;
 
         private Task OnInputAsync(ChangeEventArgs e) => ValueChanged.InvokeAsync(e.Value?.ToString());
     }

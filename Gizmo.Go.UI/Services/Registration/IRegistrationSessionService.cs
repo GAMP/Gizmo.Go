@@ -23,6 +23,11 @@ namespace Gizmo.Go.UI.Services.Registration
         /// </summary>
         bool HasConfirmedMobilePhone { get; }
 
+        /// <summary>
+        /// Gets a value indicating that the club requires personal data that is not confirmed yet: the profile step is shown.
+        /// </summary>
+        bool HasProfileFields { get; }
+
         string Username { get; }
         string? Password { get; }
         string? FirstName { get; }
@@ -35,23 +40,11 @@ namespace Gizmo.Go.UI.Services.Registration
         string? PhoneE164 { get; }
 
         bool ShowAllProviders { get; }
-        bool AgreementsAccepted { get; }
         IReadOnlyList<RegistrationAgreementChoice> AgreementChoices { get; }
 
         RegistrationProvider? SelectedProvider { get; }
         RequiredUserInfo? RequiredUserInfo { get; }
         Guid? FailedProviderChannelGuid { get; }
-
-        /// <summary>
-        /// Gets the contact the completed registration is bound to (phone, otherwise email).
-        /// Kept by <see cref="Clear"/> for the success screen, which resets it.
-        /// </summary>
-        string? CompletedContact { get; }
-
-        /// <summary>
-        /// Gets a value indicating that <see cref="CompletedContact"/> is an email address.
-        /// </summary>
-        bool IsCompletedContactEmail { get; }
 
         void SetStartResult(string token, string destination, int codeLength, int expiresInSeconds, RegistrationFlow flow);
         void SetContactDetails(string? actualContact, string? country = null);
@@ -62,12 +55,16 @@ namespace Gizmo.Go.UI.Services.Registration
         void SetPhone(string? phone);
         void SetPhoneE164(string? e164);
         void SetShowAllProviders(bool value);
-        void SetAgreementsAccepted(bool value);
         void SetAgreementChoices(IEnumerable<RegistrationAgreementChoice> choices);
         void SetSelectedProvider(RegistrationProvider? provider);
         void SetRequiredUserInfo(RequiredUserInfo? info);
         void SetFailedProviderChannelGuid(Guid? channelGuid);
-        void SetCompletedContact(string? contact, bool isEmail);
+
+        /// <summary>
+        /// Drops the started confirmation and keeps the chosen method and agreements.
+        /// </summary>
+        void ResetStart();
+
         void Clear();
     }
 }

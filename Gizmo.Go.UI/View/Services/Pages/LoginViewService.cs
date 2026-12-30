@@ -16,6 +16,7 @@ using Microsoft.Extensions.Logging;
 namespace Gizmo.Go.UI.View.Services.Pages
 {
     [Register()]
+    [Route(NavigationHelper.StartPage)]
     [Route(NavigationHelper.LoginPage)]
     public sealed class LoginViewService : ValidatingViewStateServiceBase<LoginViewState>
     {
@@ -50,7 +51,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
         }
 
         /// <summary>
-        /// Loads the server options of the screen. Called by the page on every show (also on the app start, when the
+        /// Loads the server options and the phone countries of the screen. Called by the page on every show (also on the app start, when the
         /// first navigation does not reach the view services); a failed load is retried on the next show.
         /// </summary>
         public async Task LoadOptionsAsync(CancellationToken cancellationToken = default)
@@ -63,6 +64,20 @@ namespace Gizmo.Go.UI.View.Services.Pages
             ViewState.LogoUrl = options?.LogoUrl;
             ViewState.WelcomeLabel = options?.WelcomeLabel;
             ViewState.DefaultPhoneRegionCode = options?.CountryCode;
+            ViewState.RaiseChanged();
+
+            // after the options: the default phone country has to be known before the countries reach the phone field
+            try
+            {
+                ViewState.PhoneCountries = await _phoneValidationService.GetCountriesAsync(cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                // the phone field stays disabled, the nickname tab still works
+                Logger.LogError(ex, "Cannot load phone countries for login.");
+                ViewState.PhoneCountries = Array.Empty<PhoneCountry>();
+            }
+
             ViewState.RaiseChanged();
         }
 
@@ -242,21 +257,7 @@ namespace Gizmo.Go.UI.View.Services.Pages
                 _returnUrl = HttpUtility.ParseQueryString(uri.Query).Get("returnUrl");
             }
 
-            // the default phone country has to be known before the countries reach the phone field
             await LoadOptionsAsync(cancellationToken);
-
-            try
-            {
-                ViewState.PhoneCountries = await _phoneValidationService.GetCountriesAsync(cancellationToken);
-            }
-            catch (Exception ex)
-            {
-                // the phone field stays disabled, the nickname tab still works
-                Logger.LogError(ex, "Cannot load phone countries for login.");
-                ViewState.PhoneCountries = Array.Empty<PhoneCountry>();
-            }
-
-            ViewState.RaiseChanged();
 
             await base.OnNavigatedIn(navigationParameters, cancellationToken);
         }

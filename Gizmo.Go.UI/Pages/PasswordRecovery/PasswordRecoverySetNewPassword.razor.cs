@@ -19,9 +19,6 @@ namespace Gizmo.Go.UI.Pages.PasswordRecovery
         [Inject]
         private ILocalizationService LocalizationService { get; set; } = null!;
 
-        private bool _showPassword;
-        private bool _showConfirm;
-
         private PasswordTooltipViewState Tooltip => PasswordRecoverySetNewPasswordViewState.PasswordTooltip;
 
         // both fields are validated while typing, so their messages are current here
@@ -29,8 +26,8 @@ namespace Gizmo.Go.UI.Pages.PasswordRecovery
             PasswordRecoverySetNewPasswordViewState.IsLoading
             || string.IsNullOrEmpty(PasswordRecoverySetNewPasswordViewState.NewPassword)
             || string.IsNullOrEmpty(PasswordRecoverySetNewPasswordViewState.RepeatPassword)
-            || HasErrors(() => PasswordRecoverySetNewPasswordViewState.NewPassword)
-            || HasErrors(() => PasswordRecoverySetNewPasswordViewState.RepeatPassword);
+            || PasswordError is not null
+            || GetFirstError(() => PasswordRecoverySetNewPasswordViewState.RepeatPassword) is not null;
 
         protected override void OnInitialized()
         {
@@ -45,23 +42,20 @@ namespace Gizmo.Go.UI.Pages.PasswordRecovery
             this.UnsubscribeChange(PasswordRecoverySetNewPasswordViewState.PasswordTooltip);
         }
 
-        private void ToggleShowPassword() => _showPassword = !_showPassword;
+        private string? GetFirstError<T>(Expression<Func<T>> accessor) =>
+            PasswordRecoverySetNewPasswordViewService.EditContext.GetValidationMessages(FieldIdentifier.Create(accessor)).FirstOrDefault();
 
-        private void ToggleShowConfirm() => _showConfirm = !_showConfirm;
+        private string? PasswordError => GetFirstError(() => PasswordRecoverySetNewPasswordViewState.NewPassword);
 
-        private bool HasErrors<T>(Expression<Func<T>> accessor)
-        {
-            var fieldIdentifier = FieldIdentifier.Create(accessor);
-            return PasswordRecoverySetNewPasswordViewService.EditContext.GetValidationMessages(fieldIdentifier).Any();
-        }
+        // the rules list shows what the password lacks, so the text is only for other errors
+        private bool ArePasswordRulesPassed => Tooltip.PassedRules >= Tooltip.TotalRules;
 
-        private void OnNewPasswordInput(ChangeEventArgs e) =>
-            PasswordRecoverySetNewPasswordViewService.SetNewPassword(e.Value?.ToString() ?? string.Empty);
+        private void OnNewPasswordChanged(string value) => PasswordRecoverySetNewPasswordViewService.SetNewPassword(value);
 
-        private void OnRepeatPasswordInput(ChangeEventArgs e) =>
-            PasswordRecoverySetNewPasswordViewService.SetRepeatPassword(e.Value?.ToString() ?? string.Empty);
+        private void OnRepeatPasswordChanged(string value) => PasswordRecoverySetNewPasswordViewService.SetRepeatPassword(value);
 
-        private async Task SubmitAsync() => await PasswordRecoverySetNewPasswordViewService.SubmitAsync();
+        // the Enter key submits the form as the button does
+        private Task SubmitAsync() => IsSubmitDisabled ? Task.CompletedTask : PasswordRecoverySetNewPasswordViewService.SubmitAsync();
 
         private async Task NavigateBack() => await PasswordRecoverySetNewPasswordViewService.NavigateBackAsync();
     }

@@ -22,16 +22,19 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             IServiceProvider serviceProvider,
             ILocalizationService localizationService,
             IUserRegistrationService registrationService,
-            IRegistrationSessionService registrationSession) : base(viewState, logger, serviceProvider)
+            IRegistrationSessionService registrationSession,
+            IRegistrationCompletionService registrationCompletionService) : base(viewState, logger, serviceProvider)
         {
             _localizationService = localizationService;
             _registrationService = registrationService;
             _registrationSession = registrationSession;
+            _registrationCompletionService = registrationCompletionService;
         }
 
         private readonly ILocalizationService _localizationService;
         private readonly IUserRegistrationService _registrationService;
         private readonly IRegistrationSessionService _registrationSession;
+        private readonly IRegistrationCompletionService _registrationCompletionService;
 
         private bool ShowCountry => _registrationSession.RequiredUserInfo?.Country == true;
         private bool ShowAddress => _registrationSession.RequiredUserInfo?.Address == true;
@@ -89,12 +92,17 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
 
         public async Task SubmitAsync()
         {
+            if (ViewState.IsLoading)
+                return;
+
             Validate();
 
             if (ViewState.IsValid != true)
                 return;
 
             ViewState.IsLoading = true;
+            ViewState.HasError = false;
+            ViewState.ErrorMessage = string.Empty;
             ViewState.RaiseChanged();
 
             if (!await ValidateProfileEmailAvailabilityAsync())
@@ -145,9 +153,7 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
                     return;
                 }
 
-                _registrationSession.SetCompletedContact(profile.MobilePhone ?? profile.Email, isEmail: string.IsNullOrEmpty(profile.MobilePhone));
-                _registrationSession.Clear();
-                NavigationService.NavigateTo(NavigationHelper.RegistrationSuccessRoute);
+                await _registrationCompletionService.LoginAsync();
             }
             catch (Exception ex)
             {
@@ -187,15 +193,26 @@ namespace Gizmo.Go.UI.View.Services.Pages.Registration
             }
         }
 
-        public void Reset()
-        {
-            ViewState.HasError = false;
-            ViewState.ErrorMessage = string.Empty;
-        }
-
         public Task NavigateBackAsync()
         {
-            NavigationService.NavigateTo(NavigationHelper.RegistrationBasicFieldsProfileRoute);
+            NavigationService.NavigateTo(_registrationSession.HasProfileFields
+                ? NavigationHelper.RegistrationBasicFieldsProfileRoute
+                : NavigationHelper.RegistrationBasicFieldsRoute);
+            return Task.CompletedTask;
+        }
+
+        protected override Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
+        {
+            // the account data is entered on the previous steps
+            if (string.IsNullOrEmpty(_registrationSession.Token) || string.IsNullOrEmpty(_registrationSession.Username))
+            {
+                NavigationService.NavigateTo(NavigationHelper.RegistrationProvidersRoute);
+                return Task.CompletedTask;
+            }
+
+            ViewState.StepCount = _registrationSession.HasProfileFields ? 3 : 2;
+            ViewState.RaiseChanged();
+
             return Task.CompletedTask;
         }
 

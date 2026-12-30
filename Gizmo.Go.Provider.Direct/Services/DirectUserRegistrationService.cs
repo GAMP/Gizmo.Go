@@ -6,7 +6,6 @@ using Gizmo.Go.Provider.Direct.Mappers.Registration;
 using Gizmo.Web.Api.Clients;
 using Gizmo.Web.Api.Models;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using UserAgreementsClient = Gizmo.Web.Api.User.Clients.UserAgreementsWebApiClient;
 using UserTokensClient = Gizmo.Web.Api.User.Clients.TokensWebApiClient;
 using UserUsersClient = Gizmo.Web.Api.User.Clients.UsersWebApiClient;
@@ -19,15 +18,11 @@ namespace Gizmo.Go.Provider.Direct.Services
     internal sealed class DirectUserRegistrationService : IUserRegistrationService
     {
         private readonly IServiceProvider _serviceProvider;
-        private readonly ILogger<DirectUserRegistrationService> _logger;
         private IReadOnlyList<RegistrationProvider>? _cachedMethods;
 
-        public DirectUserRegistrationService(
-            IServiceProvider serviceProvider,
-            ILogger<DirectUserRegistrationService> logger)
+        public DirectUserRegistrationService(IServiceProvider serviceProvider)
         {
             _serviceProvider = serviceProvider;
-            _logger = logger;
         }
 
         public async Task<IReadOnlyList<RegistrationProvider>> GetMethodsAsync(CancellationToken ct = default)
@@ -52,19 +47,12 @@ namespace Gizmo.Go.Provider.Direct.Services
 
         public async Task<IReadOnlyList<RegistrationAgreement>> GetAgreementsAsync(CancellationToken ct = default)
         {
-            try
-            {
-                var client = _serviceProvider.GetRequiredService<UserAgreementsClient>();
-                var result = await client.GetAsync(new PublicUserAgreementsFilter(), ct);
-                if (result.Data is null)
-                    return Array.Empty<RegistrationAgreement>();
-                return result.Data.Select(RegistrationAgreementMapper.Map).ToList();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning(ex, "GetAgreementsAsync failed, returning empty list");
+            // a failure is not an empty list: the registration must not continue without the agreements
+            var client = _serviceProvider.GetRequiredService<UserAgreementsClient>();
+            var result = await client.GetAsync(new PublicUserAgreementsFilter(), ct);
+            if (result.Data is null)
                 return Array.Empty<RegistrationAgreement>();
-            }
+            return result.Data.Select(RegistrationAgreementMapper.Map).ToList();
         }
 
         public async Task<bool> UserNameExistAsync(string userName, CancellationToken ct = default)

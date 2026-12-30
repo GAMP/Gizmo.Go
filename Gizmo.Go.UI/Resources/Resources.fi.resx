@@ -124,23 +124,8 @@
   <data name="GO_VE_REQUIRED" xml:space="preserve">
     <value>Tämä kenttä on pakollinen.</value>
   </data>
-  <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
-    <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
-    <value>Kirjaudu</value>
-  </data>
   <data name="GO_WELCOME_CREATE_ACCOUNT" xml:space="preserve">
     <value>Luo tili</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_PAGE_TITLE" xml:space="preserve">
-    <value>Luo tili - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_HEADING" xml:space="preserve">
-    <value>Luo tili</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_SUBTITLE" xml:space="preserve">
-    <value>Syötä puhelinnumero rekisteröityäksesi</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_PHONE_LABEL" xml:space="preserve">
     <value>Puhelinnumero</value>
@@ -148,65 +133,26 @@
   <data name="GO_CREATE_ACCOUNT_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>000 000-0000</value>
   </data>
-  <data name="GO_CREATE_ACCOUNT_SUBMIT" xml:space="preserve">
-    <value>Lähetä koodi</value>
-  </data>
   <data name="GO_CREATE_ACCOUNT_HAS_ACCOUNT" xml:space="preserve">
     <value>Onko sinulla jo tili?</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_SIGN_IN" xml:space="preserve">
     <value>Kirjaudu</value>
   </data>
-  <data name="GO_CONFIRMATION_PAGE_TITLE" xml:space="preserve">
-    <value>Vahvistus - Gizmo Go</value>
-  </data>
   <data name="GO_CONFIRMATION_HEADING_EMAIL" xml:space="preserve">
-    <value>Sähköpostin vahvistus</value>
+    <value>Syötä sähköpostissa oleva koodi</value>
   </data>
   <data name="GO_CONFIRMATION_HEADING_PHONE" xml:space="preserve">
-    <value>Puhelinnumeron vahvistus</value>
-  </data>
-  <data name="GO_CONFIRMATION_CODE_LIFETIME" xml:space="preserve">
-    <value>Koodi on voimassa {0} min.</value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>Lähetimme {0}-numeroisen koodin numeroon </value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Syötä se alle.</value>
-  </data>
-  <data name="GO_CONFIRMATION_TIMER_PREFIX" xml:space="preserve">
-    <value>Lähetä uudelleen </value>
+    <value>Syötä vahvistuskoodi</value>
   </data>
   <data name="GO_CONFIRMATION_RESEND" xml:space="preserve">
-    <value>Lähetä koodi uudelleen</value>
+    <value>Hae uusi koodi</value>
   </data>
   <data name="GO_CONFIRMATION_CHANGE_NUMBER" xml:space="preserve">
     <value>Vaihda numero</value>
   </data>
   <data name="GO_CONFIRMATION_SUBMIT" xml:space="preserve">
     <value>Vahvista</value>
-  </data>
-  <data name="GO_CONFIRMATION_HINT" xml:space="preserve">
-    <value>Jos se ei saapunut, tarkista numero tai pyydä uusi koodi.</value>
-  </data>
-  <data name="GO_CONFIRMATION_BACK" xml:space="preserve">
-    <value>Takaisin</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_PAGE_TITLE" xml:space="preserve">
-    <value>Profiili - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_HEADING" xml:space="preserve">
-    <value>Määritä profiilisi</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBTITLE" xml:space="preserve">
-    <value>Täytä tietosi viimeistelläksesi rekisteröitymisen.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_LABEL" xml:space="preserve">
-    <value>Nimimerkki *</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_PLACEHOLDER" xml:space="preserve">
-    <value>Syötä nimimerkki</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_EMAIL_LABEL" xml:space="preserve">
     <value>Sähköposti</value>
@@ -271,35 +217,14 @@
   <data name="GO_REGISTRATION_PROFILE_SEX_FEMALE" xml:space="preserve">
     <value>Nainen</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBMIT" xml:space="preserve">
-    <value>Luo tili</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_BACK" xml:space="preserve">
-    <value>Takaisin</value>
-  </data>
   <data name="GO_REGISTRATION_PROFILE_BIRTH_DATE_PLACEHOLDER" xml:space="preserve">
     <value>PP.KK.VVVV</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_SKIP" xml:space="preserve">
     <value>Ohita</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_NOTE" xml:space="preserve">
-    <value>Profiilitiedot näkyvät vain sinulle ja kerhon ylläpitäjille.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_PAGE_TITLE" xml:space="preserve">
-    <value>Luo salasana - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_HEADING" xml:space="preserve">
-    <value>Luo kirjautumistiedot</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_SUBTITLE" xml:space="preserve">
-    <value>Keksi yksilöllinen nimimerkki ja salasana Gizmoon kirjautumista varten.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_BACK" xml:space="preserve">
-    <value>Takaisin</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_LABEL" xml:space="preserve">
-    <value>Salasana</value>
+    <value>Uusi salasana</value>
   </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_PLACEHOLDER" xml:space="preserve">
     <value>Syötä salasana</value>
@@ -313,38 +238,11 @@
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_TITLE" xml:space="preserve">
     <value>Salasanan vaatimukset:</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_SUBMIT" xml:space="preserve">
-    <value>Jatka</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_PAGE_TITLE" xml:space="preserve">
-    <value>Palveluntarjoajat - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_BACK" xml:space="preserve">
-    <value>Takaisin</value>
-  </data>
   <data name="GO_REGISTRATION_PROVIDERS_LOADING" xml:space="preserve">
     <value>Ladataan...</value>
   </data>
   <data name="GO_REGISTRATION_PROVIDERS_EMPTY" xml:space="preserve">
     <value>Rekisteröitymistapoja ei ole saatavilla.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DIVIDER" xml:space="preserve">
-    <value>Muut tavat</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DESCRIPTION" xml:space="preserve">
-    <value>Kokeile jotakin vaihtoehtoista tapaa:</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_SUBTITLE" xml:space="preserve">
-    <value>Valitse rekisteröitymistapa</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_CONTINUE_WITH" xml:space="preserve">
-    <value>Jatka palvelulla </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_PREFIX" xml:space="preserve">
-    <value>Rekisteröitymällä hyväksyt </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_AND" xml:space="preserve">
-    <value> ja </value>
   </data>
   <data name="GO_EYE_TOGGLE_SHOW" xml:space="preserve">
     <value>Näytä salasana</value>
@@ -368,7 +266,7 @@
     <value>Syötä koko päivämäärä</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_DAY_MONTH" xml:space="preserve">
-    <value>Tarkista päivä ja kuukausi</value>
+    <value>Päivämäärää ei ole. Tarkista päivä ja kuukausi.</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_YEAR" xml:space="preserve">
     <value>Tarkista vuosi</value>
@@ -376,65 +274,8 @@
   <data name="GO_EYE_TOGGLE_HIDE" xml:space="preserve">
     <value>Piilota salasana</value>
   </data>
-  <data name="GO_REGISTRATION_WAITING_PAGE_TITLE" xml:space="preserve">
-    <value>Yhdistetään — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_HEADING" xml:space="preserve">
-    <value>Yhdistetään Telegramiin</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_SUBTITLE" xml:space="preserve">
-    <value>Kirjaudutaan Telegramin kautta. Odota hetki.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Numeron vahvistus</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_HEADING" xml:space="preserve">
-    <value>Numeron vahvistus</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBTITLE" xml:space="preserve">
-    <value>Saimme puhelinnumerosi Telegramin kautta</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONFIRMED" xml:space="preserve">
-    <value>Vahvistettu</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONNECTED" xml:space="preserve">
-    <value>Tili yhdistetty onnistuneesti</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_LABEL" xml:space="preserve">
-    <value>Puhelinnumero</value>
-  </data>
   <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_VERIFIED" xml:space="preserve">
     <value>Vahvistettu</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_INFO_TEXT" xml:space="preserve">
-    <value>Tämä numero liitetään Gizmo-tiliisi. SMS-vahvistusta ei tarvita — numero on jo vahvistettu Telegramin kautta.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBMIT" xml:space="preserve">
-    <value>Vahvista ja jatka</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Tili luotu — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_HEADING" xml:space="preserve">
-    <value>Tili luotu!</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Gizmo-tilisi on luotu.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_PHONE" xml:space="preserve">
-    <value>Gizmo-tilisi on luotu ja liitetty numeroon {0}.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_EMAIL" xml:space="preserve">
-    <value>Gizmo-tilisi on luotu ja liitetty sähköpostiin {0}.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PHONE_LABEL" xml:space="preserve">
-    <value>Puhelin</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_EMAIL_LABEL" xml:space="preserve">
-    <value>Sähköposti</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Siirry etusivulle</value>
   </data>
   <data name="GO_CONFIRMATION_OTP_GROUP_ARIA" xml:space="preserve">
     <value>Syötä {0}-numeroinen koodi</value>
@@ -442,125 +283,29 @@
   <data name="GO_CONFIRMATION_OTP_DIGIT_ARIA" xml:space="preserve">
     <value>Numero {0}</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_PHONE_VERIFIED_LABEL" xml:space="preserve">
-    <value>Puhelin vahvistettu</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_ARIA" xml:space="preserve">
     <value>Salasanan vaatimukset</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_PAGE_TITLE" xml:space="preserve">
-    <value>Rekisteröidy sähköpostilla - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_SUBTITLE" xml:space="preserve">
-    <value>Syötä sähköpostiosoitteesi rekisteröityäksesi</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_LABEL" xml:space="preserve">
-    <value>Sähköpostiosoite</value>
+    <value>Sähköposti</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_REGISTRATION_PHONE_HINT" xml:space="preserve">
-    <value>Lähetämme vahvistuskoodin tekstiviestillä</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_HINT" xml:space="preserve">
-    <value>Lähetämme vahvistuskoodin sähköpostiisi.</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_OR" xml:space="preserve">
-    <value>tai</value>
+    <value>name@example.com</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_ALT" xml:space="preserve">
     <value>Valitse toinen tapa</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>Lähetimme {0}-numeroisen koodin osoitteeseen </value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Syötä se alle.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_CHANGE_EMAIL" xml:space="preserve">
     <value>Vaihda sähköposti</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_HINT" xml:space="preserve">
-    <value>Jos se ei saapunut, tarkista roskapostikansio tai pyydä uusi koodi.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_ADD_PHONE_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>+1 (___) ___-____</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_PAGE_TITLE" xml:space="preserve">
-    <value>Syötä numero - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HEADING" xml:space="preserve">
-    <value>Luo tili</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBTITLE" xml:space="preserve">
-    <value>Syötä puhelinnumerosi. Annamme sinulle numeron, johon soitat — ja kirjaamme sinut heti sisään.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_LABEL" xml:space="preserve">
-    <value>Puhelinnumero</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBMIT" xml:space="preserve">
-    <value>Jatka</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HINT" xml:space="preserve">
-    <value>Puhelu on maksuton. Tunnistamme sinut saapuvan puhelun numerosta ja kirjaamme sinut automaattisesti sisään.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_BACK" xml:space="preserve">
-    <value>Takaisin</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Odotetaan puhelua</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_BACK" xml:space="preserve">
-    <value>Takaisin</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_HEADING" xml:space="preserve">
-    <value>Soita meille</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INSTRUCTION" xml:space="preserve">
-    <value>Soita alla olevaan numeroon puhelimellasi</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CHANGE" xml:space="preserve">
-    <value>Vaihda</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_COPY_HINT" xml:space="preserve">
-    <value>Kopioi napauttamalla</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INFO" xml:space="preserve">
-    <value>Puhelu on maksuton. Tunnistamme sinut saapuvan puhelun numerosta — salasanaa ei tarvita.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_TIMER_PREFIX" xml:space="preserve">
-    <value>Odotetaan puhelua: </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CANCEL" xml:space="preserve">
-    <value>Peruuta</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Kirjautunut sisään</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_HEADING" xml:space="preserve">
-    <value>Kirjautunut sisään!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>Puhelu numerosta </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value> vastaanotettu. Tervetuloa Gizmoon!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_VERIFIED" xml:space="preserve">
-    <value>Valtuutus onnistui</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_CALL_RECEIVED" xml:space="preserve">
-    <value>Puhelu vastaanotettu</value>
   </data>
   <data name="GO_GLOBAL_ERROR" xml:space="preserve">
     <value>Tapahtui odottamaton virhe. Yritä päivittää sivu.</value>
   </data>
   <data name="GO_CONFIRMATION_CODE_LENGTH_ERROR" xml:space="preserve">
     <value>Vahvistuskoodissa tulee olla {0} numeroa!</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_EMAIL_VERIFIED_LABEL" xml:space="preserve">
-    <value>Sähköposti vahvistettu</value>
   </data>
   <data name="GO_GEN_ADDITIONAL_PHONE" xml:space="preserve">
     <value>Lisäpuhelin</value>
@@ -571,17 +316,11 @@
   <data name="GO_GEN_CONTINUE" xml:space="preserve">
     <value>Jatka</value>
   </data>
-  <data name="GO_GEN_EMAIL_ADDRESS" xml:space="preserve">
-    <value>Sähköpostiosoite</value>
-  </data>
   <data name="GO_GEN_ENTER_NEW_PASSWORD" xml:space="preserve">
     <value>Syötä uusi salasana</value>
   </data>
-  <data name="GO_GEN_MOBILE_PHONE" xml:space="preserve">
-    <value>Matkapuhelin</value>
-  </data>
   <data name="GO_GEN_PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
-    <value>Salasanat eivät täsmää!</value>
+    <value>Salasanat eivät täsmää</value>
   </data>
   <data name="GO_GEN_PHONE_NUMBER" xml:space="preserve">
     <value>Puhelinnumero</value>
@@ -594,9 +333,6 @@
   </data>
   <data name="GO_GEN_SEX_UNSPECIFIED" xml:space="preserve">
     <value>Ei valittu</value>
-  </data>
-  <data name="GO_GEN_USERNAME" xml:space="preserve">
-    <value>Käyttäjätunnus</value>
   </data>
   <data name="GO_GEN_VE_INVALID_FIELD" xml:space="preserve">
     <value>Kenttä on virheellinen.</value>
@@ -619,38 +355,11 @@
   <data name="GO_PASSWORD_MESSAGE_TOO_SHORT" xml:space="preserve">
     <value>Salasana on liian lyhyt</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_HINT" xml:space="preserve">
-    <value>Soita numeroon {0} ja pidä tämä näyttö auki, kun vahvistusta käsitellään.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_SUBTITLE" xml:space="preserve">
-    <value>Suorita puhelu loppuun jatkaaksesi salasanan palautusta.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_TITLE" xml:space="preserve">
-    <value>Vahvista puhelulla</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_EMAIL" xml:space="preserve">
-    <value>Syötä tiliisi liitetty sähköpostiosoite</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_PHONE_NUMBER" xml:space="preserve">
-    <value>Syötä tiliisi liitetty puhelinnumero</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_USERNAME" xml:space="preserve">
-    <value>Syötä tiliisi liitetty käyttäjätunnus</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_FORGOT_PASSWORD" xml:space="preserve">
-    <value>Unohtunut salasana</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_FIND_ACCOUNT" xml:space="preserve">
     <value>Etsi tili</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_EMAIL" xml:space="preserve">
-    <value>Sähköposti</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_SUBTITLE" xml:space="preserve">
-    <value>Valitse tapa löytää tilisi</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_KIND_TITLE" xml:space="preserve">
-    <value>Unohtunut salasana</value>
+    <value>Miten löydämme tilisi?</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_NEW_PASSWORD" xml:space="preserve">
     <value>Luo uusi salasana</value>
@@ -664,17 +373,8 @@
   <data name="GO_PASSWORD_RECOVERY_PASSWORD_RESET_FAILED_MESSAGE" xml:space="preserve">
     <value>Salasanan nollaus epäonnistui.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_PLEASE_ENTER_RECOVERY_CODE" xml:space="preserve">
-    <value>Lähetimme koodin numeroon {0}. Syötä se palauttaaksesi salasanasi.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_REENTER_CONFIRM" xml:space="preserve">
     <value>Kirjoita uudelleen vahvistaaksesi</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_METHOD" xml:space="preserve">
-    <value>Valitse palautustapa</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_OTHER_METHOD" xml:space="preserve">
-    <value>Valitse toinen palautustapa</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SET_PASSWORD_MESSAGE" xml:space="preserve">
     <value>Keksi uusi salasana Gizmo-tilillesi kirjautumista varten.</value>
@@ -682,11 +382,8 @@
   <data name="GO_PASSWORD_RECOVERY_USER_NOT_FOUND" xml:space="preserve">
     <value>Mikään tili ei vastaa antamaasi arvoa.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_WAITING_CONFIRMATION" xml:space="preserve">
-    <value>Odotetaan vahvistusta...</value>
-  </data>
   <data name="GO_PASSWORD_RULE_LOWER_CASE" xml:space="preserve">
-    <value>Vähintään 1 pieni kirjain</value>
+    <value>Pieni kirjain</value>
   </data>
   <data name="GO_PASSWORD_RULE_MAX_LENGTH" xml:space="preserve">
     <value>Enintään {0} merkkiä</value>
@@ -695,49 +392,19 @@
     <value>Vähintään {0} merkkiä</value>
   </data>
   <data name="GO_PASSWORD_RULE_NUMBER" xml:space="preserve">
-    <value>Vähintään 1 numero</value>
+    <value>Numero</value>
   </data>
   <data name="GO_PASSWORD_RULE_RANGE_LENGTH" xml:space="preserve">
-    <value>{0}-{1} merkkiä</value>
+    <value>{0}–{1} merkkiä</value>
   </data>
   <data name="GO_PASSWORD_RULE_UPPER_CASE" xml:space="preserve">
-    <value>Vähintään 1 iso kirjain</value>
-  </data>
-  <data name="GO_REGISTRATION_ADDITIONAL_FIELDS_HEADING" xml:space="preserve">
-    <value>Lisätiedot</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_ALERT" xml:space="preserve">
-    <value>Palaa takaisin — siellä on tarjolla lisää rekisteröitymistapoja.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_BACK" xml:space="preserve">
-    <value>Palaa ja valitse toinen tapa</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_RETRY" xml:space="preserve">
-    <value>Yritä uudelleen</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_SUBTITLE" xml:space="preserve">
-    <value>Rekisteröitymistä ei voitu suorittaa loppuun. Syynä voi olla peruutus tai tekniset ongelmat.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_TITLE" xml:space="preserve">
-    <value>Valtuutus epäonnistui</value>
+    <value>Iso kirjain</value>
   </data>
   <data name="GO_REGISTRATION_FAILED_MESSAGE" xml:space="preserve">
     <value>Jokin meni pieleen. Ota yhteyttä vastaanottoon.</value>
   </data>
-  <data name="GO_REGISTRATION_PROVIDER_REDIRECT_NOT_IMPLEMENTED" xml:space="preserve">
-    <value>Rekisteröityminen tällä tavalla ei ole vielä käytettävissä. Kokeile alla olevaa toista tapaa.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_BACK_TO_MAIN" xml:space="preserve">
-    <value>Palaa päänäyttöön</value>
-  </data>
   <data name="GO_REGISTRATION_REDIRECT_OPEN" xml:space="preserve">
-    <value>Avaa linkki</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_SESSION_EXPIRED" xml:space="preserve">
-    <value>Istunto on vanhentunut. Yritä uudelleen tai valitse toinen kirjautumistapa.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_WAITING_SCAN" xml:space="preserve">
-    <value>Odotetaan skannausta…</value>
+    <value>Avaa {0}</value>
   </data>
   <data name="GO_REGISTRATION_VE_CANNOT_VALIDATE_EMAIL" xml:space="preserve">
     <value>Sähköpostia ei voi vahvistaa.</value>
@@ -752,7 +419,7 @@
     <value>Annettu sähköpostiosoite on jo käytössä.</value>
   </data>
   <data name="GO_REGISTRATION_VE_EMAIL_INVALID" xml:space="preserve">
-    <value>Sähköposti on virheellinen</value>
+    <value>Tarkista sähköpostiosoite</value>
   </data>
   <data name="GO_REGISTRATION_VE_MOBILE_PHONE_INVALID" xml:space="preserve">
     <value>Matkapuhelinnumero on virheellinen</value>
@@ -764,16 +431,13 @@
     <value>Valitse maa</value>
   </data>
   <data name="GO_REGISTRATION_VE_USERNAME_IN_USE" xml:space="preserve">
-    <value>Annettu käyttäjätunnus on jo käytössä.</value>
+    <value>Varattu</value>
   </data>
   <data name="GO_REGISTRATION_VE_WHITE_SPACE_NOT_ALLOWED" xml:space="preserve">
     <value>Käyttäjätunnus ei voi sisältää välilyöntejä.</value>
   </data>
   <data name="GO_USER_ADDRESS" xml:space="preserve">
     <value>Osoite</value>
-  </data>
-  <data name="GO_USER_AGREEMENT_DIALOG_AGREE_CHECKBOX" xml:space="preserve">
-    <value>Olen lukenut tietosuojakäytännön ja käyttöehdot ja hyväksyn ne.</value>
   </data>
   <data name="GO_USER_AGREEMENT_DIALOG_TITLE" xml:space="preserve">
     <value>Tietosuojakäytäntö ja käyttöehdot</value>
@@ -782,13 +446,7 @@
     <value>Kaupunki</value>
   </data>
   <data name="GO_USER_CONFIRMATION_CONFIRMATION_CODE_IS_INVALID" xml:space="preserve">
-    <value>Vahvistuskoodi on virheellinen.</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_EMAIL_MESSAGE" xml:space="preserve">
-    <value>Sähköposti on lähetetty osoitteeseen {0}. Etsi vahvistuskoodi sähköpostistasi ja syötä se alle</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_SMS_MESSAGE" xml:space="preserve">
-    <value>Tekstiviesti on lähetetty numeroon {0}. Etsi vahvistuskoodi puhelimesi viesteistä ja syötä se alle</value>
+    <value>Koodi ei täsmää. Tarkista numerot.</value>
   </data>
   <data name="GO_USER_COUNTRY_REGION" xml:space="preserve">
     <value>Maa/alue</value>
@@ -800,61 +458,25 @@
     <value>Postinumero</value>
   </data>
   <data name="GO_REGISTRATION_USERNAME_AVAILABLE" xml:space="preserve">
-    <value>Nimimerkki on vapaana!</value>
+    <value>Vapaa</value>
   </data>
   <data name="GO_GEN_GOT_IT" xml:space="preserve">
     <value>Selvä</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Salasana vaihdettu - Gizmo Go</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_HEADING" xml:space="preserve">
     <value>Salasana vaihdettu</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Salasanasi on päivitetty. Voit nyt kirjautua tilillesi uudella salasanalla.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Kirjaudu tilille</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_TITLE" xml:space="preserve">
-    <value>Tili löytyi!</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>Käyttäjä löytyi. Voit nyt luoda uuden salasanan.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Luo uusi salasana</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_TITLE" xml:space="preserve">
-    <value>Tiliä ei löytynyt</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>Käyttäjää ei löytynyt. Kokeile toista tapaa.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Palaa ja valitse toinen tapa</value>
+    <value>Kirjaudu sisään uudella salasanalla.</value>
   </data>
   <data name="GO_APP_NAME" xml:space="preserve">
     <value>Gizmo Go</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_RESTORE_WITH" xml:space="preserve">
-    <value>Palauta: </value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_BACK_TO_LOGIN" xml:space="preserve">
     <value>Takaisin kirjautumiseen</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_HINT" xml:space="preserve">
-    <value>Salasanan palautuskoodi lähetetään tähän sähköpostiosoitteeseen.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_CODE_MESSAGE" xml:space="preserve">
-    <value>Lähetimme koodin osoitteeseen {0}. Syötä se palauttaaksesi salasanasi.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_SAVE_PASSWORD" xml:space="preserve">
-    <value>Tallenna uusi salasana</value>
+    <value>Tallenna salasana</value>
   </data>
   <data name="GO_GEN_CLOSE" xml:space="preserve">
     <value>Sulje</value>
@@ -862,17 +484,11 @@
   <data name="GO_OPTIONS_LOAD_ERROR" xml:space="preserve">
     <value>Yhteyden muodostaminen palvelimeen epäonnistui. Tarkista yhteys ja yritä uudelleen.</value>
   </data>
-  <data name="GO_PROFILE_COMPLETION_PAGE_TITLE" xml:space="preserve">
-    <value>Täydennä profiilisi</value>
-  </data>
   <data name="GO_PROFILE_COMPLETION_HEADING" xml:space="preserve">
     <value>Täydennä profiilisi</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_SUBTITLE" xml:space="preserve">
-    <value>Anna jatkamiseen tarvittavat tiedot.</value>
-  </data>
-  <data name="GO_PROFILE_COMPLETION_SUBMIT" xml:space="preserve">
-    <value>Tallenna</value>
+    <value>Täytä puuttuvat tiedot, jotta voit käyttää sovellusta.</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_NON_UNIQUE" xml:space="preserve">
     <value>Tämä sähköpostiosoite tai puhelinnumero on jo toisen tilin käytössä.</value>
@@ -1830,5 +1446,152 @@
   </data>
   <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
     <value>{0} Voit saada {1:0.##} % hyvityksen.</value>
+  </data>
+  <data name="GO_REGISTRATION_TITLE" xml:space="preserve">
+    <value>Rekisteröityminen</value>
+  </data>
+  <data name="GO_REGISTRATION_PHONE_TITLE" xml:space="preserve">
+    <value>Rekisteröityminen puhelimella</value>
+  </data>
+  <data name="GO_REGISTRATION_EMAIL_TITLE" xml:space="preserve">
+    <value>Rekisteröityminen sähköpostilla</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_TITLE" xml:space="preserve">
+    <value>Rekisteröityminen: {0}</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_HEADING" xml:space="preserve">
+    <value>Miten haluat luoda tilin?</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_PHONE" xml:space="preserve">
+    <value>Puhelin</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_EMAIL" xml:space="preserve">
+    <value>Sähköposti</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_FAILED" xml:space="preserve">
+    <value>Tapa ei toiminut. Yritä uudelleen tai valitse toinen tapa.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_METHOD_FAILED" xml:space="preserve">
+    <value>Kirjautumista ei voitu vahvistaa ({0}). Yritä uudelleen tai valitse toinen tapa.</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT" xml:space="preserve">
+    <value>Hyväksyn</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT_OPTIONAL" xml:space="preserve">
+    <value>Hyväksyn (valinnainen)</value>
+  </data>
+  <data name="GO_REGISTRATION_GET_CODE" xml:space="preserve">
+    <value>Hae koodi</value>
+  </data>
+  <data name="GO_REGISTRATION_CONFIRM_BY_CALL" xml:space="preserve">
+    <value>Vahvista soittamalla</value>
+  </data>
+  <data name="GO_REGISTRATION_VE_ACCOUNT_EXISTS" xml:space="preserve">
+    <value>Tili on jo olemassa. Kirjaudu sisään tai palauta salasana.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_WAITING" xml:space="preserve">
+    <value>Odotetaan vahvistusta: {0}</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_CONFIRMED" xml:space="preserve">
+    <value>Kirjautuminen vahvistettu</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_FAILED" xml:space="preserve">
+    <value>Kirjautumista ei voitu vahvistaa</value>
+  </data>
+  <data name="GO_REGISTRATION_SIGN_IN_DATA" xml:space="preserve">
+    <value>Kirjautumistiedot</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_SIGN_IN_DATA" xml:space="preserve">
+    <value>Vaihe {0}/{1} · Kirjautumistiedot</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_PROFILE" xml:space="preserve">
+    <value>Vaihe {0}/{1} · Profiili</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_ADDRESS" xml:space="preserve">
+    <value>Vaihe {0}/{1} · Osoite</value>
+  </data>
+  <data name="GO_REGISTRATION_USERNAME_CHECKING" xml:space="preserve">
+    <value>Tarkistetaan</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED" xml:space="preserve">
+    <value>Tili luotu</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED_SIGN_IN" xml:space="preserve">
+    <value>Tili luotu. Kirjaudu sisään.</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_TITLE" xml:space="preserve">
+    <value>Tilin luominen</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_BUTTON" xml:space="preserve">
+    <value>Luo tili</value>
+  </data>
+  <data name="GO_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Vahvistus</value>
+  </data>
+  <data name="GO_CONFIRMATION_CHECKING" xml:space="preserve">
+    <value>Tarkistetaan...</value>
+  </data>
+  <data name="GO_CONFIRMATION_RETRY" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="GO_CONFIRMATION_RESEND_IN" xml:space="preserve">
+    <value>Uusi pyyntö: {0}</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Soita meille</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT" xml:space="preserve">
+    <value>Soita numerosta {0}. Palaa sitten sovellukseen.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT_NO_PHONE" xml:space="preserve">
+    <value>Soita profiilisi puhelinnumerosta. Palaa sitten sovellukseen.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CALL" xml:space="preserve">
+    <value>Soita</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TITLE" xml:space="preserve">
+    <value>Tarkistetaan puhelua</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TEXT" xml:space="preserve">
+    <value>Odotetaan puhelua numerostasi.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_BACK_TO_INSTRUCTION" xml:space="preserve">
+    <value>Takaisin ohjeisiin</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TITLE" xml:space="preserve">
+    <value>Numero vahvistettu</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TEXT" xml:space="preserve">
+    <value>Puhelin on vahvistettu puhelulla. Voit jatkaa rekisteröitymistä.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TITLE" xml:space="preserve">
+    <value>Puhelua ei vahvistettu</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TEXT" xml:space="preserve">
+    <value>Tarkista, että soitit ilmoitetusta numerosta.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_TITLE" xml:space="preserve">
+    <value>Salasanan palautus</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_METHOD_HEADING" xml:space="preserve">
+    <value>Miten haluat vahvistaa henkilöllisyytesi?</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_DESTINATION_TEXT" xml:space="preserve">
+    <value>Anna profiiliisi tallennetut tiedot.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_USERNAME" xml:space="preserve">
+    <value>Tiliä ei löytynyt. Tarkista nimimerkki tai valitse toinen palautustapa</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_PHONE" xml:space="preserve">
+    <value>Tiliä ei löytynyt. Tarkista puhelinnumero tai valitse toinen palautustapa</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_EMAIL" xml:space="preserve">
+    <value>Tiliä ei löytynyt. Tarkista sähköposti tai valitse toinen palautustapa</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_PHONE" xml:space="preserve">
+    <value>Anna puhelinnumerosi, jotta voit käyttää sovellusta.</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
+    <value>Anna sähköpostiosoitteesi, jotta voit käyttää sovellusta.</value>
   </data>
 </root>

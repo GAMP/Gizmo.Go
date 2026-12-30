@@ -180,28 +180,20 @@
       margin: 0 4px 0 10px;
       color: var(--go-text);
     }
+  }
 
-    &__list {
-      border-color: var(--go-outline);
-      border-radius: 12px;
-      background: var(--go-sheet);
+  // -- Select --
+
+  .auth-field__input-wrap--select {
+    padding: 0;
+
+    select.auth-field__input {
+      padding: 0 32px 0 12px;
     }
 
-    &__option {
-      @include go-type-body;
-
-      min-height: 44px;
-      border-radius: 9px;
+    option {
+      background: var(--go-field);
       color: var(--go-text);
-
-      &:hover,
-      &:focus-visible {
-        background: var(--go-control);
-      }
-
-      &--selected {
-        background: var(--go-accent-muted);
-      }
     }
   }
 }

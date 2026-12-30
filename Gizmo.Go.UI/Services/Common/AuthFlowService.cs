@@ -25,7 +25,7 @@ namespace Gizmo.Go.UI.Services.Common
         {
             _registrationSession.Clear();
             _passwordRecoverySession.Clear();
-            _navigationService.NavigateTo(NavigationHelper.WelcomePage);
+            _navigationService.NavigateTo(NavigationHelper.LoginPage);
         }
     }
 }

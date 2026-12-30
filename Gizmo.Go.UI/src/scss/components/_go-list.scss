@@ -1,0 +1,113 @@
+// ============================================
+// Card with rows: methods, agreements; the country list has no card.
+// ============================================
+@use '../themes/default/roles' as *;
+
+.go-list {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--go-surface);
+  list-style: none;
+
+  > li + li {
+    border-top: 1px solid var(--go-field-border);
+  }
+
+  &--plain {
+    padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    background: transparent;
+
+    > li + li {
+      border-top: none;
+    }
+  }
+
+  &__row {
+    @include go-type-body;
+    @include go-focus-ring;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 16px;
+    color: var(--go-text);
+    text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__row &__chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--go-text-secondary);
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__value {
+    flex-shrink: 0;
+    color: var(--go-text-secondary);
+  }
+
+  &--plain &__row {
+    min-height: 52px;
+    padding: 8px 0;
+  }
+
+  // -- Agreement: the checkbox accepts, the name opens the document --
+
+  &__consent {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    padding: 8px 16px 8px 0;
+  }
+
+  &__consent-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    flex-shrink: 0;
+    width: 54px;
+    cursor: pointer;
+  }
+
+  &__consent-link {
+    @include go-type-caption;
+    @include go-focus-ring;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    color: var(--go-action);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  &__consent-note {
+    display: block;
+    color: var(--go-text-secondary);
+  }
+}

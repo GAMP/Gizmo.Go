@@ -124,23 +124,8 @@
   <data name="GO_VE_REQUIRED" xml:space="preserve">
     <value>Bu alan zorunludur.</value>
   </data>
-  <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
-    <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
-    <value>Giriş yap</value>
-  </data>
   <data name="GO_WELCOME_CREATE_ACCOUNT" xml:space="preserve">
     <value>Hesap oluştur</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_PAGE_TITLE" xml:space="preserve">
-    <value>Hesap oluştur - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_HEADING" xml:space="preserve">
-    <value>Hesap oluştur</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_SUBTITLE" xml:space="preserve">
-    <value>Kayıt için telefon numaranı gir</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_PHONE_LABEL" xml:space="preserve">
     <value>Telefon numarası</value>
@@ -148,65 +133,26 @@
   <data name="GO_CREATE_ACCOUNT_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>000 000-0000</value>
   </data>
-  <data name="GO_CREATE_ACCOUNT_SUBMIT" xml:space="preserve">
-    <value>Kodu gönder</value>
-  </data>
   <data name="GO_CREATE_ACCOUNT_HAS_ACCOUNT" xml:space="preserve">
     <value>Zaten hesabınız var mı?</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_SIGN_IN" xml:space="preserve">
     <value>Giriş yap</value>
   </data>
-  <data name="GO_CONFIRMATION_PAGE_TITLE" xml:space="preserve">
-    <value>Doğrulama - Gizmo Go</value>
-  </data>
   <data name="GO_CONFIRMATION_HEADING_EMAIL" xml:space="preserve">
-    <value>E-posta doğrulama</value>
+    <value>E-postadaki kodu girin</value>
   </data>
   <data name="GO_CONFIRMATION_HEADING_PHONE" xml:space="preserve">
-    <value>Numara doğrulama</value>
-  </data>
-  <data name="GO_CONFIRMATION_CODE_LIFETIME" xml:space="preserve">
-    <value>Kod {0} dakika geçerlidir.</value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>{0} haneli bir kodu şu numaraya gönderdik: </value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Aşağıya girin.</value>
-  </data>
-  <data name="GO_CONFIRMATION_TIMER_PREFIX" xml:space="preserve">
-    <value>Tekrar gönder: </value>
+    <value>Onay kodunu girin</value>
   </data>
   <data name="GO_CONFIRMATION_RESEND" xml:space="preserve">
-    <value>Kodu yeniden gönder</value>
+    <value>Yeni kod al</value>
   </data>
   <data name="GO_CONFIRMATION_CHANGE_NUMBER" xml:space="preserve">
     <value>Numarayı değiştir</value>
   </data>
   <data name="GO_CONFIRMATION_SUBMIT" xml:space="preserve">
     <value>Onayla</value>
-  </data>
-  <data name="GO_CONFIRMATION_HINT" xml:space="preserve">
-    <value>Gelmediyse numarayı kontrol edin veya tekrar isteyin.</value>
-  </data>
-  <data name="GO_CONFIRMATION_BACK" xml:space="preserve">
-    <value>Geri</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_PAGE_TITLE" xml:space="preserve">
-    <value>Profil - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_HEADING" xml:space="preserve">
-    <value>Profilini ayarla</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBTITLE" xml:space="preserve">
-    <value>Kaydı tamamlamak için bilgilerini doldur.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_LABEL" xml:space="preserve">
-    <value>Takma ad *</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_PLACEHOLDER" xml:space="preserve">
-    <value>Takma adı girin</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_EMAIL_LABEL" xml:space="preserve">
     <value>E-posta</value>
@@ -271,35 +217,14 @@
   <data name="GO_REGISTRATION_PROFILE_SEX_FEMALE" xml:space="preserve">
     <value>Kadın</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBMIT" xml:space="preserve">
-    <value>Hesap oluştur</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_BACK" xml:space="preserve">
-    <value>Geri</value>
-  </data>
   <data name="GO_REGISTRATION_PROFILE_BIRTH_DATE_PLACEHOLDER" xml:space="preserve">
     <value>GG.AA.YYYY</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_SKIP" xml:space="preserve">
     <value>Atla</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_NOTE" xml:space="preserve">
-    <value>Profil verileri yalnızca size ve kulüp yöneticilerine görünür.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_PAGE_TITLE" xml:space="preserve">
-    <value>Parola oluştur - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_HEADING" xml:space="preserve">
-    <value>Giriş bilgilerini oluştur</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_SUBTITLE" xml:space="preserve">
-    <value>Gizmo'ya giriş için benzersiz bir takma ad ve parola belirle.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_BACK" xml:space="preserve">
-    <value>Geri</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_LABEL" xml:space="preserve">
-    <value>Parola</value>
+    <value>Yeni parola</value>
   </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_PLACEHOLDER" xml:space="preserve">
     <value>Parolayı girin</value>
@@ -313,38 +238,11 @@
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_TITLE" xml:space="preserve">
     <value>Parola gereksinimleri:</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_SUBMIT" xml:space="preserve">
-    <value>Devam</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_PAGE_TITLE" xml:space="preserve">
-    <value>Sağlayıcılar - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_BACK" xml:space="preserve">
-    <value>Geri</value>
-  </data>
   <data name="GO_REGISTRATION_PROVIDERS_LOADING" xml:space="preserve">
     <value>Yükleniyor...</value>
   </data>
   <data name="GO_REGISTRATION_PROVIDERS_EMPTY" xml:space="preserve">
     <value>Kullanılabilir kayıt yöntemi yok.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DIVIDER" xml:space="preserve">
-    <value>Diğer yöntemler</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DESCRIPTION" xml:space="preserve">
-    <value>Alternatif yöntemlerden birini deneyin:</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_SUBTITLE" xml:space="preserve">
-    <value>Kayıt yöntemini seçin</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_CONTINUE_WITH" xml:space="preserve">
-    <value>Devam et: </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_PREFIX" xml:space="preserve">
-    <value>Kayıt olarak şunları kabul etmiş olursunuz: </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_AND" xml:space="preserve">
-    <value> ve </value>
   </data>
   <data name="GO_EYE_TOGGLE_SHOW" xml:space="preserve">
     <value>Parolayı göster</value>
@@ -368,7 +266,7 @@
     <value>Tarihi eksiksiz girin</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_DAY_MONTH" xml:space="preserve">
-    <value>Günü ve ayı kontrol edin</value>
+    <value>Böyle bir tarih yok. Günü ve ayı kontrol edin.</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_YEAR" xml:space="preserve">
     <value>Yılı kontrol edin</value>
@@ -376,65 +274,8 @@
   <data name="GO_EYE_TOGGLE_HIDE" xml:space="preserve">
     <value>Parolayı gizle</value>
   </data>
-  <data name="GO_REGISTRATION_WAITING_PAGE_TITLE" xml:space="preserve">
-    <value>Bağlanılıyor — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_HEADING" xml:space="preserve">
-    <value>Telegram&apos;a bağlanılıyor</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_SUBTITLE" xml:space="preserve">
-    <value>Telegram ile giriş yapılıyor. Lütfen biraz bekleyin.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Numara doğrulama</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_HEADING" xml:space="preserve">
-    <value>Numara doğrulama</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBTITLE" xml:space="preserve">
-    <value>Telefon numaranı Telegram üzerinden aldık</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONFIRMED" xml:space="preserve">
-    <value>Doğrulandı</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONNECTED" xml:space="preserve">
-    <value>Hesap başarıyla bağlandı</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_LABEL" xml:space="preserve">
-    <value>Telefon numarası</value>
-  </data>
   <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_VERIFIED" xml:space="preserve">
     <value>Doğrulandı</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_INFO_TEXT" xml:space="preserve">
-    <value>Bu numara Gizmo hesabınıza bağlanacak. SMS doğrulaması gerekmez — numara zaten Telegram üzerinden doğrulandı.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBMIT" xml:space="preserve">
-    <value>Onayla ve devam et</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Hesap oluşturuldu — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_HEADING" xml:space="preserve">
-    <value>Hesap oluşturuldu!</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Gizmo hesabın oluşturuldu.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_PHONE" xml:space="preserve">
-    <value>Gizmo hesabın oluşturuldu ve {0} numarasına bağlandı.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_EMAIL" xml:space="preserve">
-    <value>Gizmo hesabın oluşturuldu ve {0} e-postasına bağlandı.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PHONE_LABEL" xml:space="preserve">
-    <value>Telefon</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_EMAIL_LABEL" xml:space="preserve">
-    <value>E-posta</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Ana sayfaya git</value>
   </data>
   <data name="GO_CONFIRMATION_OTP_GROUP_ARIA" xml:space="preserve">
     <value>{0} haneli kodu girin</value>
@@ -442,125 +283,29 @@
   <data name="GO_CONFIRMATION_OTP_DIGIT_ARIA" xml:space="preserve">
     <value>{0}. hane</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_PHONE_VERIFIED_LABEL" xml:space="preserve">
-    <value>Telefon doğrulandı</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_ARIA" xml:space="preserve">
     <value>Parola gereksinimleri</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_PAGE_TITLE" xml:space="preserve">
-    <value>E-posta ile kayıt - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_SUBTITLE" xml:space="preserve">
-    <value>Kayıt olmak için e-posta adresinizi girin</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_LABEL" xml:space="preserve">
-    <value>E-posta adresi</value>
+    <value>E-posta</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_REGISTRATION_PHONE_HINT" xml:space="preserve">
-    <value>Doğrulama kodunu SMS ile göndereceğiz</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_HINT" xml:space="preserve">
-    <value>E-postana bir doğrulama kodu göndereceğiz.</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_OR" xml:space="preserve">
-    <value>veya</value>
+    <value>name@example.com</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_ALT" xml:space="preserve">
     <value>Başka bir yöntem seç</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>{0} haneli bir kodu şuraya gönderdik: </value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Aşağıya girin.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_CHANGE_EMAIL" xml:space="preserve">
     <value>E-postayı değiştir</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_HINT" xml:space="preserve">
-    <value>Gelmediyse spam klasörünü kontrol edin veya tekrar isteyin.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_ADD_PHONE_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>+1 (___) ___-____</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_PAGE_TITLE" xml:space="preserve">
-    <value>Numara girişi - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HEADING" xml:space="preserve">
-    <value>Hesap oluştur</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBTITLE" xml:space="preserve">
-    <value>Telefon numaranı gir. Sana aramanız gereken bir numara vereceğiz ve seni hemen oturum açtıracağız.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_LABEL" xml:space="preserve">
-    <value>Telefon numarası</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBMIT" xml:space="preserve">
-    <value>Devam</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HINT" xml:space="preserve">
-    <value>Arama ücretsizdir. Seni gelen arama numarasından tanır ve otomatik olarak giriş yaptırırız.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_BACK" xml:space="preserve">
-    <value>Geri</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Arama bekleniyor</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_BACK" xml:space="preserve">
-    <value>Geri</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_HEADING" xml:space="preserve">
-    <value>Bizi arayın</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INSTRUCTION" xml:space="preserve">
-    <value>Telefonunuzdan aşağıdaki numarayı arayın</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CHANGE" xml:space="preserve">
-    <value>Değiştir</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_COPY_HINT" xml:space="preserve">
-    <value>Kopyalamak için dokunun</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INFO" xml:space="preserve">
-    <value>Arama ücretsizdir. Seni gelen arama numarasından tanırız — parola gerekmez.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_TIMER_PREFIX" xml:space="preserve">
-    <value>Arama bekleniyor: </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CANCEL" xml:space="preserve">
-    <value>İptal</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Giriş yapıldı</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_HEADING" xml:space="preserve">
-    <value>Giriş yapıldı!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>Şu numaradan gelen arama: </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value> alındı. Gizmo&apos;ya hoş geldin!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_VERIFIED" xml:space="preserve">
-    <value>Yetkilendirme başarılı</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_CALL_RECEIVED" xml:space="preserve">
-    <value>Arama alındı</value>
   </data>
   <data name="GO_GLOBAL_ERROR" xml:space="preserve">
     <value>Beklenmeyen bir hata oluştu. Sayfayı yenilemeyi deneyin.</value>
   </data>
   <data name="GO_CONFIRMATION_CODE_LENGTH_ERROR" xml:space="preserve">
     <value>Doğrulama kodu {0} haneli olmalıdır!</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_EMAIL_VERIFIED_LABEL" xml:space="preserve">
-    <value>E-posta doğrulandı</value>
   </data>
   <data name="GO_GEN_ADDITIONAL_PHONE" xml:space="preserve">
     <value>Ek telefon</value>
@@ -571,17 +316,11 @@
   <data name="GO_GEN_CONTINUE" xml:space="preserve">
     <value>Devam</value>
   </data>
-  <data name="GO_GEN_EMAIL_ADDRESS" xml:space="preserve">
-    <value>E-posta adresi</value>
-  </data>
   <data name="GO_GEN_ENTER_NEW_PASSWORD" xml:space="preserve">
     <value>Yeni parolayı girin</value>
   </data>
-  <data name="GO_GEN_MOBILE_PHONE" xml:space="preserve">
-    <value>Cep telefonu</value>
-  </data>
   <data name="GO_GEN_PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
-    <value>Parolalar eşleşmiyor!</value>
+    <value>Parolalar eşleşmiyor</value>
   </data>
   <data name="GO_GEN_PHONE_NUMBER" xml:space="preserve">
     <value>Telefon numarası</value>
@@ -594,9 +333,6 @@
   </data>
   <data name="GO_GEN_SEX_UNSPECIFIED" xml:space="preserve">
     <value>Seçilmedi</value>
-  </data>
-  <data name="GO_GEN_USERNAME" xml:space="preserve">
-    <value>Kullanıcı adı</value>
   </data>
   <data name="GO_GEN_VE_INVALID_FIELD" xml:space="preserve">
     <value>Alan geçersiz.</value>
@@ -619,38 +355,11 @@
   <data name="GO_PASSWORD_MESSAGE_TOO_SHORT" xml:space="preserve">
     <value>Parola çok kısa</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_HINT" xml:space="preserve">
-    <value>{0} numarasını arayın ve onay işlenirken bu ekranı açık tutun.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_SUBTITLE" xml:space="preserve">
-    <value>Parola kurtarmaya devam etmek için aramayı tamamlayın.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_TITLE" xml:space="preserve">
-    <value>Aramayla onayla</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_EMAIL" xml:space="preserve">
-    <value>Hesabınıza bağlı e-posta adresini girin</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_PHONE_NUMBER" xml:space="preserve">
-    <value>Hesabınıza bağlı telefon numarasını girin</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_USERNAME" xml:space="preserve">
-    <value>Hesabınıza bağlı kullanıcı adını girin</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_FORGOT_PASSWORD" xml:space="preserve">
-    <value>Parolamı unuttum</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_FIND_ACCOUNT" xml:space="preserve">
     <value>Hesabı bul</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_EMAIL" xml:space="preserve">
-    <value>E-posta</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_SUBTITLE" xml:space="preserve">
-    <value>Hesabını bulmak için bir yöntem seç</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_KIND_TITLE" xml:space="preserve">
-    <value>Parolamı unuttum</value>
+    <value>Hesabınızı nasıl bulalım?</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_NEW_PASSWORD" xml:space="preserve">
     <value>Yeni bir şifre oluşturun</value>
@@ -664,17 +373,8 @@
   <data name="GO_PASSWORD_RECOVERY_PASSWORD_RESET_FAILED_MESSAGE" xml:space="preserve">
     <value>Parola sıfırlama başarısız oldu.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_PLEASE_ENTER_RECOVERY_CODE" xml:space="preserve">
-    <value>{0} numarasına bir kod gönderdik. Şifrenizi sıfırlamak için kodu girin.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_REENTER_CONFIRM" xml:space="preserve">
     <value>Onaylamak için tekrar girin</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_METHOD" xml:space="preserve">
-    <value>Kurtarma yöntemini seçin</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_OTHER_METHOD" xml:space="preserve">
-    <value>Başka bir kurtarma yöntemi seçin</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SET_PASSWORD_MESSAGE" xml:space="preserve">
     <value>Gizmo hesabınıza giriş yapmak için yeni bir şifre belirleyin.</value>
@@ -682,11 +382,8 @@
   <data name="GO_PASSWORD_RECOVERY_USER_NOT_FOUND" xml:space="preserve">
     <value>Girdiğiniz değerle eşleşen bir hesap yok.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_WAITING_CONFIRMATION" xml:space="preserve">
-    <value>Onay bekleniyor...</value>
-  </data>
   <data name="GO_PASSWORD_RULE_LOWER_CASE" xml:space="preserve">
-    <value>En az 1 küçük harf</value>
+    <value>Küçük harf</value>
   </data>
   <data name="GO_PASSWORD_RULE_MAX_LENGTH" xml:space="preserve">
     <value>En fazla {0} karakter</value>
@@ -695,49 +392,19 @@
     <value>En az {0} karakter</value>
   </data>
   <data name="GO_PASSWORD_RULE_NUMBER" xml:space="preserve">
-    <value>En az 1 rakam</value>
+    <value>Rakam</value>
   </data>
   <data name="GO_PASSWORD_RULE_RANGE_LENGTH" xml:space="preserve">
-    <value>{0}-{1} karakter</value>
+    <value>{0}–{1} karakter</value>
   </data>
   <data name="GO_PASSWORD_RULE_UPPER_CASE" xml:space="preserve">
-    <value>En az 1 büyük harf</value>
-  </data>
-  <data name="GO_REGISTRATION_ADDITIONAL_FIELDS_HEADING" xml:space="preserve">
-    <value>Ek bilgiler</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_ALERT" xml:space="preserve">
-    <value>Geri dönün — orada ek kayıt yöntemleri görünecek.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_BACK" xml:space="preserve">
-    <value>Geri dön ve başka bir yöntem seç</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_RETRY" xml:space="preserve">
-    <value>Tekrar dene</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_SUBTITLE" xml:space="preserve">
-    <value>Kayıt tamamlanamadı. Bunun nedeni iptal veya teknik sorunlar olabilir.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_TITLE" xml:space="preserve">
-    <value>Yetkilendirme başarısız</value>
+    <value>Büyük harf</value>
   </data>
   <data name="GO_REGISTRATION_FAILED_MESSAGE" xml:space="preserve">
     <value>Bir şeyler ters gitti. Bilgi için resepsiyonla iletişime geçin.</value>
   </data>
-  <data name="GO_REGISTRATION_PROVIDER_REDIRECT_NOT_IMPLEMENTED" xml:space="preserve">
-    <value>Bu yöntemle kayıt henüz kullanılamıyor. Lütfen aşağıdan başka bir yöntem deneyin.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_BACK_TO_MAIN" xml:space="preserve">
-    <value>Ana ekrana dön</value>
-  </data>
   <data name="GO_REGISTRATION_REDIRECT_OPEN" xml:space="preserve">
-    <value>Bağlantıyı aç</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_SESSION_EXPIRED" xml:space="preserve">
-    <value>Oturum süresi doldu. Lütfen tekrar deneyin veya başka bir giriş yöntemi seçin.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_WAITING_SCAN" xml:space="preserve">
-    <value>Tarama bekleniyor…</value>
+    <value>{0} uygulamasını aç</value>
   </data>
   <data name="GO_REGISTRATION_VE_CANNOT_VALIDATE_EMAIL" xml:space="preserve">
     <value>E-posta doğrulanamadı.</value>
@@ -752,7 +419,7 @@
     <value>Belirtilen e-posta adresi zaten kullanılıyor.</value>
   </data>
   <data name="GO_REGISTRATION_VE_EMAIL_INVALID" xml:space="preserve">
-    <value>E-posta geçersiz</value>
+    <value>E-posta adresini kontrol edin</value>
   </data>
   <data name="GO_REGISTRATION_VE_MOBILE_PHONE_INVALID" xml:space="preserve">
     <value>Cep telefonu geçersiz</value>
@@ -764,16 +431,13 @@
     <value>Lütfen bir ülke seçin</value>
   </data>
   <data name="GO_REGISTRATION_VE_USERNAME_IN_USE" xml:space="preserve">
-    <value>Belirtilen kullanıcı adı zaten kullanılıyor.</value>
+    <value>Kullanılıyor</value>
   </data>
   <data name="GO_REGISTRATION_VE_WHITE_SPACE_NOT_ALLOWED" xml:space="preserve">
     <value>Kullanıcı adı boşluk içeremez.</value>
   </data>
   <data name="GO_USER_ADDRESS" xml:space="preserve">
     <value>Adres</value>
-  </data>
-  <data name="GO_USER_AGREEMENT_DIALOG_AGREE_CHECKBOX" xml:space="preserve">
-    <value>Gizlilik Politikası&apos;nı ve Kullanım Koşulları&apos;nı okudum ve kabul ediyorum.</value>
   </data>
   <data name="GO_USER_AGREEMENT_DIALOG_TITLE" xml:space="preserve">
     <value>Gizlilik Politikası ve Kullanım Koşulları</value>
@@ -782,13 +446,7 @@
     <value>Şehir</value>
   </data>
   <data name="GO_USER_CONFIRMATION_CONFIRMATION_CODE_IS_INVALID" xml:space="preserve">
-    <value>Doğrulama kodu geçersiz.</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_EMAIL_MESSAGE" xml:space="preserve">
-    <value>{0} adresine bir e-posta gönderildi. E-postanızdaki doğrulama kodunu bulup aşağıya girin</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_SMS_MESSAGE" xml:space="preserve">
-    <value>{0} numarasına bir SMS gönderildi. Telefonunuzdaki SMS&apos;te doğrulama kodunu bulup aşağıya girin</value>
+    <value>Kod eşleşmiyor. Rakamları kontrol edin.</value>
   </data>
   <data name="GO_USER_COUNTRY_REGION" xml:space="preserve">
     <value>Ülke/Bölge</value>
@@ -800,61 +458,25 @@
     <value>Posta kodu</value>
   </data>
   <data name="GO_REGISTRATION_USERNAME_AVAILABLE" xml:space="preserve">
-    <value>Takma ad kullanılabilir!</value>
+    <value>Uygun</value>
   </data>
   <data name="GO_GEN_GOT_IT" xml:space="preserve">
     <value>Anladım</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Parola değiştirildi - Gizmo Go</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_HEADING" xml:space="preserve">
     <value>Parola değiştirildi</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Parolanız başarıyla güncellendi. Artık yeni parolanızla hesabınıza giriş yapabilirsiniz.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Hesaba giriş yap</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_TITLE" xml:space="preserve">
-    <value>Hesap bulundu!</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>Kullanıcı bulundu. Artık yeni bir parola oluşturabilirsiniz.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Yeni parola oluştur</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_TITLE" xml:space="preserve">
-    <value>Hesap bulunamadı</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>Kullanıcı bulunamadı. Başka bir yöntem deneyin.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Geri dön ve başka bir yöntem seç</value>
+    <value>Hesabınıza yeni parolayla giriş yapın.</value>
   </data>
   <data name="GO_APP_NAME" xml:space="preserve">
     <value>Gizmo Go</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_RESTORE_WITH" xml:space="preserve">
-    <value>Şununla kurtar: </value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_BACK_TO_LOGIN" xml:space="preserve">
     <value>Girişe dön</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_HINT" xml:space="preserve">
-    <value>Bu e-posta adresine bir şifre sıfırlama kodu gönderilecek.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_CODE_MESSAGE" xml:space="preserve">
-    <value>{0} adresine bir kod gönderdik. Şifrenizi sıfırlamak için kodu girin.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_SAVE_PASSWORD" xml:space="preserve">
-    <value>Yeni şifreyi kaydet</value>
+    <value>Parolayı kaydet</value>
   </data>
   <data name="GO_GEN_CLOSE" xml:space="preserve">
     <value>Kapat</value>
@@ -862,17 +484,11 @@
   <data name="GO_OPTIONS_LOAD_ERROR" xml:space="preserve">
     <value>Sunucuya bağlanılamadı. Bağlantınızı kontrol edin ve tekrar deneyin.</value>
   </data>
-  <data name="GO_PROFILE_COMPLETION_PAGE_TITLE" xml:space="preserve">
-    <value>Profilinizi tamamlayın</value>
-  </data>
   <data name="GO_PROFILE_COMPLETION_HEADING" xml:space="preserve">
     <value>Profilinizi tamamlayın</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_SUBTITLE" xml:space="preserve">
-    <value>Devam etmek için gerekli bilgileri girin.</value>
-  </data>
-  <data name="GO_PROFILE_COMPLETION_SUBMIT" xml:space="preserve">
-    <value>Kaydet</value>
+    <value>Uygulamaya girmek için eksik bilgileri doldurun.</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_NON_UNIQUE" xml:space="preserve">
     <value>Bu e-posta adresi veya telefon numarası başka bir hesap tarafından kullanılıyor.</value>
@@ -1830,5 +1446,152 @@
   </data>
   <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
     <value>{0} %{1:0.##} oranında iade mümkündür.</value>
+  </data>
+  <data name="GO_REGISTRATION_TITLE" xml:space="preserve">
+    <value>Kayıt</value>
+  </data>
+  <data name="GO_REGISTRATION_PHONE_TITLE" xml:space="preserve">
+    <value>Telefonla kayıt</value>
+  </data>
+  <data name="GO_REGISTRATION_EMAIL_TITLE" xml:space="preserve">
+    <value>E-postayla kayıt</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_TITLE" xml:space="preserve">
+    <value>{0} ile kayıt</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_HEADING" xml:space="preserve">
+    <value>Hesabı nasıl oluşturmak istersiniz?</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_PHONE" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_EMAIL" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_FAILED" xml:space="preserve">
+    <value>Bu yöntem çalışmadı. Tekrar deneyin veya başka bir yöntem seçin.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_METHOD_FAILED" xml:space="preserve">
+    <value>{0} girişi onaylanamadı. Tekrar deneyin veya başka bir yöntem seçin.</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT" xml:space="preserve">
+    <value>Kabul ediyorum</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT_OPTIONAL" xml:space="preserve">
+    <value>Kabul ediyorum (isteğe bağlı)</value>
+  </data>
+  <data name="GO_REGISTRATION_GET_CODE" xml:space="preserve">
+    <value>Kod al</value>
+  </data>
+  <data name="GO_REGISTRATION_CONFIRM_BY_CALL" xml:space="preserve">
+    <value>Aramayla onayla</value>
+  </data>
+  <data name="GO_REGISTRATION_VE_ACCOUNT_EXISTS" xml:space="preserve">
+    <value>Bu hesap zaten var. Giriş yapın veya parolanızı sıfırlayın.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_WAITING" xml:space="preserve">
+    <value>{0} onayı bekleniyor</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_CONFIRMED" xml:space="preserve">
+    <value>Giriş onaylandı</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_FAILED" xml:space="preserve">
+    <value>Giriş onaylanamadı</value>
+  </data>
+  <data name="GO_REGISTRATION_SIGN_IN_DATA" xml:space="preserve">
+    <value>Giriş bilgileri</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_SIGN_IN_DATA" xml:space="preserve">
+    <value>Adım {0}/{1} · Giriş bilgileri</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_PROFILE" xml:space="preserve">
+    <value>Adım {0}/{1} · Profil</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_ADDRESS" xml:space="preserve">
+    <value>Adım {0}/{1} · Adres</value>
+  </data>
+  <data name="GO_REGISTRATION_USERNAME_CHECKING" xml:space="preserve">
+    <value>Kontrol ediliyor</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED" xml:space="preserve">
+    <value>Hesap oluşturuldu</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED_SIGN_IN" xml:space="preserve">
+    <value>Hesap oluşturuldu. Giriş yapın.</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_TITLE" xml:space="preserve">
+    <value>Hesap oluşturma</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_BUTTON" xml:space="preserve">
+    <value>Hesap oluştur</value>
+  </data>
+  <data name="GO_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Onay</value>
+  </data>
+  <data name="GO_CONFIRMATION_CHECKING" xml:space="preserve">
+    <value>Kontrol ediliyor...</value>
+  </data>
+  <data name="GO_CONFIRMATION_RETRY" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="GO_CONFIRMATION_RESEND_IN" xml:space="preserve">
+    <value>Yeni istek için kalan süre: {0}</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Bizi arayın</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT" xml:space="preserve">
+    <value>{0} numarasından arayın. Ardından uygulamaya dönün.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT_NO_PHONE" xml:space="preserve">
+    <value>Profilinizdeki numaradan arayın. Ardından uygulamaya dönün.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CALL" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TITLE" xml:space="preserve">
+    <value>Arama kontrol ediliyor</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TEXT" xml:space="preserve">
+    <value>Numaranızdan gelecek arama bekleniyor.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_BACK_TO_INSTRUCTION" xml:space="preserve">
+    <value>Talimatlara dön</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TITLE" xml:space="preserve">
+    <value>Numara onaylandı</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TEXT" xml:space="preserve">
+    <value>Telefon aramayla onaylandı. Kayda devam edebilirsiniz.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TITLE" xml:space="preserve">
+    <value>Arama onaylanmadı</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TEXT" xml:space="preserve">
+    <value>Belirtilen numaradan aradığınızı kontrol edin.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_TITLE" xml:space="preserve">
+    <value>Parola kurtarma</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_METHOD_HEADING" xml:space="preserve">
+    <value>Kimliğinizi nasıl doğrulamak istersiniz?</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_DESTINATION_TEXT" xml:space="preserve">
+    <value>Profilinizde kayıtlı bilgileri girin.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_USERNAME" xml:space="preserve">
+    <value>Hesap bulunamadı. Takma adı kontrol edin veya başka bir kurtarma yöntemi seçin</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_PHONE" xml:space="preserve">
+    <value>Hesap bulunamadı. Telefon numarasını kontrol edin veya başka bir kurtarma yöntemi seçin</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_EMAIL" xml:space="preserve">
+    <value>Hesap bulunamadı. E-postayı kontrol edin veya başka bir kurtarma yöntemi seçin</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_PHONE" xml:space="preserve">
+    <value>Uygulamaya girmek için telefon numaranızı girin.</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
+    <value>Uygulamaya girmek için e-posta adresinizi girin.</value>
   </data>
 </root>

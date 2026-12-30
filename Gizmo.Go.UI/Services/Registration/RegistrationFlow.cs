@@ -5,6 +5,7 @@ namespace Gizmo.Go.UI.Services.Registration
         None = 0,
         Sms,
         Email,
-        Redirect
+        Redirect,
+        Call
     }
 }

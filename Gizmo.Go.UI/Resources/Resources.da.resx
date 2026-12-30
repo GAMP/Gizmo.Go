@@ -124,23 +124,8 @@
   <data name="GO_VE_REQUIRED" xml:space="preserve">
     <value>Dette felt er påkrævet.</value>
   </data>
-  <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
-    <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
-    <value>Log ind</value>
-  </data>
   <data name="GO_WELCOME_CREATE_ACCOUNT" xml:space="preserve">
     <value>Opret konto</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_PAGE_TITLE" xml:space="preserve">
-    <value>Opret konto - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_HEADING" xml:space="preserve">
-    <value>Opret konto</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_SUBTITLE" xml:space="preserve">
-    <value>Indtast et telefonnummer for at oprette dig</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_PHONE_LABEL" xml:space="preserve">
     <value>Telefonnummer</value>
@@ -148,65 +133,26 @@
   <data name="GO_CREATE_ACCOUNT_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>000 000-0000</value>
   </data>
-  <data name="GO_CREATE_ACCOUNT_SUBMIT" xml:space="preserve">
-    <value>Send kode</value>
-  </data>
   <data name="GO_CREATE_ACCOUNT_HAS_ACCOUNT" xml:space="preserve">
     <value>Har du allerede en konto?</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_SIGN_IN" xml:space="preserve">
     <value>Log ind</value>
   </data>
-  <data name="GO_CONFIRMATION_PAGE_TITLE" xml:space="preserve">
-    <value>Bekræftelse - Gizmo Go</value>
-  </data>
   <data name="GO_CONFIRMATION_HEADING_EMAIL" xml:space="preserve">
-    <value>Bekræft e-mail</value>
+    <value>Indtast koden fra e-mailen</value>
   </data>
   <data name="GO_CONFIRMATION_HEADING_PHONE" xml:space="preserve">
-    <value>Bekræft telefonnummer</value>
-  </data>
-  <data name="GO_CONFIRMATION_CODE_LIFETIME" xml:space="preserve">
-    <value>Koden er gyldig i {0} min.</value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>Vi har sendt en {0}-cifret kode til nummeret </value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Indtast den herunder.</value>
-  </data>
-  <data name="GO_CONFIRMATION_TIMER_PREFIX" xml:space="preserve">
-    <value>Send igen om </value>
+    <value>Indtast bekræftelseskoden</value>
   </data>
   <data name="GO_CONFIRMATION_RESEND" xml:space="preserve">
-    <value>Send koden igen</value>
+    <value>Få en ny kode</value>
   </data>
   <data name="GO_CONFIRMATION_CHANGE_NUMBER" xml:space="preserve">
     <value>Skift nummer</value>
   </data>
   <data name="GO_CONFIRMATION_SUBMIT" xml:space="preserve">
     <value>Bekræft</value>
-  </data>
-  <data name="GO_CONFIRMATION_HINT" xml:space="preserve">
-    <value>Hvis den ikke er kommet frem, så tjek nummeret eller anmod om en ny.</value>
-  </data>
-  <data name="GO_CONFIRMATION_BACK" xml:space="preserve">
-    <value>Tilbage</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_PAGE_TITLE" xml:space="preserve">
-    <value>Profil - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_HEADING" xml:space="preserve">
-    <value>Opsæt din profil</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBTITLE" xml:space="preserve">
-    <value>Udfyld dine oplysninger for at fuldføre registreringen.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_LABEL" xml:space="preserve">
-    <value>Kaldenavn *</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_PLACEHOLDER" xml:space="preserve">
-    <value>Indtast kaldenavn</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_EMAIL_LABEL" xml:space="preserve">
     <value>E-mail</value>
@@ -271,35 +217,14 @@
   <data name="GO_REGISTRATION_PROFILE_SEX_FEMALE" xml:space="preserve">
     <value>Kvinde</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBMIT" xml:space="preserve">
-    <value>Opret konto</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_BACK" xml:space="preserve">
-    <value>Tilbage</value>
-  </data>
   <data name="GO_REGISTRATION_PROFILE_BIRTH_DATE_PLACEHOLDER" xml:space="preserve">
     <value>DD.MM.ÅÅÅÅ</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_SKIP" xml:space="preserve">
     <value>Spring over</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_NOTE" xml:space="preserve">
-    <value>Profildata er kun synlige for dig og klubbens administratorer.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_PAGE_TITLE" xml:space="preserve">
-    <value>Opret en adgangskode - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_HEADING" xml:space="preserve">
-    <value>Opret dine loginoplysninger</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_SUBTITLE" xml:space="preserve">
-    <value>Find på et unikt kaldenavn og en adgangskode til at logge ind på Gizmo.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_BACK" xml:space="preserve">
-    <value>Tilbage</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_LABEL" xml:space="preserve">
-    <value>Adgangskode</value>
+    <value>Ny adgangskode</value>
   </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_PLACEHOLDER" xml:space="preserve">
     <value>Indtast adgangskode</value>
@@ -313,38 +238,11 @@
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_TITLE" xml:space="preserve">
     <value>Krav til adgangskoden:</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_SUBMIT" xml:space="preserve">
-    <value>Fortsæt</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_PAGE_TITLE" xml:space="preserve">
-    <value>Udbydere - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_BACK" xml:space="preserve">
-    <value>Tilbage</value>
-  </data>
   <data name="GO_REGISTRATION_PROVIDERS_LOADING" xml:space="preserve">
     <value>Indlæser...</value>
   </data>
   <data name="GO_REGISTRATION_PROVIDERS_EMPTY" xml:space="preserve">
     <value>Ingen tilgængelige registreringsmetoder.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DIVIDER" xml:space="preserve">
-    <value>Andre metoder</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DESCRIPTION" xml:space="preserve">
-    <value>Prøv en af de alternative metoder:</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_SUBTITLE" xml:space="preserve">
-    <value>Vælg en registreringsmetode</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_CONTINUE_WITH" xml:space="preserve">
-    <value>Fortsæt med </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_PREFIX" xml:space="preserve">
-    <value>Ved at registrere dig accepterer du </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_AND" xml:space="preserve">
-    <value> og </value>
   </data>
   <data name="GO_EYE_TOGGLE_SHOW" xml:space="preserve">
     <value>Vis adgangskode</value>
@@ -368,7 +266,7 @@
     <value>Indtast hele datoen</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_DAY_MONTH" xml:space="preserve">
-    <value>Kontrollér dag og måned</value>
+    <value>Datoen findes ikke. Kontrollér dag og måned.</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_YEAR" xml:space="preserve">
     <value>Kontrollér året</value>
@@ -376,65 +274,8 @@
   <data name="GO_EYE_TOGGLE_HIDE" xml:space="preserve">
     <value>Skjul adgangskode</value>
   </data>
-  <data name="GO_REGISTRATION_WAITING_PAGE_TITLE" xml:space="preserve">
-    <value>Forbinder — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_HEADING" xml:space="preserve">
-    <value>Forbinder til Telegram</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_SUBTITLE" xml:space="preserve">
-    <value>Logger ind via Telegram. Vent et øjeblik.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Bekræftelse af nummer</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_HEADING" xml:space="preserve">
-    <value>Bekræftelse af nummer</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBTITLE" xml:space="preserve">
-    <value>Vi har modtaget dit telefonnummer via Telegram</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONFIRMED" xml:space="preserve">
-    <value>Bekræftet</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONNECTED" xml:space="preserve">
-    <value>Kontoen er tilsluttet</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_LABEL" xml:space="preserve">
-    <value>Telefonnummer</value>
-  </data>
   <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_VERIFIED" xml:space="preserve">
     <value>Verificeret</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_INFO_TEXT" xml:space="preserve">
-    <value>Dette nummer knyttes til din Gizmo-konto. Ingen SMS-bekræftelse er nødvendig — nummeret er allerede verificeret via Telegram.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBMIT" xml:space="preserve">
-    <value>Bekræft og fortsæt</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Konto oprettet — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_HEADING" xml:space="preserve">
-    <value>Konto oprettet!</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Din Gizmo-konto er oprettet.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_PHONE" xml:space="preserve">
-    <value>Din Gizmo-konto er oprettet og knyttet til nummeret {0}.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_EMAIL" xml:space="preserve">
-    <value>Din Gizmo-konto er oprettet og knyttet til e-mailen {0}.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PHONE_LABEL" xml:space="preserve">
-    <value>Telefon</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_EMAIL_LABEL" xml:space="preserve">
-    <value>E-mail</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Gå til forsiden</value>
   </data>
   <data name="GO_CONFIRMATION_OTP_GROUP_ARIA" xml:space="preserve">
     <value>Indtast den {0}-cifrede kode</value>
@@ -442,125 +283,29 @@
   <data name="GO_CONFIRMATION_OTP_DIGIT_ARIA" xml:space="preserve">
     <value>Ciffer {0}</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_PHONE_VERIFIED_LABEL" xml:space="preserve">
-    <value>Telefon verificeret</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_ARIA" xml:space="preserve">
     <value>Krav til adgangskode</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_PAGE_TITLE" xml:space="preserve">
-    <value>Registrer med e-mail - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_SUBTITLE" xml:space="preserve">
-    <value>Indtast din e-mail for at registrere dig</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_LABEL" xml:space="preserve">
-    <value>E-mailadresse</value>
+    <value>E-mail</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_REGISTRATION_PHONE_HINT" xml:space="preserve">
-    <value>Vi sender en bekræftelseskode via SMS</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_HINT" xml:space="preserve">
-    <value>Vi sender en bekræftelseskode til din e-mail.</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_OR" xml:space="preserve">
-    <value>eller</value>
+    <value>name@example.com</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_ALT" xml:space="preserve">
     <value>Vælg en anden metode</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>Vi har sendt en {0}-cifret kode til </value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Indtast den herunder.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_CHANGE_EMAIL" xml:space="preserve">
     <value>Skift e-mail</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_HINT" xml:space="preserve">
-    <value>Hvis den ikke er kommet frem, så tjek din spam-mappe eller anmod om en ny.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_ADD_PHONE_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>+1 (___) ___-____</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_PAGE_TITLE" xml:space="preserve">
-    <value>Indtast nummer - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HEADING" xml:space="preserve">
-    <value>Opret konto</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBTITLE" xml:space="preserve">
-    <value>Indtast dit telefonnummer. Vi giver dig et nummer, du skal ringe til — og logger dig ind med det samme.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_LABEL" xml:space="preserve">
-    <value>Telefonnummer</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBMIT" xml:space="preserve">
-    <value>Fortsæt</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HINT" xml:space="preserve">
-    <value>Opkaldet er gratis. Vi identificerer dig via nummeret på det indgående opkald og logger dig automatisk ind.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_BACK" xml:space="preserve">
-    <value>Tilbage</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Venter på opkaldet</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_BACK" xml:space="preserve">
-    <value>Tilbage</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_HEADING" xml:space="preserve">
-    <value>Ring til os</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INSTRUCTION" xml:space="preserve">
-    <value>Ring til nummeret nedenfor fra din telefon</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CHANGE" xml:space="preserve">
-    <value>Skift</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_COPY_HINT" xml:space="preserve">
-    <value>Tryk for at kopiere</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INFO" xml:space="preserve">
-    <value>Opkaldet er gratis. Vi identificerer dig via nummeret på det indgående opkald — ingen adgangskode nødvendig.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_TIMER_PREFIX" xml:space="preserve">
-    <value>Venter på opkaldet: </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CANCEL" xml:space="preserve">
-    <value>Annuller</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Logget ind</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_HEADING" xml:space="preserve">
-    <value>Logget ind!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>Opkaldet fra </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value> er modtaget. Velkommen til Gizmo!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_VERIFIED" xml:space="preserve">
-    <value>Godkendelse lykkedes</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_CALL_RECEIVED" xml:space="preserve">
-    <value>Opkald modtaget</value>
   </data>
   <data name="GO_GLOBAL_ERROR" xml:space="preserve">
     <value>Der opstod en uventet fejl. Prøv at opdatere siden.</value>
   </data>
   <data name="GO_CONFIRMATION_CODE_LENGTH_ERROR" xml:space="preserve">
     <value>Bekræftelseskoden skal have {0} cifre!</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_EMAIL_VERIFIED_LABEL" xml:space="preserve">
-    <value>E-mail verificeret</value>
   </data>
   <data name="GO_GEN_ADDITIONAL_PHONE" xml:space="preserve">
     <value>Ekstra telefon</value>
@@ -571,17 +316,11 @@
   <data name="GO_GEN_CONTINUE" xml:space="preserve">
     <value>Fortsæt</value>
   </data>
-  <data name="GO_GEN_EMAIL_ADDRESS" xml:space="preserve">
-    <value>E-mailadresse</value>
-  </data>
   <data name="GO_GEN_ENTER_NEW_PASSWORD" xml:space="preserve">
     <value>Indtast ny adgangskode</value>
   </data>
-  <data name="GO_GEN_MOBILE_PHONE" xml:space="preserve">
-    <value>Mobiltelefon</value>
-  </data>
   <data name="GO_GEN_PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
-    <value>Adgangskoderne stemmer ikke overens!</value>
+    <value>Adgangskoderne er ikke ens</value>
   </data>
   <data name="GO_GEN_PHONE_NUMBER" xml:space="preserve">
     <value>Telefonnummer</value>
@@ -594,9 +333,6 @@
   </data>
   <data name="GO_GEN_SEX_UNSPECIFIED" xml:space="preserve">
     <value>Ikke valgt</value>
-  </data>
-  <data name="GO_GEN_USERNAME" xml:space="preserve">
-    <value>Brugernavn</value>
   </data>
   <data name="GO_GEN_VE_INVALID_FIELD" xml:space="preserve">
     <value>Feltet er ugyldigt.</value>
@@ -619,38 +355,11 @@
   <data name="GO_PASSWORD_MESSAGE_TOO_SHORT" xml:space="preserve">
     <value>Adgangskoden er for kort</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_HINT" xml:space="preserve">
-    <value>Ring til {0} og lad denne skærm være åben, mens bekræftelsen behandles.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_SUBTITLE" xml:space="preserve">
-    <value>Gennemfør opkaldet for at fortsætte gendannelsen af adgangskoden.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_TITLE" xml:space="preserve">
-    <value>Bekræft via opkald</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_EMAIL" xml:space="preserve">
-    <value>Indtast den e-mail, der er knyttet til din konto</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_PHONE_NUMBER" xml:space="preserve">
-    <value>Indtast det telefonnummer, der er knyttet til din konto</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_USERNAME" xml:space="preserve">
-    <value>Indtast det brugernavn, der er knyttet til din konto</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_FORGOT_PASSWORD" xml:space="preserve">
-    <value>Glemt adgangskode</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_FIND_ACCOUNT" xml:space="preserve">
     <value>Find konto</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_EMAIL" xml:space="preserve">
-    <value>E-mail</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_SUBTITLE" xml:space="preserve">
-    <value>Vælg en måde at finde din konto på</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_KIND_TITLE" xml:space="preserve">
-    <value>Glemt adgangskode</value>
+    <value>Hvordan finder vi din konto?</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_NEW_PASSWORD" xml:space="preserve">
     <value>Opret en ny adgangskode</value>
@@ -664,17 +373,8 @@
   <data name="GO_PASSWORD_RECOVERY_PASSWORD_RESET_FAILED_MESSAGE" xml:space="preserve">
     <value>Nulstilling af adgangskode mislykkedes.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_PLEASE_ENTER_RECOVERY_CODE" xml:space="preserve">
-    <value>Vi har sendt en kode til nummeret {0}. Indtast den for at nulstille din adgangskode.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_REENTER_CONFIRM" xml:space="preserve">
     <value>Indtast igen for at bekræfte</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_METHOD" xml:space="preserve">
-    <value>Vælg en gendannelsesmetode</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_OTHER_METHOD" xml:space="preserve">
-    <value>Vælg en anden gendannelsesmetode</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SET_PASSWORD_MESSAGE" xml:space="preserve">
     <value>Find på en ny adgangskode til at logge ind på din Gizmo-konto.</value>
@@ -682,62 +382,29 @@
   <data name="GO_PASSWORD_RECOVERY_USER_NOT_FOUND" xml:space="preserve">
     <value>Ingen konto matcher den indtastede værdi.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_WAITING_CONFIRMATION" xml:space="preserve">
-    <value>Venter på bekræftelse...</value>
-  </data>
   <data name="GO_PASSWORD_RULE_LOWER_CASE" xml:space="preserve">
-    <value>Mindst 1 lille bogstav</value>
+    <value>Lille bogstav</value>
   </data>
   <data name="GO_PASSWORD_RULE_MAX_LENGTH" xml:space="preserve">
-    <value>Maksimalt {0} tegn</value>
+    <value>Højst {0} tegn</value>
   </data>
   <data name="GO_PASSWORD_RULE_MIN_LENGTH" xml:space="preserve">
     <value>Mindst {0} tegn</value>
   </data>
   <data name="GO_PASSWORD_RULE_NUMBER" xml:space="preserve">
-    <value>Mindst 1 tal</value>
+    <value>Tal</value>
   </data>
   <data name="GO_PASSWORD_RULE_RANGE_LENGTH" xml:space="preserve">
-    <value>{0}-{1} tegn</value>
+    <value>Fra {0} til {1} tegn</value>
   </data>
   <data name="GO_PASSWORD_RULE_UPPER_CASE" xml:space="preserve">
-    <value>Mindst 1 stort bogstav</value>
-  </data>
-  <data name="GO_REGISTRATION_ADDITIONAL_FIELDS_HEADING" xml:space="preserve">
-    <value>Yderligere oplysninger</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_ALERT" xml:space="preserve">
-    <value>Gå tilbage — der vil flere registreringsmetoder være tilgængelige.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_BACK" xml:space="preserve">
-    <value>Gå tilbage og vælg en anden metode</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_RETRY" xml:space="preserve">
-    <value>Prøv igen</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_SUBTITLE" xml:space="preserve">
-    <value>Registreringen kunne ikke gennemføres. Det kan skyldes annullering eller tekniske problemer.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_TITLE" xml:space="preserve">
-    <value>Godkendelse mislykkedes</value>
+    <value>Stort bogstav</value>
   </data>
   <data name="GO_REGISTRATION_FAILED_MESSAGE" xml:space="preserve">
     <value>Noget gik galt. Kontakt receptionen for at få oplysninger.</value>
   </data>
-  <data name="GO_REGISTRATION_PROVIDER_REDIRECT_NOT_IMPLEMENTED" xml:space="preserve">
-    <value>Registrering med denne metode er endnu ikke tilgængelig. Prøv en anden metode nedenfor.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_BACK_TO_MAIN" xml:space="preserve">
-    <value>Tilbage til hovedskærmen</value>
-  </data>
   <data name="GO_REGISTRATION_REDIRECT_OPEN" xml:space="preserve">
-    <value>Åbn link</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_SESSION_EXPIRED" xml:space="preserve">
-    <value>Sessionen er udløbet. Prøv igen, eller vælg en anden loginmetode.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_WAITING_SCAN" xml:space="preserve">
-    <value>Venter på scanning…</value>
+    <value>Åbn {0}</value>
   </data>
   <data name="GO_REGISTRATION_VE_CANNOT_VALIDATE_EMAIL" xml:space="preserve">
     <value>E-mailen kan ikke valideres.</value>
@@ -752,7 +419,7 @@
     <value>Den angivne e-mailadresse er allerede i brug.</value>
   </data>
   <data name="GO_REGISTRATION_VE_EMAIL_INVALID" xml:space="preserve">
-    <value>E-mailen er ugyldig</value>
+    <value>Kontrollér e-mailadressen</value>
   </data>
   <data name="GO_REGISTRATION_VE_MOBILE_PHONE_INVALID" xml:space="preserve">
     <value>Mobiltelefonnummeret er ugyldigt</value>
@@ -764,16 +431,13 @@
     <value>Vælg et land</value>
   </data>
   <data name="GO_REGISTRATION_VE_USERNAME_IN_USE" xml:space="preserve">
-    <value>Det angivne brugernavn er allerede i brug.</value>
+    <value>Optaget</value>
   </data>
   <data name="GO_REGISTRATION_VE_WHITE_SPACE_NOT_ALLOWED" xml:space="preserve">
     <value>Brugernavnet må ikke indeholde mellemrum.</value>
   </data>
   <data name="GO_USER_ADDRESS" xml:space="preserve">
     <value>Adresse</value>
-  </data>
-  <data name="GO_USER_AGREEMENT_DIALOG_AGREE_CHECKBOX" xml:space="preserve">
-    <value>Jeg har læst og accepterer privatlivspolitikken og brugsbetingelserne.</value>
   </data>
   <data name="GO_USER_AGREEMENT_DIALOG_TITLE" xml:space="preserve">
     <value>Privatlivspolitik og brugsbetingelser</value>
@@ -782,13 +446,7 @@
     <value>By</value>
   </data>
   <data name="GO_USER_CONFIRMATION_CONFIRMATION_CODE_IS_INVALID" xml:space="preserve">
-    <value>Bekræftelseskoden er ugyldig.</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_EMAIL_MESSAGE" xml:space="preserve">
-    <value>Der er sendt en e-mail til {0}. Find bekræftelseskoden i din e-mail, og indtast den nedenfor</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_SMS_MESSAGE" xml:space="preserve">
-    <value>Der er sendt en sms til {0}. Find bekræftelseskoden i dine sms&apos;er, og indtast den nedenfor</value>
+    <value>Koden passer ikke. Kontrollér tallene.</value>
   </data>
   <data name="GO_USER_COUNTRY_REGION" xml:space="preserve">
     <value>Land/område</value>
@@ -800,61 +458,25 @@
     <value>Postnummer</value>
   </data>
   <data name="GO_REGISTRATION_USERNAME_AVAILABLE" xml:space="preserve">
-    <value>Kaldenavnet er ledigt!</value>
+    <value>Ledigt</value>
   </data>
   <data name="GO_GEN_GOT_IT" xml:space="preserve">
     <value>Forstået</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Adgangskoden er ændret - Gizmo Go</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_HEADING" xml:space="preserve">
     <value>Adgangskoden er ændret</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Din adgangskode er blevet opdateret. Du kan nu logge ind på din konto med den nye adgangskode.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Log ind på konto</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_TITLE" xml:space="preserve">
-    <value>Konto fundet!</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>Brugeren blev fundet. Du kan nu oprette en ny adgangskode.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Opret ny adgangskode</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_TITLE" xml:space="preserve">
-    <value>Konto ikke fundet</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>Brugeren blev ikke fundet. Prøv en anden metode.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Gå tilbage og vælg en anden metode</value>
+    <value>Log ind med din nye adgangskode.</value>
   </data>
   <data name="GO_APP_NAME" xml:space="preserve">
     <value>Gizmo Go</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_RESTORE_WITH" xml:space="preserve">
-    <value>Gendan via </value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_BACK_TO_LOGIN" xml:space="preserve">
     <value>Tilbage til log ind</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_HINT" xml:space="preserve">
-    <value>En kode til nulstilling af adgangskoden sendes til denne e-mail.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_CODE_MESSAGE" xml:space="preserve">
-    <value>Vi har sendt en kode til {0}. Indtast den for at nulstille din adgangskode.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_SAVE_PASSWORD" xml:space="preserve">
-    <value>Gem ny adgangskode</value>
+    <value>Gem adgangskode</value>
   </data>
   <data name="GO_GEN_CLOSE" xml:space="preserve">
     <value>Luk</value>
@@ -862,17 +484,11 @@
   <data name="GO_OPTIONS_LOAD_ERROR" xml:space="preserve">
     <value>Kunne ikke oprette forbindelse til serveren. Kontroller forbindelsen, og prøv igen.</value>
   </data>
-  <data name="GO_PROFILE_COMPLETION_PAGE_TITLE" xml:space="preserve">
-    <value>Udfyld din profil</value>
-  </data>
   <data name="GO_PROFILE_COMPLETION_HEADING" xml:space="preserve">
     <value>Udfyld din profil</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_SUBTITLE" xml:space="preserve">
-    <value>Udfyld de oplysninger, der kræves for at fortsætte.</value>
-  </data>
-  <data name="GO_PROFILE_COMPLETION_SUBMIT" xml:space="preserve">
-    <value>Gem</value>
+    <value>Udfyld de manglende oplysninger for at bruge appen.</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_NON_UNIQUE" xml:space="preserve">
     <value>Denne e-mailadresse eller dette telefonnummer bruges allerede af en anden konto.</value>
@@ -1830,5 +1446,152 @@
   </data>
   <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
     <value>{0} Du kan få {1:0.##} % refunderet.</value>
+  </data>
+  <data name="GO_REGISTRATION_TITLE" xml:space="preserve">
+    <value>Registrering</value>
+  </data>
+  <data name="GO_REGISTRATION_PHONE_TITLE" xml:space="preserve">
+    <value>Registrering med telefon</value>
+  </data>
+  <data name="GO_REGISTRATION_EMAIL_TITLE" xml:space="preserve">
+    <value>Registrering med e-mail</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_TITLE" xml:space="preserve">
+    <value>Registrering med {0}</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_HEADING" xml:space="preserve">
+    <value>Hvordan vil du oprette en konto?</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_PHONE" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_EMAIL" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_FAILED" xml:space="preserve">
+    <value>Metoden virkede ikke. Prøv igen, eller vælg en anden metode.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_METHOD_FAILED" xml:space="preserve">
+    <value>Login i {0} kunne ikke bekræftes. Prøv igen, eller vælg en anden metode.</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT" xml:space="preserve">
+    <value>Jeg accepterer</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT_OPTIONAL" xml:space="preserve">
+    <value>Jeg accepterer (valgfrit)</value>
+  </data>
+  <data name="GO_REGISTRATION_GET_CODE" xml:space="preserve">
+    <value>Få kode</value>
+  </data>
+  <data name="GO_REGISTRATION_CONFIRM_BY_CALL" xml:space="preserve">
+    <value>Bekræft med opkald</value>
+  </data>
+  <data name="GO_REGISTRATION_VE_ACCOUNT_EXISTS" xml:space="preserve">
+    <value>Kontoen findes allerede. Log ind, eller nulstil adgangskoden.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_WAITING" xml:space="preserve">
+    <value>Venter på bekræftelse i {0}</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_CONFIRMED" xml:space="preserve">
+    <value>Login bekræftet</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_FAILED" xml:space="preserve">
+    <value>Login kunne ikke bekræftes</value>
+  </data>
+  <data name="GO_REGISTRATION_SIGN_IN_DATA" xml:space="preserve">
+    <value>Loginoplysninger</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_SIGN_IN_DATA" xml:space="preserve">
+    <value>Trin {0} af {1} · Loginoplysninger</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_PROFILE" xml:space="preserve">
+    <value>Trin {0} af {1} · Profil</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_ADDRESS" xml:space="preserve">
+    <value>Trin {0} af {1} · Adresse</value>
+  </data>
+  <data name="GO_REGISTRATION_USERNAME_CHECKING" xml:space="preserve">
+    <value>Kontrollerer</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED" xml:space="preserve">
+    <value>Kontoen er oprettet</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED_SIGN_IN" xml:space="preserve">
+    <value>Kontoen er oprettet. Log ind.</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_TITLE" xml:space="preserve">
+    <value>Opret konto</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_BUTTON" xml:space="preserve">
+    <value>Opret konto</value>
+  </data>
+  <data name="GO_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Bekræftelse</value>
+  </data>
+  <data name="GO_CONFIRMATION_CHECKING" xml:space="preserve">
+    <value>Kontrollerer...</value>
+  </data>
+  <data name="GO_CONFIRMATION_RETRY" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="GO_CONFIRMATION_RESEND_IN" xml:space="preserve">
+    <value>Ny anmodning om {0}</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Ring til os</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT" xml:space="preserve">
+    <value>Ring fra {0}. Vend derefter tilbage til appen.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT_NO_PHONE" xml:space="preserve">
+    <value>Ring fra telefonnummeret i din profil. Vend derefter tilbage til appen.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CALL" xml:space="preserve">
+    <value>Ring</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TITLE" xml:space="preserve">
+    <value>Kontrollerer opkaldet</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TEXT" xml:space="preserve">
+    <value>Venter på opkaldet fra dit nummer.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_BACK_TO_INSTRUCTION" xml:space="preserve">
+    <value>Tilbage til vejledningen</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TITLE" xml:space="preserve">
+    <value>Nummeret er bekræftet</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TEXT" xml:space="preserve">
+    <value>Telefonen er bekræftet med opkaldet. Du kan fortsætte registreringen.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TITLE" xml:space="preserve">
+    <value>Opkaldet er ikke bekræftet</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TEXT" xml:space="preserve">
+    <value>Kontrollér, at du ringede fra det angivne nummer.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_TITLE" xml:space="preserve">
+    <value>Gendan adgangskode</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_METHOD_HEADING" xml:space="preserve">
+    <value>Hvordan vil du bekræfte, at det er dig?</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_DESTINATION_TEXT" xml:space="preserve">
+    <value>Angiv de oplysninger, der er gemt i din profil.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_USERNAME" xml:space="preserve">
+    <value>Kontoen blev ikke fundet. Kontrollér kaldenavnet, eller vælg en anden metode</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_PHONE" xml:space="preserve">
+    <value>Kontoen blev ikke fundet. Kontrollér telefonnummeret, eller vælg en anden metode</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_EMAIL" xml:space="preserve">
+    <value>Kontoen blev ikke fundet. Kontrollér e-mailen, eller vælg en anden metode</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_PHONE" xml:space="preserve">
+    <value>Angiv dit telefonnummer for at bruge appen.</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
+    <value>Angiv din e-mailadresse for at bruge appen.</value>
   </data>
 </root>

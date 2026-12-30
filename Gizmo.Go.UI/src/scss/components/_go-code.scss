@@ -26,4 +26,18 @@
   &--invalid .confirmation-otp-input {
     border-color: var(--go-error);
   }
+
+  &__error {
+    @include go-type-caption;
+
+    margin-top: 4px;
+    color: var(--go-error);
+    overflow-wrap: anywhere;
+  }
+
+  &__timer {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+  }
 }

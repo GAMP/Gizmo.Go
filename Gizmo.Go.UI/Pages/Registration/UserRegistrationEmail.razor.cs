@@ -2,6 +2,7 @@ using Gizmo.Go.UI.View.Services.Pages.Registration;
 using Gizmo.Go.UI.View.States.Pages.Registration;
 using Gizmo.UI.Services;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 
 namespace Gizmo.Go.UI.Pages.Registration
 {
@@ -14,6 +15,18 @@ namespace Gizmo.Go.UI.Pages.Registration
         [Inject] private ILocalizationService LocalizationService { get; set; } = null!;
 
         private CancellationTokenSource? _emailDebounceCts;
+        private bool _isInputPending;
+
+        private string? Error =>
+            UserRegistrationEmailViewService.EditContext
+                .GetValidationMessages(FieldIdentifier.Create(() => UserRegistrationEmailViewState.Email))
+                .FirstOrDefault() ?? UserRegistrationEmailViewState.ErrorMessage;
+
+        // the input that is not applied yet (debounce) must not be submitted with the state of the previous one
+        private bool CanSubmit =>
+            !_isInputPending
+            && UserRegistrationEmailViewState.IsValid == true
+            && !string.IsNullOrEmpty(UserRegistrationEmailViewState.Email);
 
         protected override void OnInitialized()
         {
@@ -25,12 +38,14 @@ namespace Gizmo.Go.UI.Pages.Registration
         {
             _emailDebounceCts?.Cancel();
             _emailDebounceCts = new CancellationTokenSource();
+            _isInputPending = true;
 
             var value = e.Value?.ToString() ?? string.Empty;
 
             try
             {
                 await Task.Delay(300, _emailDebounceCts.Token);
+                _isInputPending = false;
                 UserRegistrationEmailViewService.SetEmail(value);
             }
             catch (OperationCanceledException) { }
@@ -44,9 +59,6 @@ namespace Gizmo.Go.UI.Pages.Registration
 
         private async Task NavigateToAlternative() =>
             await UserRegistrationEmailViewService.NavigateToAlternativeAsync();
-
-        private async Task NavigateToLogin() =>
-            await UserRegistrationEmailViewService.NavigateToLoginAsync();
 
         public void Dispose()
         {

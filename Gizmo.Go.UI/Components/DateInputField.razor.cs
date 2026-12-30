@@ -15,6 +15,7 @@ namespace Gizmo.Go.UI.Components
 
         [Inject] private ILocalizationService LocalizationService { get; set; } = null!;
 
+        [Parameter] public string Label { get; set; } = string.Empty;
         [Parameter] public DateTime? Value { get; set; }
         [Parameter] public EventCallback<DateTime?> ValueChanged { get; set; }
 
@@ -49,8 +50,6 @@ namespace Gizmo.Go.UI.Components
         private bool IsComplete => DigitsEntered == _digitCount;
 
         private bool ShowMask => _isFocused || (_text.Length > 0 && !IsComplete);
-
-        private bool ShowHint => _isFocused && !IsComplete && _localError is null;
 
         private string? DisplayedError =>
             _localError ?? (!_isFocused && !string.IsNullOrEmpty(ErrorMessage) ? ErrorMessage : null);

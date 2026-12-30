@@ -124,23 +124,8 @@
   <data name="GO_VE_REQUIRED" xml:space="preserve">
     <value>This field is required.</value>
   </data>
-  <data name="GO_WELCOME_PAGE_TITLE" xml:space="preserve">
-    <value>Gizmo Go</value>
-  </data>
-  <data name="GO_WELCOME_SIGN_IN" xml:space="preserve">
-    <value>Sign in</value>
-  </data>
   <data name="GO_WELCOME_CREATE_ACCOUNT" xml:space="preserve">
     <value>Create account</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_PAGE_TITLE" xml:space="preserve">
-    <value>Create account - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_HEADING" xml:space="preserve">
-    <value>Create account</value>
-  </data>
-  <data name="GO_CREATE_ACCOUNT_SUBTITLE" xml:space="preserve">
-    <value>Enter a phone number to sign up</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_PHONE_LABEL" xml:space="preserve">
     <value>Phone number</value>
@@ -148,65 +133,26 @@
   <data name="GO_CREATE_ACCOUNT_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>000 000-0000</value>
   </data>
-  <data name="GO_CREATE_ACCOUNT_SUBMIT" xml:space="preserve">
-    <value>Send code</value>
-  </data>
   <data name="GO_CREATE_ACCOUNT_HAS_ACCOUNT" xml:space="preserve">
     <value>Already have an account?</value>
   </data>
   <data name="GO_CREATE_ACCOUNT_SIGN_IN" xml:space="preserve">
     <value>Sign in</value>
   </data>
-  <data name="GO_CONFIRMATION_PAGE_TITLE" xml:space="preserve">
-    <value>Confirmation - Gizmo Go</value>
-  </data>
   <data name="GO_CONFIRMATION_HEADING_EMAIL" xml:space="preserve">
-    <value>Confirm your email</value>
+    <value>Enter the code from the email</value>
   </data>
   <data name="GO_CONFIRMATION_HEADING_PHONE" xml:space="preserve">
-    <value>Confirm your phone</value>
-  </data>
-  <data name="GO_CONFIRMATION_CODE_LIFETIME" xml:space="preserve">
-    <value>The code is valid for {0} min.</value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>We sent a {0}-character code to </value>
-  </data>
-  <data name="GO_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Enter it below.</value>
-  </data>
-  <data name="GO_CONFIRMATION_TIMER_PREFIX" xml:space="preserve">
-    <value>Resend in </value>
+    <value>Enter the confirmation code</value>
   </data>
   <data name="GO_CONFIRMATION_RESEND" xml:space="preserve">
-    <value>Resend code</value>
+    <value>Get a new code</value>
   </data>
   <data name="GO_CONFIRMATION_CHANGE_NUMBER" xml:space="preserve">
     <value>Change number</value>
   </data>
   <data name="GO_CONFIRMATION_SUBMIT" xml:space="preserve">
     <value>Confirm</value>
-  </data>
-  <data name="GO_CONFIRMATION_HINT" xml:space="preserve">
-    <value>If it did not arrive, check the number or request it again.</value>
-  </data>
-  <data name="GO_CONFIRMATION_BACK" xml:space="preserve">
-    <value>Back</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_PAGE_TITLE" xml:space="preserve">
-    <value>Profile - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_HEADING" xml:space="preserve">
-    <value>Set up your profile</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBTITLE" xml:space="preserve">
-    <value>Fill in your details to complete the registration.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_LABEL" xml:space="preserve">
-    <value>Nickname *</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_USERNAME_PLACEHOLDER" xml:space="preserve">
-    <value>Enter nickname</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_EMAIL_LABEL" xml:space="preserve">
     <value>Email</value>
@@ -271,35 +217,14 @@
   <data name="GO_REGISTRATION_PROFILE_SEX_FEMALE" xml:space="preserve">
     <value>Female</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_SUBMIT" xml:space="preserve">
-    <value>Create account</value>
-  </data>
-  <data name="GO_REGISTRATION_PROFILE_BACK" xml:space="preserve">
-    <value>Back</value>
-  </data>
   <data name="GO_REGISTRATION_PROFILE_BIRTH_DATE_PLACEHOLDER" xml:space="preserve">
     <value>MM/DD/YYYY</value>
   </data>
   <data name="GO_REGISTRATION_PROFILE_SKIP" xml:space="preserve">
     <value>Skip</value>
   </data>
-  <data name="GO_REGISTRATION_PROFILE_NOTE" xml:space="preserve">
-    <value>Profile data is visible only to you and club administrators.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_PAGE_TITLE" xml:space="preserve">
-    <value>Create a password - Gizmo Go</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_HEADING" xml:space="preserve">
-    <value>Create your sign-in details</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_SUBTITLE" xml:space="preserve">
-    <value>Come up with a unique nickname and password to sign in to Gizmo.</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_BACK" xml:space="preserve">
-    <value>Back</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_LABEL" xml:space="preserve">
-    <value>Password</value>
+    <value>New password</value>
   </data>
   <data name="GO_CREATE_PASSWORD_PASSWORD_PLACEHOLDER" xml:space="preserve">
     <value>Enter password</value>
@@ -313,38 +238,11 @@
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_TITLE" xml:space="preserve">
     <value>Password requirements:</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_SUBMIT" xml:space="preserve">
-    <value>Continue</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_PAGE_TITLE" xml:space="preserve">
-    <value>Providers - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_BACK" xml:space="preserve">
-    <value>Back</value>
-  </data>
   <data name="GO_REGISTRATION_PROVIDERS_LOADING" xml:space="preserve">
     <value>Loading...</value>
   </data>
   <data name="GO_REGISTRATION_PROVIDERS_EMPTY" xml:space="preserve">
     <value>No registration methods available.</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DIVIDER" xml:space="preserve">
-    <value>Other methods</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_ALT_DESCRIPTION" xml:space="preserve">
-    <value>Try one of the alternative methods:</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_SUBTITLE" xml:space="preserve">
-    <value>Choose a registration method</value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_CONTINUE_WITH" xml:space="preserve">
-    <value>Continue with </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_PREFIX" xml:space="preserve">
-    <value>By registering, you agree to </value>
-  </data>
-  <data name="GO_REGISTRATION_PROVIDERS_TERMS_AND" xml:space="preserve">
-    <value> and </value>
   </data>
   <data name="GO_EYE_TOGGLE_SHOW" xml:space="preserve">
     <value>Show password</value>
@@ -368,7 +266,7 @@
     <value>Enter the full date</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_DAY_MONTH" xml:space="preserve">
-    <value>Check the day and month</value>
+    <value>There is no such date. Check the day and month.</value>
   </data>
   <data name="GO_DATE_INPUT_CHECK_YEAR" xml:space="preserve">
     <value>Check the year</value>
@@ -376,65 +274,8 @@
   <data name="GO_EYE_TOGGLE_HIDE" xml:space="preserve">
     <value>Hide password</value>
   </data>
-  <data name="GO_REGISTRATION_WAITING_PAGE_TITLE" xml:space="preserve">
-    <value>Connecting — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_HEADING" xml:space="preserve">
-    <value>Connecting to Telegram</value>
-  </data>
-  <data name="GO_REGISTRATION_WAITING_SUBTITLE" xml:space="preserve">
-    <value>Signing in via Telegram. Please wait a moment.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Number confirmation</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_HEADING" xml:space="preserve">
-    <value>Number confirmation</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBTITLE" xml:space="preserve">
-    <value>We received your phone number via Telegram</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONFIRMED" xml:space="preserve">
-    <value>Confirmed</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_TELEGRAM_CONNECTED" xml:space="preserve">
-    <value>Account connected successfully</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_LABEL" xml:space="preserve">
-    <value>Phone number</value>
-  </data>
   <data name="GO_REGISTRATION_BOT_VERIFY_PHONE_VERIFIED" xml:space="preserve">
     <value>Verified</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_INFO_TEXT" xml:space="preserve">
-    <value>This number will be linked to your Gizmo account. No SMS confirmation is required — the number is already verified via Telegram.</value>
-  </data>
-  <data name="GO_REGISTRATION_BOT_VERIFY_SUBMIT" xml:space="preserve">
-    <value>Confirm and continue</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Account created — Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_HEADING" xml:space="preserve">
-    <value>Account created!</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Your Gizmo account has been created.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_PHONE" xml:space="preserve">
-    <value>Your Gizmo account has been created and linked to the number {0}.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBTITLE_EMAIL" xml:space="preserve">
-    <value>Your Gizmo account has been created and linked to the email {0}.</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_PHONE_LABEL" xml:space="preserve">
-    <value>Phone</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_EMAIL_LABEL" xml:space="preserve">
-    <value>Email</value>
-  </data>
-  <data name="GO_REGISTRATION_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Go to home</value>
   </data>
   <data name="GO_CONFIRMATION_OTP_GROUP_ARIA" xml:space="preserve">
     <value>Enter the {0}-character code</value>
@@ -442,125 +283,29 @@
   <data name="GO_CONFIRMATION_OTP_DIGIT_ARIA" xml:space="preserve">
     <value>Digit {0}</value>
   </data>
-  <data name="GO_CREATE_PASSWORD_PHONE_VERIFIED_LABEL" xml:space="preserve">
-    <value>Phone verified</value>
-  </data>
   <data name="GO_CREATE_PASSWORD_REQUIREMENTS_ARIA" xml:space="preserve">
     <value>Password requirements</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_PAGE_TITLE" xml:space="preserve">
-    <value>Register with email - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_SUBTITLE" xml:space="preserve">
-    <value>Enter your email to register</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_LABEL" xml:space="preserve">
-    <value>Email address</value>
+    <value>Email</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_REGISTRATION_PHONE_HINT" xml:space="preserve">
-    <value>We will send a confirmation code by SMS</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_HINT" xml:space="preserve">
-    <value>We will send a confirmation code to your email.</value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_OR" xml:space="preserve">
-    <value>or</value>
+    <value>name@example.com</value>
   </data>
   <data name="GO_REGISTRATION_EMAIL_ALT" xml:space="preserve">
     <value>Choose another method</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>We sent a {0}-character code to </value>
-  </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value>. Enter it below.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_CHANGE_EMAIL" xml:space="preserve">
     <value>Change email</value>
   </data>
-  <data name="GO_REGISTRATION_EMAIL_CONFIRMATION_HINT" xml:space="preserve">
-    <value>If it did not arrive, check your spam folder or request it again.</value>
-  </data>
   <data name="GO_REGISTRATION_EMAIL_ADD_PHONE_PHONE_PLACEHOLDER" xml:space="preserve">
     <value>+1 (___) ___-____</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_PAGE_TITLE" xml:space="preserve">
-    <value>Enter number - Gizmo Go</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HEADING" xml:space="preserve">
-    <value>Create account</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBTITLE" xml:space="preserve">
-    <value>Enter your phone number. We will give you a number to call — and sign you in right away.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_LABEL" xml:space="preserve">
-    <value>Phone number</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_SUBMIT" xml:space="preserve">
-    <value>Continue</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_HINT" xml:space="preserve">
-    <value>The call is free. We identify you by the incoming call number and sign you in automatically.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_PHONE_BACK" xml:space="preserve">
-    <value>Back</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_PAGE_TITLE" xml:space="preserve">
-    <value>Waiting for the call</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_BACK" xml:space="preserve">
-    <value>Back</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_HEADING" xml:space="preserve">
-    <value>Call us</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INSTRUCTION" xml:space="preserve">
-    <value>Call the number below from your phone</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CHANGE" xml:space="preserve">
-    <value>Change</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_COPY_HINT" xml:space="preserve">
-    <value>Tap to copy</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_INFO" xml:space="preserve">
-    <value>The call is free. We identify you by the incoming call number — no password needed.</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_TIMER_PREFIX" xml:space="preserve">
-    <value>Waiting for the call: </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_VERIFY_CANCEL" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Signed in</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_HEADING" xml:space="preserve">
-    <value>Signed in!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_PREFIX" xml:space="preserve">
-    <value>The call from </value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_SUBTITLE_SUFFIX" xml:space="preserve">
-    <value> was received. Welcome to Gizmo!</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_VERIFIED" xml:space="preserve">
-    <value>Authorization successful</value>
-  </data>
-  <data name="GO_REGISTRATION_CALL_SUCCESS_CALL_RECEIVED" xml:space="preserve">
-    <value>Call received</value>
   </data>
   <data name="GO_GLOBAL_ERROR" xml:space="preserve">
     <value>An unexpected error occurred. Try refreshing the page.</value>
   </data>
   <data name="GO_CONFIRMATION_CODE_LENGTH_ERROR" xml:space="preserve">
     <value>Confirmation code should have {0} digits!</value>
-  </data>
-  <data name="GO_CREATE_PASSWORD_EMAIL_VERIFIED_LABEL" xml:space="preserve">
-    <value>Email verified</value>
   </data>
   <data name="GO_GEN_ADDITIONAL_PHONE" xml:space="preserve">
     <value>Additional phone</value>
@@ -571,17 +316,11 @@
   <data name="GO_GEN_CONTINUE" xml:space="preserve">
     <value>Continue</value>
   </data>
-  <data name="GO_GEN_EMAIL_ADDRESS" xml:space="preserve">
-    <value>Email address</value>
-  </data>
   <data name="GO_GEN_ENTER_NEW_PASSWORD" xml:space="preserve">
     <value>Enter new password</value>
   </data>
-  <data name="GO_GEN_MOBILE_PHONE" xml:space="preserve">
-    <value>Mobile phone</value>
-  </data>
   <data name="GO_GEN_PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
-    <value>Passwords do not match!</value>
+    <value>Passwords do not match</value>
   </data>
   <data name="GO_GEN_PHONE_NUMBER" xml:space="preserve">
     <value>Phone number</value>
@@ -594,9 +333,6 @@
   </data>
   <data name="GO_GEN_SEX_UNSPECIFIED" xml:space="preserve">
     <value>Not selected</value>
-  </data>
-  <data name="GO_GEN_USERNAME" xml:space="preserve">
-    <value>Username</value>
   </data>
   <data name="GO_GEN_VE_INVALID_FIELD" xml:space="preserve">
     <value>The field is invalid.</value>
@@ -619,38 +355,11 @@
   <data name="GO_PASSWORD_MESSAGE_TOO_SHORT" xml:space="preserve">
     <value>Password is too short</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_HINT" xml:space="preserve">
-    <value>Call {0} and keep this screen open while confirmation is processed.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_SUBTITLE" xml:space="preserve">
-    <value>Complete the call flow to continue password recovery.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_CALL_TITLE" xml:space="preserve">
-    <value>Confirm by call</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_EMAIL" xml:space="preserve">
-    <value>Enter the e-mail that is linked to your account</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_PHONE_NUMBER" xml:space="preserve">
-    <value>Enter the phone number that is linked to your account</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ENTER_USERNAME" xml:space="preserve">
-    <value>Enter the username that is linked to your account</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_FORGOT_PASSWORD" xml:space="preserve">
-    <value>Forgot password</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_FIND_ACCOUNT" xml:space="preserve">
     <value>Find account</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_EMAIL" xml:space="preserve">
-    <value>Email</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_KIND_SUBTITLE" xml:space="preserve">
-    <value>Choose a way to find your account</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_KIND_TITLE" xml:space="preserve">
-    <value>Forgot password</value>
+    <value>How do we find your account?</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_NEW_PASSWORD" xml:space="preserve">
     <value>Create a new password</value>
@@ -664,17 +373,8 @@
   <data name="GO_PASSWORD_RECOVERY_PASSWORD_RESET_FAILED_MESSAGE" xml:space="preserve">
     <value>Password reset failed.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_PLEASE_ENTER_RECOVERY_CODE" xml:space="preserve">
-    <value>We sent a code to the number {0}. Enter it to reset your password.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_REENTER_CONFIRM" xml:space="preserve">
     <value>Re-enter to confirm</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_METHOD" xml:space="preserve">
-    <value>Choose a recovery method</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SELECT_OTHER_METHOD" xml:space="preserve">
-    <value>Choose another recovery method</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SET_PASSWORD_MESSAGE" xml:space="preserve">
     <value>Come up with a new password to sign in to your Gizmo account.</value>
@@ -682,62 +382,29 @@
   <data name="GO_PASSWORD_RECOVERY_USER_NOT_FOUND" xml:space="preserve">
     <value>No account matches the value you entered.</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_WAITING_CONFIRMATION" xml:space="preserve">
-    <value>Waiting for confirmation...</value>
-  </data>
   <data name="GO_PASSWORD_RULE_LOWER_CASE" xml:space="preserve">
-    <value>At least 1 lowercase letter</value>
+    <value>Lowercase letter</value>
   </data>
   <data name="GO_PASSWORD_RULE_MAX_LENGTH" xml:space="preserve">
-    <value>Maximum {0} characters</value>
+    <value>No more than {0} characters</value>
   </data>
   <data name="GO_PASSWORD_RULE_MIN_LENGTH" xml:space="preserve">
-    <value>Minimum {0} characters</value>
+    <value>At least {0} characters</value>
   </data>
   <data name="GO_PASSWORD_RULE_NUMBER" xml:space="preserve">
-    <value>At least 1 number</value>
+    <value>Digit</value>
   </data>
   <data name="GO_PASSWORD_RULE_RANGE_LENGTH" xml:space="preserve">
-    <value>{0}-{1} characters</value>
+    <value>From {0} to {1} characters</value>
   </data>
   <data name="GO_PASSWORD_RULE_UPPER_CASE" xml:space="preserve">
-    <value>At least 1 uppercase letter</value>
-  </data>
-  <data name="GO_REGISTRATION_ADDITIONAL_FIELDS_HEADING" xml:space="preserve">
-    <value>Additional information</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_ALERT" xml:space="preserve">
-    <value>Go back — more registration methods will be available there.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_BACK" xml:space="preserve">
-    <value>Go back and choose another method</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_RETRY" xml:space="preserve">
-    <value>Try again</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_SUBTITLE" xml:space="preserve">
-    <value>Failed to complete registration. This may have happened due to cancellation or technical issues.</value>
-  </data>
-  <data name="GO_REGISTRATION_ERROR_TITLE" xml:space="preserve">
-    <value>Authorization failed</value>
+    <value>Uppercase letter</value>
   </data>
   <data name="GO_REGISTRATION_FAILED_MESSAGE" xml:space="preserve">
     <value>Something went wrong. Contact front desk for info.</value>
   </data>
-  <data name="GO_REGISTRATION_PROVIDER_REDIRECT_NOT_IMPLEMENTED" xml:space="preserve">
-    <value>Registration via this method is not available yet. Please try another method below.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_BACK_TO_MAIN" xml:space="preserve">
-    <value>Return to main screen</value>
-  </data>
   <data name="GO_REGISTRATION_REDIRECT_OPEN" xml:space="preserve">
-    <value>Open link</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_SESSION_EXPIRED" xml:space="preserve">
-    <value>Session time has expired. Please try again or choose another sign-in method.</value>
-  </data>
-  <data name="GO_REGISTRATION_REDIRECT_WAITING_SCAN" xml:space="preserve">
-    <value>Waiting for scan…</value>
+    <value>Open {0}</value>
   </data>
   <data name="GO_REGISTRATION_VE_CANNOT_VALIDATE_EMAIL" xml:space="preserve">
     <value>Cannot validate email.</value>
@@ -752,7 +419,7 @@
     <value>The specified email address is already in use.</value>
   </data>
   <data name="GO_REGISTRATION_VE_EMAIL_INVALID" xml:space="preserve">
-    <value>Email is invalid</value>
+    <value>Check the email address</value>
   </data>
   <data name="GO_REGISTRATION_VE_MOBILE_PHONE_INVALID" xml:space="preserve">
     <value>Mobile phone is invalid</value>
@@ -764,16 +431,13 @@
     <value>Please select a country</value>
   </data>
   <data name="GO_REGISTRATION_VE_USERNAME_IN_USE" xml:space="preserve">
-    <value>The specified username is already in use.</value>
+    <value>Taken</value>
   </data>
   <data name="GO_REGISTRATION_VE_WHITE_SPACE_NOT_ALLOWED" xml:space="preserve">
     <value>Username cannot contain spaces.</value>
   </data>
   <data name="GO_USER_ADDRESS" xml:space="preserve">
     <value>Address</value>
-  </data>
-  <data name="GO_USER_AGREEMENT_DIALOG_AGREE_CHECKBOX" xml:space="preserve">
-    <value>I have read and agree to the Privacy Policy and Terms of Use.</value>
   </data>
   <data name="GO_USER_AGREEMENT_DIALOG_TITLE" xml:space="preserve">
     <value>Privacy Policy and Terms of Use</value>
@@ -782,13 +446,7 @@
     <value>City</value>
   </data>
   <data name="GO_USER_CONFIRMATION_CONFIRMATION_CODE_IS_INVALID" xml:space="preserve">
-    <value>The confirmation code is invalid.</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_EMAIL_MESSAGE" xml:space="preserve">
-    <value>An email has been sent to {0}. Check your email for the verification code and enter it below</value>
-  </data>
-  <data name="GO_USER_CONFIRMATION_SMS_MESSAGE" xml:space="preserve">
-    <value>An SMS has been sent to {0}. Check your phone’s SMS for the verification code and enter it below</value>
+    <value>The code does not match. Check the digits.</value>
   </data>
   <data name="GO_USER_COUNTRY_REGION" xml:space="preserve">
     <value>Country/Region</value>
@@ -800,61 +458,25 @@
     <value>Post code</value>
   </data>
   <data name="GO_REGISTRATION_USERNAME_AVAILABLE" xml:space="preserve">
-    <value>Nickname is available!</value>
+    <value>Available</value>
   </data>
   <data name="GO_GEN_GOT_IT" xml:space="preserve">
     <value>Got it</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_PAGE_TITLE" xml:space="preserve">
-    <value>Password changed - Gizmo Go</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_HEADING" xml:space="preserve">
     <value>Password changed</value>
   </data>
   <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBTITLE" xml:space="preserve">
-    <value>Your password has been updated. You can now sign in to your account with the new password.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_SUCCESS_SUBMIT" xml:space="preserve">
-    <value>Sign in to account</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_TITLE" xml:space="preserve">
-    <value>Account found!</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>User found. You can now create a new password.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Create a new password</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_TITLE" xml:space="preserve">
-    <value>Account not found</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBTITLE" xml:space="preserve">
-    <value>We could not find the user. Try another method.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_ACCOUNT_NOT_FOUND_SUBMIT" xml:space="preserve">
-    <value>Go back and choose another method</value>
+    <value>Sign in with your new password.</value>
   </data>
   <data name="GO_APP_NAME" xml:space="preserve">
     <value>Gizmo Go</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_RESTORE_WITH" xml:space="preserve">
-    <value>Recover via </value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_BACK_TO_LOGIN" xml:space="preserve">
     <value>Back to sign in</value>
   </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_HINT" xml:space="preserve">
-    <value>A password reset code will be sent to this email.</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_PLACEHOLDER" xml:space="preserve">
-    <value>example@mail.com</value>
-  </data>
-  <data name="GO_PASSWORD_RECOVERY_EMAIL_CODE_MESSAGE" xml:space="preserve">
-    <value>We sent a code to {0}. Enter it to reset your password.</value>
-  </data>
   <data name="GO_PASSWORD_RECOVERY_SAVE_PASSWORD" xml:space="preserve">
-    <value>Save new password</value>
+    <value>Save password</value>
   </data>
   <data name="GO_GEN_CLOSE" xml:space="preserve">
     <value>Close</value>
@@ -862,17 +484,11 @@
   <data name="GO_OPTIONS_LOAD_ERROR" xml:space="preserve">
     <value>Unable to connect to the server. Check your connection and try again.</value>
   </data>
-  <data name="GO_PROFILE_COMPLETION_PAGE_TITLE" xml:space="preserve">
-    <value>Complete your profile</value>
-  </data>
   <data name="GO_PROFILE_COMPLETION_HEADING" xml:space="preserve">
     <value>Complete your profile</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_SUBTITLE" xml:space="preserve">
-    <value>Fill in the details required to continue.</value>
-  </data>
-  <data name="GO_PROFILE_COMPLETION_SUBMIT" xml:space="preserve">
-    <value>Save</value>
+    <value>To use the app, fill in the missing details.</value>
   </data>
   <data name="GO_PROFILE_COMPLETION_NON_UNIQUE" xml:space="preserve">
     <value>This email or phone number is already used by another account.</value>
@@ -1830,5 +1446,152 @@
   </data>
   <data name="GO_RULES_REFUND_PERCENTAGE" xml:space="preserve">
     <value>{0} A refund of {1:0.##}% is possible.</value>
+  </data>
+  <data name="GO_REGISTRATION_TITLE" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="GO_REGISTRATION_PHONE_TITLE" xml:space="preserve">
+    <value>Sign up by phone</value>
+  </data>
+  <data name="GO_REGISTRATION_EMAIL_TITLE" xml:space="preserve">
+    <value>Sign up by email</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_TITLE" xml:space="preserve">
+    <value>Sign up with {0}</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_HEADING" xml:space="preserve">
+    <value>How do you want to create an account?</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_PHONE" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_EMAIL" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="GO_REGISTRATION_METHOD_FAILED" xml:space="preserve">
+    <value>This method did not work. Try again or choose another method.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_METHOD_FAILED" xml:space="preserve">
+    <value>Could not confirm the sign-in in {0}. Try again or choose another method.</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT" xml:space="preserve">
+    <value>I accept</value>
+  </data>
+  <data name="GO_REGISTRATION_AGREEMENT_ACCEPT_OPTIONAL" xml:space="preserve">
+    <value>I accept (optional)</value>
+  </data>
+  <data name="GO_REGISTRATION_GET_CODE" xml:space="preserve">
+    <value>Get code</value>
+  </data>
+  <data name="GO_REGISTRATION_CONFIRM_BY_CALL" xml:space="preserve">
+    <value>Confirm by call</value>
+  </data>
+  <data name="GO_REGISTRATION_VE_ACCOUNT_EXISTS" xml:space="preserve">
+    <value>This account already exists. Sign in or reset your password.</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_WAITING" xml:space="preserve">
+    <value>Waiting for confirmation in {0}</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_CONFIRMED" xml:space="preserve">
+    <value>Sign-in confirmed</value>
+  </data>
+  <data name="GO_REGISTRATION_REDIRECT_FAILED" xml:space="preserve">
+    <value>Could not confirm the sign-in</value>
+  </data>
+  <data name="GO_REGISTRATION_SIGN_IN_DATA" xml:space="preserve">
+    <value>Sign-in details</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_SIGN_IN_DATA" xml:space="preserve">
+    <value>Step {0} of {1} · Sign-in details</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_PROFILE" xml:space="preserve">
+    <value>Step {0} of {1} · Profile</value>
+  </data>
+  <data name="GO_REGISTRATION_STEP_ADDRESS" xml:space="preserve">
+    <value>Step {0} of {1} · Address</value>
+  </data>
+  <data name="GO_REGISTRATION_USERNAME_CHECKING" xml:space="preserve">
+    <value>Checking</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED" xml:space="preserve">
+    <value>Account created</value>
+  </data>
+  <data name="GO_REGISTRATION_CREATED_SIGN_IN" xml:space="preserve">
+    <value>Account created. Sign in.</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_TITLE" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="GO_CREATE_ACCOUNT_BUTTON" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="GO_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Confirmation</value>
+  </data>
+  <data name="GO_CONFIRMATION_CHECKING" xml:space="preserve">
+    <value>Checking...</value>
+  </data>
+  <data name="GO_CONFIRMATION_RETRY" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="GO_CONFIRMATION_RESEND_IN" xml:space="preserve">
+    <value>New request in {0}</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TITLE" xml:space="preserve">
+    <value>Call us</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT" xml:space="preserve">
+    <value>Call from {0}. Then come back to the app.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_TEXT_NO_PHONE" xml:space="preserve">
+    <value>Call from the phone number in your profile. Then come back to the app.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CALL" xml:space="preserve">
+    <value>Call</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TITLE" xml:space="preserve">
+    <value>Checking the call</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_WAITING_TEXT" xml:space="preserve">
+    <value>Waiting for the call from your number.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_BACK_TO_INSTRUCTION" xml:space="preserve">
+    <value>Back to the instructions</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TITLE" xml:space="preserve">
+    <value>Number confirmed</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_CONFIRMED_TEXT" xml:space="preserve">
+    <value>The phone is confirmed by the call. You can continue signing up.</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TITLE" xml:space="preserve">
+    <value>Call not confirmed</value>
+  </data>
+  <data name="GO_CALL_CONFIRMATION_FAILED_TEXT" xml:space="preserve">
+    <value>Check that you called from the specified number.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_TITLE" xml:space="preserve">
+    <value>Password recovery</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_METHOD_HEADING" xml:space="preserve">
+    <value>How do you want to confirm it's you?</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_DESTINATION_TEXT" xml:space="preserve">
+    <value>Enter the details saved in your profile.</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_USERNAME" xml:space="preserve">
+    <value>Account not found. Check the nickname or choose another recovery method</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_PHONE" xml:space="preserve">
+    <value>Account not found. Check the phone number or choose another recovery method</value>
+  </data>
+  <data name="GO_PASSWORD_RECOVERY_NOT_FOUND_EMAIL" xml:space="preserve">
+    <value>Account not found. Check the email or choose another recovery method</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_PHONE" xml:space="preserve">
+    <value>To use the app, enter your phone number.</value>
+  </data>
+  <data name="GO_PROFILE_COMPLETION_TEXT_EMAIL" xml:space="preserve">
+    <value>To use the app, enter your email address.</value>
   </data>
 </root>

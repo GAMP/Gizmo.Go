@@ -87,7 +87,8 @@ namespace Gizmo.Go.UI.Pages.Registration
             return Task.CompletedTask;
         }
 
-        private async Task SubmitAsync() => await UserRegistrationAdditionalFieldsViewService.SubmitAsync();
+        // the Enter key submits the form as the button does
+        private Task SubmitAsync() => IsSubmitDisabled ? Task.CompletedTask : UserRegistrationAdditionalFieldsViewService.SubmitAsync();
 
         private async Task NavigateBack() => await UserRegistrationAdditionalFieldsViewService.NavigateBackAsync();
     }

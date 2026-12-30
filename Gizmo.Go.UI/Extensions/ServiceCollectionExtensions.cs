@@ -18,6 +18,7 @@ namespace Gizmo.Go.UI.Extensions
         public static IServiceCollection AddGizmoGoUI(this IServiceCollection services)
         {
             services.AddSingleton<IRegistrationSessionService, RegistrationSessionService>();
+            services.AddSingleton<IRegistrationCompletionService, RegistrationCompletionService>();
             services.AddSingleton<IPasswordRecoverySessionService, PasswordRecoverySessionService>();
             services.AddSingleton<IProfileCompletionSessionService, ProfileCompletionSessionService>();
             services.AddSingleton<IUserLoginStatusService, UserLoginStatusService>();

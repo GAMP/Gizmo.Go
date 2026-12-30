@@ -24,7 +24,6 @@
 @use 'layout/auth-form';
 
 // -- Pages --
-@use 'pages/welcome';
 @use 'pages/login';
 @use 'pages/home';
 @use 'pages/news';
@@ -37,19 +36,9 @@
 @use 'pages/profile-language';
 @use 'pages/profile-about';
 @use 'pages/profile-change-password';
-@use 'pages/registration/registration-phone';
-@use 'pages/registration/registration-email';
 @use 'pages/registration/registration-confirmation';
 @use 'pages/registration/registration-password';
-@use 'pages/registration/registration-providers';
-@use 'pages/registration/registration-waiting';
-@use 'pages/registration/registration-bot-verify';
 @use 'pages/registration/registration-success';
-@use 'pages/registration/registration-error';
-@use 'pages/registration/registration-call-phone';
-@use 'pages/registration/registration-call-verify';
-@use 'pages/registration/registration-call-success';
-@use 'pages/password-recovery/password-recovery-account';
 
 // -- Components --
 @use 'components/app-loading';
@@ -63,7 +52,6 @@
 @use 'components/club-card';
 @use 'components/club-map';
 @use 'components/confirm-dialog';
-@use 'components/contact-entry';
 @use 'components/date-input';
 @use 'components/dialog';
 @use 'components/document-list';
@@ -74,11 +62,12 @@
 @use 'components/go-code';
 @use 'components/go-field';
 @use 'components/go-header';
+@use 'components/go-list';
+@use 'components/go-page';
 @use 'components/go-segments';
 @use 'components/go-sheet';
 @use 'components/home-header';
 @use 'components/home-skeleton';
-@use 'components/info-block';
 @use 'components/ladder-info-dialog';
 @use 'components/news-card';
 @use 'components/payment-dialog';

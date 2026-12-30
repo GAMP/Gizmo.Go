@@ -38,8 +38,11 @@ namespace Gizmo.Go.UI.View.States.Pages.PasswordRecovery
 
         public bool IsLoading { get; internal set; }
 
-        public bool HasError { get; internal set; }
+        /// <summary>
+        /// Gets if no account is found for the entered value.
+        /// </summary>
+        public bool IsNotFound { get; internal set; }
 
-        public string ErrorMessage { get; internal set; } = string.Empty;
+        public string? ErrorMessage { get; internal set; }
     }
 }

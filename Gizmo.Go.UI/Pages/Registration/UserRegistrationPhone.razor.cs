@@ -1,4 +1,3 @@
-using System.Linq.Expressions;
 using Gizmo.Go.UI.View.Services.Pages.Registration;
 using Gizmo.Go.UI.View.States.Pages.Registration;
 using Gizmo.UI.Services;
@@ -24,12 +23,13 @@ namespace Gizmo.Go.UI.Pages.Registration
             base.OnInitialized();
         }
 
-        private bool HasErrors<T>(Expression<Func<T>> accessor)
-        {
-            var fieldIdentifier = FieldIdentifier.Create(accessor);
+        private string? Error =>
+            UserRegistrationPhoneViewService.EditContext
+                .GetValidationMessages(FieldIdentifier.Create(() => UserRegistrationPhoneViewState.MobilePhone))
+                .FirstOrDefault() ?? UserRegistrationPhoneViewState.ErrorMessage;
 
-            return UserRegistrationPhoneViewService.EditContext.GetValidationMessages(fieldIdentifier).Any();
-        }
+        private bool CanSubmit =>
+            UserRegistrationPhoneViewState.IsValid == true && !string.IsNullOrEmpty(UserRegistrationPhoneViewState.MobilePhone);
 
         private Task OnRegionCodeChanged(string regionCode)
         {
@@ -58,11 +58,11 @@ namespace Gizmo.Go.UI.Pages.Registration
 
         private async Task SubmitAsync() => await UserRegistrationPhoneViewService.SubmitAsync();
 
+        private async Task SubmitByCallAsync() => await UserRegistrationPhoneViewService.SubmitByCallAsync();
+
         private async Task NavigateBack() => await UserRegistrationPhoneViewService.NavigateBackAsync();
 
         private async Task NavigateToAlternative() => await UserRegistrationPhoneViewService.NavigateToAlternativeAsync();
-
-        private async Task NavigateToLogin() => await UserRegistrationPhoneViewService.NavigateToLoginAsync();
 
         public void Dispose()
         {

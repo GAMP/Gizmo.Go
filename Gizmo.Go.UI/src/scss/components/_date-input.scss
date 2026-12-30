@@ -1,21 +1,19 @@
 // ============================================
-// Date input: digits-only field with a culture mask.
-// Field shell (.auth-field__input-wrap) lives in layout/_auth-shell.scss.
+// Date input: digits-only field with a culture mask, inside the field frame (.go-field).
 // ============================================
-@use '../themes/default/theme' as *;
+@use '../themes/default/roles' as *;
 
 .date-input {
   // the rest of the mask ("_.____") is drawn under the transparent input, aligned after the typed text
   &__mask {
+    @include go-type-body;
+
     position: absolute;
-    left: 13px;
-    right: 13px;
+    left: 12px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 14px;
-    font-family: 'Noto Sans', $font-family-base;
-    line-height: 21px;
-    color: #808185;
+    color: var(--go-text-secondary);
     white-space: pre;
     overflow: hidden;
     pointer-events: none;
@@ -28,16 +26,5 @@
   &__input {
     position: relative;
     z-index: 1;
-    line-height: 21px;
-  }
-
-  &__message {
-    font-size: 11px;
-    line-height: 12px;
-    letter-spacing: 0.06px;
-
-    &--hint {
-      color: #808185;
-    }
   }
 }

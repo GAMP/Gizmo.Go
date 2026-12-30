@@ -1,0 +1,218 @@
+// ============================================
+// Page of the new design: header, scrolling content and the action panel at the bottom.
+// ============================================
+@use '../themes/default/roles' as *;
+
+.go-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--go-canvas);
+  color: var(--go-text);
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    gap: 16px;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+
+    &--center {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  &__footer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: var(--go-canvas);
+  }
+
+  &__heading {
+    @include go-type-heading;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__title {
+    @include go-type-title;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__text {
+    @include go-type-body;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__note {
+    @include go-type-caption;
+
+    color: var(--go-text-secondary);
+  }
+
+  &__error {
+    @include go-type-caption;
+
+    color: var(--go-error);
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__switch {
+    @include go-type-body;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 5px;
+    min-height: 48px;
+  }
+
+  &__switch-link {
+    @include go-type-label(600);
+    @include go-focus-ring;
+
+    min-height: 44px;
+    color: var(--go-action);
+  }
+}
+
+// a page over the current one (country list, agreement after the login)
+.go-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--go-canvas);
+}
+
+// ---- Large round icon of a state ----
+
+.go-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 72px;
+  height: 72px;
+  margin: 9px 0;
+  border-radius: 50%;
+  background: var(--go-accent-muted);
+  color: var(--go-action);
+
+  svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  &--success {
+    background: rgba(96, 210, 157, 0.2);
+    color: var(--go-success);
+  }
+}
+
+// ---- Checks: password rules, nickname state ----
+
+.go-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+
+.go-check {
+  @include go-type-caption;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--go-text-secondary);
+
+  &--success {
+    color: var(--go-success);
+  }
+
+  &--error {
+    color: var(--go-error);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+}
+
+// ---- Agreement text (HTML of the club) ----
+
+.go-document {
+  @include go-type-body;
+
+  display: block;
+  color: var(--go-text-secondary);
+  overflow-wrap: anywhere;
+  user-select: text;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  b {
+    color: var(--go-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @include go-type-heading;
+
+    margin: 16px 0 12px;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  p {
+    margin-bottom: 12px;
+  }
+
+  ul,
+  ol {
+    margin-bottom: 12px;
+    padding-inline-start: 20px;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  a {
+    color: var(--go-action);
+  }
+
+  img {
+    height: auto;
+  }
+}

@@ -13,17 +13,24 @@ namespace Gizmo.Go.UI.View.States.Pages.PasswordRecovery
     {
         public IReadOnlyList<PasswordRecoveryProvider> Providers { get; internal set; } = Array.Empty<PasswordRecoveryProvider>();
 
-        public IReadOnlyList<PasswordRecoveryProvider> PriorityProviders =>
-            Providers.Where(p => p.IsPrimary).ToList();
+        /// <summary>
+        /// Gets the methods shown now: the primary ones, or all after a failure or a request for another method.
+        /// </summary>
+        public IReadOnlyList<PasswordRecoveryProvider> ShownProviders =>
+            ShowAllProviders ? Providers : GetInitialProviders(Providers);
 
-        public IReadOnlyList<PasswordRecoveryProvider> AltProviders =>
-            Providers.Where(p => !p.IsPrimary).ToList();
+        /// <summary>
+        /// Gets the methods offered first.
+        /// </summary>
+        public static IReadOnlyList<PasswordRecoveryProvider> GetInitialProviders(IReadOnlyList<PasswordRecoveryProvider> providers)
+        {
+            var primary = providers.Where(p => p.IsPrimary).ToList();
+            return primary.Count > 0 ? primary : providers;
+        }
 
         public bool IsLoading { get; internal set; }
 
-        public bool HasError { get; internal set; }
-
-        public string ErrorMessage { get; internal set; } = string.Empty;
+        public string? ErrorMessage { get; internal set; }
 
         public bool ShowAllProviders { get; internal set; }
     }

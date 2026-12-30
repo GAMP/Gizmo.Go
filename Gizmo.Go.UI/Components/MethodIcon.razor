@@ -1,0 +1,24 @@
+@if (Kind == MethodIconKind.Channel)
+{
+    <ChannelIcon ChannelGuid="@ChannelGuid" />
+}
+else
+{
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @switch (Kind)
+        {
+            case MethodIconKind.Phone:
+                <path d="M6.5 2.5h7a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM8.75 15h2.5" />
+                break;
+            case MethodIconKind.Email:
+                <path d="M4 4.5h12A1.5 1.5 0 0 1 17.5 6v8a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 14V6A1.5 1.5 0 0 1 4 4.5zM2.5 6.5l7.5 4.25 7.5-4.25" />
+                break;
+            case MethodIconKind.Telegram:
+                <path d="M2.5 9.25l15-6-2.5 13.25-5-3.5-2.25 2.75-1-4.75zM6.75 11l8-5.5L10 13" />
+                break;
+            case MethodIconKind.User:
+                <path d="M10 9.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 11.75h10a1.5 1.5 0 0 1 1.5 1.5c0 2.75-2.75 4.25-6.5 4.25s-6.5-1.5-6.5-4.25a1.5 1.5 0 0 1 1.5-1.5z" />
+                break;
+        }
+    </svg>
+}
